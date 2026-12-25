@@ -192,11 +192,11 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .plist li{display:grid;gap:1px;font-size:13px}
 .plist .ad,.ad{color:var(--muted);font-size:12px}
 
-/* real basemap tiles (OpenStreetMap data, CARTO style) under the SVG overlay */
+/* real basemap tiles (OpenStreetMap) under the SVG overlay */
 #svg>rect,#svg>.grid,#svg>polygon,#svg>path,#svg>g.lbl{display:none}
 #svg .tiles image{pointer-events:none}
-.chart{background:#ece9e2}
-@media (prefers-color-scheme: dark){.chart{background:#1f2326}}
+.chart{background:#f2efe9}
+@media (prefers-color-scheme: dark){.chart{background:#1f2326}#svg .tiles{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}}
 .pin text{stroke:var(--paper);stroke-width:3.5px}
 .route{filter:drop-shadow(0 0 1.5px var(--paper))}
 .attr{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.4;color:var(--muted);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:0 5px;border-radius:4px;pointer-events:auto}
@@ -224,7 +224,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <div class="mapbox">
         <div class="chart" id="chart">
           <svg id="svg" viewBox="0 0 610 525" role="img" aria-label="互動路線圖"></svg>
-          <div class="attr">底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div>
+          <div class="attr">底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
           <div class="ctls">
             <button class="ctl" id="zin" type="button" aria-label="放大">+</button>
             <button class="ctl" id="zout" type="button" aria-label="縮小">−</button>
@@ -436,14 +436,13 @@ const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('svg'), chart=document.getElementById('chart'), tip=document.getElementById('tip');
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
 
-/* basemap tiles: OpenStreetMap data, CARTO Voyager style (dark_all in dark mode) */
+/* basemap tiles: OpenStreetMap standard tiles (no API key); dark mode inverts them in CSS */
 const tileG=el('g',{class:'tiles'});
-const TSTYLE=matchMedia('(prefers-color-scheme: dark)').matches?'dark_all':'rastertiles/voyager';
 const tCache=new Map();let tZ=-1,tNeed=new Set();
 function tPrune(){let all=true;tNeed.forEach(k=>{const im=tCache.get(k);if(im&&!im.dataset.ok)all=false;});
   tCache.forEach((im,k)=>{if(tNeed.has(k))return;if(all||+im.dataset.z===tZ){im.remove();tCache.delete(k);}});}
 function updTiles(ppu){
-  const hi=(devicePixelRatio||1)>1;let z=Math.round(Math.log2(ppu*K*360/256));z=Math.max(3,Math.min(19,z));
+  const hi=(devicePixelRatio||1)>1;let z=Math.round(Math.log2(ppu*K*360/256)+(hi?0.6:0));z=Math.max(3,Math.min(19,z));
   const n=2**z,tw=360*K/n,M=Math.PI;
   const jm=y=>(M-(MY-y)/(K*DEG))/(2*M)*n, im0=x=>(x/K+LON0+180)/360*n;
   const i0=Math.floor(im0(view.x)),i1=Math.floor(im0(view.x+view.w)),j0=Math.max(0,Math.floor(jm(view.y))),j1=Math.min(n-1,Math.floor(jm(view.y+view.h)));
@@ -456,7 +455,7 @@ function updTiles(ppu){
       im.setAttribute('x',x-o);im.setAttribute('y',y-o);im.setAttribute('width',tw+2*o);im.setAttribute('height',tw+2*o);
       im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;
       const ii=((i%n)+n)%n;
-      im.setAttribute('href',`https://${'abcd'[(ii+j)%4]}.basemaps.cartocdn.com/${TSTYLE}/${z}/${ii}/${j}${hi?'@2x':''}.png`);
+      im.setAttribute('href',`https://tile.openstreetmap.org/${z}/${ii}/${j}.png`);
       const done=()=>{im.dataset.ok=1;tPrune();};im.addEventListener('load',done);im.addEventListener('error',done);
       tCache.set(k,im);}
     if(z!==tZ||!im.parentNode)tileG.appendChild(im);}
