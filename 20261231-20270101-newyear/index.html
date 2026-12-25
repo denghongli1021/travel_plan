@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>跨年兩天一夜：台中・高雄・台南</title>
-<meta name="description" content="2026/12/31–2027/1/1 跨年兩天一夜：台中、高雄、台南三個版本，含卡司、時程與有空位的西餐套餐。">
+<meta name="description" content="2026/12/31–2027/1/1 跨年兩天一夜：台中、高雄、台南三個版本，含卡司、時程與多家還有空位的西餐，可選餐廳看路線。">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,6 +201,30 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .route{filter:drop-shadow(0 0 1.5px var(--paper))}
 .attr{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.4;color:var(--muted);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:0 5px;border-radius:4px;pointer-events:auto}
 .attr a{color:inherit}
+
+/* dinner picker */
+#svg .off{display:none}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.dcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.dcard.sel{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.dcard .dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.dcard .dh b{font-family:var(--f-display);font-size:18px}
+.dtag{font-size:12px;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:0 8px;white-space:nowrap}
+.dmeta{display:grid;gap:2px;font-size:13.5px}
+.dmeta b{color:var(--muted);font-weight:500;margin-right:8px}
+.dcard p{margin:0;font-size:14px}
+.dcard ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.menus{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.menus a{flex:0 0 auto}
+.menus img{height:130px;width:auto;min-width:60px;border-radius:6px;border:1px solid var(--line);display:block;background:var(--line)}
+.nomenu{color:var(--muted);font-size:13px!important}
+.dcard .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px}
+.dcard .row a{color:var(--c)}
+.pick{width:auto!important}
+.pick[aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.dnote{color:var(--muted);font-size:12px;margin:8px 0 0}
+.dinsel{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.dinsel select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}
 </style>
 </head>
 <body>
@@ -208,7 +232,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 <header>
   <div class="eyebrow">New Year's Eve · 2026.12.31 — 2027.01.01</div>
   <h1>跨年<em>兩天一夜</em><br>台中・高雄・台南</h1>
-  <p class="lede">兩個人不開車，從新竹搭高鐵出發。三個城市各一個版本：晚上先吃一頓一道道上的西餐套餐，再去跨年晚會看煙火，元旦睡飽慢慢玩再回家。</p>
+  <p class="lede">兩個人不開車，從新竹搭高鐵出發。三個城市各一個版本：晚上先吃一頓西餐，再去跨年晚會看煙火，元旦睡飽慢慢玩再回家。每個版本都有幾家還有位的餐廳可以選，選了地圖會跟著換。</p>
   <div class="facts">
     <div class="fact"><span>日期</span><b>12/31（四）→ 1/1（五）</b></div>
     <div class="fact"><span>元旦連假</span><b>1/1–1/3 連放三天</b></div>
@@ -252,26 +276,30 @@ const TC_G=[[120.628,24.111],[120.656,24.118],[120.646,24.136],[120.648,24.150]]
 const RED_N=[[121.520,25.053],[121.519,25.063],[121.520,25.071],[121.526,25.094],[121.515,25.114],[121.498,25.132]];
 const CFG={
 LON0:119.9,LAT1:25.4,K:300,W:640,H:500,grid:0.5,minFit:7,farW:60,maxW:1600,
-sideH:'跨年版本',ovSub:'三個城市比較',ovTitle:'三種跨年',ovText:'都是 12/31 上午出發、1/1 下午回新竹。晚上先吃西餐套餐，再去晚會等倒數。',cmpTitle:'版本比較',infoTitle:'跨年夜共同注意事項',
+sideH:'跨年版本',ovSub:'三個城市比較',ovTitle:'三種跨年',ovText:'都是 12/31 上午出發、1/1 下午回新竹。晚上先吃西餐，再去晚會等倒數。每個版本都有幾家晚餐可以選，選了地圖就會跟著換。',cmpTitle:'版本比較',infoTitle:'跨年夜共同注意事項',
 info:[
- {h:'現在就要訂的',items:['<b>餐廳</b>：下面每個版本的餐廳，12/26 查時 12/31 晚餐還有 2 人空位，但跨年夜名額很少，越早訂越好','<b>高鐵</b>：12/31、1/1 對號座多半已很滿，訂不到可搭自由座（自由座車廂人多，提早到月台排隊）','<b>住宿</b>：跨年夜房價高，選離捷運站或車站近的']},
+ {h:'現在就要訂的',items:['<b>餐廳</b>：每個版本都列了 12/26 查時 12/31 晚餐還有 2 人空位的餐廳，跨年夜名額很少，選好就快訂','<b>高鐵</b>：12/31、1/1 對號座多半已很滿，訂不到可搭自由座（自由座車廂人多，提早到月台排隊）','<b>住宿</b>：跨年夜房價高，選離捷運站或車站近的']},
  {h:'跨年夜當晚',items:['晚會周邊下午就開始交通管制，計程車只能停在外圍，最後一段用走的','人多時手機訊號差，先約好走散時的集合點','煙火結束後散場要排很久，不急的話晚 30–60 分鐘再走']},
  {h:'穿著與攜帶',items:['室外站好幾個小時，帶外套（台中比較冷）、暖暖包','行動電源、輕便雨衣（現場不能撐傘）','吃完西餐再去晚會，穿好走的鞋']}
 ],
 places:{
  hsr:{n:'高鐵新竹站',lo:121.0405,la:24.8081,m:1,s:1,lp:'r',d:'出發與回程都從這裡。'},
  tchsr:{n:'高鐵台中站',lo:120.6142,la:24.1101,m:1,s:1,lp:'l',d:'下高鐵直接轉台中捷運綠線。'},
- tcch:{n:'捷運市政府站',lo:120.6486,la:24.1616,m:0,s:1,lp:'l',d:'住七期市政府周邊，離餐廳和晚會都近。'},
+ tcch:{n:'捷運市政府站',lo:120.6486,la:24.1616,m:0,s:1,lp:'r',d:'住七期市政府周邊，離餐廳和晚會都近。'},
  tcart:{n:'國立台灣美術館',lo:120.6633,la:24.1412,m:1,lp:'r',d:'免費參觀，旁邊就是審計新村和草悟道。'},
  tcsj:{n:'審計新村',lo:120.6628,la:24.1446,m:0,lp:'r',d:'老宿舍改成的小店和咖啡廳，週末有市集。'},
- xile:{n:'席樂法式料理',lo:120.6331,la:24.1498,m:1,lp:'l',d:'台中這版的晚餐。只賣套餐，前菜、湯、主餐、甜點一道道上。'},
- zsz:{n:'中山招待所',lo:120.6589,la:24.1386,m:0,lp:'b',d:'備案：法式套餐，12/31 晚餐也還有位，但每人約 NT$2,700。'},
+ yashi:{n:'雅室牛排 七期店',lo:120.6365,la:24.1644,m:1,lp:'l',d:'晚餐選項：牛排套餐，麵包、湯、前菜、主餐、甜點、飲品。'},
+ douniu:{n:'荳牛西班牙料理',lo:120.6625,la:24.1357,m:1,lp:'r',d:'晚餐選項：西班牙分享套餐，Tapas 一道道上。'},
+ xile:{n:'席樂法式料理',lo:120.6331,la:24.1498,m:1,lp:'l',d:'晚餐選項：只賣套餐的法式餐廳。'},
+ ret:{n:'迴鮭 Return',lo:120.6431,la:24.1681,m:1,lp:'l',d:'晚餐選項：季節無菜單套餐。'},
+ zsz:{n:'中山招待所',lo:120.6589,la:24.1386,m:1,lp:'b',d:'晚餐選項：老洋房裡的法式套餐。'},
  tcwh:{n:'捷運文華高中站',lo:120.6602,la:24.1714,m:0,s:1,lp:'r',d:'離晚會最近的捷運站之一，出站走約 10 分鐘。'},
  tcvenue:{n:'水湳中央公園',lo:120.6553,la:24.1782,m:1,lp:'l',d:'2027 台中最強跨年夜的會場。'},
  zy:{n:'高鐵左營站',lo:120.3077,la:22.6874,m:1,s:1,lp:'r',d:'高雄高鐵站，轉捷運紅線。'},
  yc:{n:'鹽埕',lo:120.2870,la:22.6260,m:0,lp:'r',d:'住鹽埕埔站周邊，老字號小吃多，走路到駁二。'},
  p2:{n:'駁二藝術特區',lo:120.2815,la:22.6200,m:1,lp:'b',d:'倉庫改建的藝文園區，大港橋就在旁邊。'},
- cava:{n:'CavaFuoco',lo:120.2942,la:22.6180,m:1,lp:'r',d:'高雄這版的晚餐。炭火地中海料理，單點分享，每人低消 NT$1,800。'},
+ jack:{n:'傑克兄弟 愛河店',lo:120.2890,la:22.6217,m:1,lp:'r',d:'晚餐選項：美式牛排館的雙人套餐。'},
+ cava:{n:'CavaFuoco',lo:120.2942,la:22.6180,m:1,lp:'r',d:'晚餐選項：炭火地中海料理，單點分享。'},
  ksks:{n:'捷運凱旋站',lo:120.3154,la:22.5968,m:0,s:1,lp:'r',d:'晚會官方建議的捷運站，3 號出口往夢時代走。'},
  dream:{n:'夢時代時代大道',lo:120.3074,la:22.5952,m:1,lp:'b',d:'2027 雄嗨趴跨年晚會的會場。'},
  xzw:{n:'西子灣',lo:120.2635,la:22.6250,m:1,lp:'l',d:'高雄看海的老地方，旁邊是哈瑪星。'},
@@ -282,30 +310,68 @@ places:{
  tnst:{n:'台南車站',lo:120.2130,la:22.9971,m:0,s:1,lp:'r',d:'住台南車站周邊，走路到赤崁樓。'},
  ckt:{n:'赤崁樓',lo:120.2025,la:22.9975,m:1,lp:'t',d:'荷蘭時期留下的古蹟，晚上有點燈。'},
  sn:{n:'神農街',lo:120.1965,la:22.9976,m:0,lp:'l',d:'老街小店、咖啡、酒吧。'},
- nephi:{n:'尼法法式餐廳',lo:120.2170,la:23.0038,m:1,lp:'r',d:'台南這版的晚餐。5 道套餐：麵包、湯、主菜、甜點、飲品。'},
+ nephi:{n:'尼法法式餐廳',lo:120.2170,la:23.0038,m:1,lp:'r',d:'晚餐選項：5 道套餐，麵包、湯、主菜、甜點、飲品。'},
+ lesoun:{n:'Le Söun 太陽法式',lo:120.1605,la:23.0027,m:1,lp:'t',d:'晚餐選項：法式晚間套餐，就在安平古堡旁。'},
+ jd:{n:'君得餐坊 J.D. Bistro',lo:120.2313,la:22.9712,m:1,lp:'r',d:'晚餐選項：地中海料理，無菜單套餐或單點。'},
  tnvenue:{n:'永華市政中心',lo:120.1851,la:22.9922,m:1,lp:'b',d:'2027 台南好 Young 跨年晚會在西側廣場。'},
  apf:{n:'安平古堡',lo:120.1606,la:23.0015,m:1,lp:'l',d:'荷蘭人蓋的熱蘭遮城，可以爬上瞭望台。'},
  apo:{n:'安平老街',lo:120.1616,la:23.0007,m:0,lp:'b',d:'蝦餅、蜜餞、劍獅，元旦人會很多。'}
 },
 routes:[
-{id:'taichung',c:'--r0',name:'台中最強跨年夜',short:'台中',tag:'國美館 → 法式套餐 → 水湳中央公園',
- sub:'住：捷運市政府站周邊',desc:'離新竹最近，高鐵 25 分鐘就到。卡司最多（20 組），煙火 180 秒，捷運和接駁車都開到很晚。',
- stats:[['交通','高鐵約 25 分鐘'],['晚餐','席樂法式（套餐）'],['晚會','18:00–01:00'],['夜間氣溫','約 13–18°C']],
+{id:'taichung',c:'--r0',name:'台中最強跨年夜',short:'台中',tag:'國美館 → 西餐套餐 → 水湳中央公園',
+ sub:'住：捷運市政府站周邊',desc:'離新竹最近，高鐵 25 分鐘就到。卡司最多（20 組），煙火 180 秒，捷運和接駁車都開到很晚。晚餐有 5 家可選。',
+ stats:[['交通','高鐵約 25 分鐘'],['晚餐',''],['晚會','18:00–01:00'],['夜間氣溫','約 13–18°C']],
+ dinners:[
+  {id:'yashi',n:'雅室牛排 七期店',tag:'牛排套餐',price:'套餐 NT$1,780–2,580＋10%（每人約 NT$1,960–2,840）',slots:'17:00–18:15、19:30 之後',
+   fmt:'每人一份套餐：麵包、湯、前菜、主餐、配菜、甜點、飲品，一道道上。也有雙人分享套餐（NT$3,780–6,180／2 人）。',
+   tips:['跨年是特殊節日，會改成節日菜單，價格以店家當天公告為準','用餐 2 小時；訂 17:30 吃到 19:30，剛好接晚會','從市政府站走路約 12 分鐘'],
+   addr:'台中市西屯區朝富路 137 號',tel:'04-2255-8828',book:'https://inline.app/booking/-NE_n348458BzzMy0ne9:inline-live-1/-OVf6PpoGtW8Dm4qyKof',
+   menus:["https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-e078a706-dc34-43f7-8962-0ed6b7639fea.jpg", "https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-8213b60f-ccc0-4784-9458-86ed7086508e.jpg", "https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-afdefdb8-2c18-468c-b5b4-5dfbe8a7e2bb.jpg"],
+   segs:[S('tcch','yashi','walk','約 12 分鐘','12分','沿市政北七路往西走到朝富路'),S('yashi','tcch','walk','約 12 分鐘','12分','走回市政府站')],
+   tl:[['17:15','走路到雅室牛排（約 12 分鐘）'],['17:30','牛排套餐，用餐 2 小時']]},
+  {id:'douniu',n:'荳牛西班牙料理',tag:'西班牙分享套餐',price:'雙人分享套餐每人 NT$1,480–1,980 起',slots:'18:00、18:30、19:00、19:30',
+   fmt:'湯或伊比利火腿、兩道 Tapas、第三道 Tapas 或炭烤蝦、主菜（海鮮飯、燉牛頰、炭烤和牛等）、甜點飲品，依序上菜。',
+   tips:['節慶日只供應限定套餐、沒有單點，跨年價格以店家公告為準','特殊日期要綁信用卡，每人保留 NT$500，3 天內取消會扣','從市政府站搭計程車約 15 分鐘'],
+   addr:'台中市西區五權西四街 114 號',tel:'04-2378-5645',book:'https://inline.app/booking/-MGvdZIhbyt5f3lGUbE7:inline-live-1/-MGvdZT54bXTMYe5sVSY',
+   menus:["https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-b90aceda-c403-43c7-a7b0-d6267e53950e.jpeg", "https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-64770b65-14d8-419d-9edd-20a0dc6517ab.jpeg", "https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-4ed38865-6c21-4fd1-b3d7-3f215d2ab136.png"],
+   segs:[S('tcch','douniu','taxi','約 15 分鐘','15分','計程車到五權西四街'),S('douniu','tcch','taxi','約 15 分鐘','15分','計程車回市政府站')],
+   tl:[['17:40','計程車到荳牛（約 15 分鐘）'],['18:00','西班牙分享套餐，約 2 小時']]},
+  {id:'xile',n:'席樂法式料理',tag:'法式套餐',price:'網路沒公開價格，訂位時問跨年夜價錢',slots:'18:00、18:30、19:00',
+   fmt:'只賣套餐，每人至少一份：前菜、湯、主餐、甜點一道道上。',
+   tips:['線上訂位 2 人不收訂金，但節日當天不能改期或退訂','沒有線上菜單，價格要打電話或訂位時確認'],
+   addr:'台中市南屯區永春東七路 869 號 1 樓',tel:'04-2255-5587',book:'https://inline.app/booking/-LigW3gKxH4g9U1qGRej:inline-live-1/-LigW3kKDgTMXYR0Fq5C',
+   menus:[],
+   segs:[S('tcch','xile','taxi','約 10 分鐘','10分','計程車到永春東七路'),S('xile','tcch','taxi','約 10 分鐘','10分','吃完回市政府站')],
+   tl:[['17:45','計程車到席樂'],['18:00','法式套餐，約 2 小時']]},
+  {id:'ret',n:'迴鮭 Return',tag:'季節無菜單套餐',price:'每人 NT$2,690＋10%（約 NT$2,960，稍微超過預算）',slots:'18:00、19:30',
+   fmt:'個人季節無菜單套餐，炭火入菜，同時段客人一起開餐。',
+   tips:['要綁信用卡，3 天內取消扣每人 NT$1,000','遲到超過 30 分鐘不接待','從市政府站走路約 10 分鐘'],
+   addr:'台中市西屯區杏林路 83 巷 7 號',tel:'0968-955-088',book:'https://inline.app/booking/-MOW3p5K_qhI1RX0sfYY:inline-live-2/-MOW3pFkukaUUv_NmnF3',
+   menus:["https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-92da866a-0e65-407a-8c5e-281328940f03.jpeg", "https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-39950d66-7374-4a20-aab0-e069eb3a24eb.jpeg", "https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-c9922a23-2491-479b-9b4b-3c5b51ff42c1.jpeg"],
+   segs:[S('tcch','ret','walk','約 10 分鐘','10分','往北走到杏林路巷內'),S('ret','tcch','walk','約 10 分鐘','10分','走回市政府站')],
+   tl:[['17:45','走到迴鮭（約 10 分鐘）'],['18:00','季節套餐，約 2 小時']]},
+  {id:'zsz',n:'中山招待所',tag:'法式套餐',price:'套餐 NT$2,380＋水資＋10%（每人約 NT$2,700）',slots:'18:00、18:30、19:00',
+   fmt:'老洋房裡的法式套餐，前菜到甜點依序上。',
+   tips:['訂位要付訂金每人 NT$1,000','從市政府站搭計程車約 12 分鐘'],
+   addr:'台中市西區五權西六街 27 號',tel:'04-2377-0808',book:'https://inline.app/booking/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2/-Mfk5aTcYhGbXhUcY_Qd',
+   menus:["https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-b4795827-9a12-4e71-ab4c-dc25b01dc933.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-a587e3b8-cf52-4e46-983e-a1cd2cf9a167.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-5077d01a-c504-4a98-8923-fdb4efacf37b.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-62ec1e7a-d57c-4cbf-b71d-a8bca4dbbd23.jpg"],
+   segs:[S('tcch','zsz','taxi','約 12 分鐘','12分','計程車到五權西六街'),S('zsz','tcch','taxi','約 12 分鐘','12分','計程車回市政府站')],
+   tl:[['17:45','計程車到中山招待所'],['18:00','法式套餐，約 2 小時']]}
+ ],
  days:[
-  {label:'12/31',date:'週四',t:'國美館・法式套餐・水湳跨年',
+  {label:'12/31',date:'週四',t:'國美館・西餐套餐・水湳跨年',
    segs:[S('hsr','tchsr','hsr','約 25 分鐘','25分','高鐵往南，直達車約 25 分',HSR.slice(1,2)),
          S('tchsr','tcch','mrt','約 25 分鐘','25分','台中捷運綠線往北屯，市政府站下',TC_G),
          S('tcch','tcart','taxi','約 10 分鐘','10分','計程車或公車到國美館'),
          S('tcart','tcsj','walk','約 5 分鐘','5分','走到審計新村'),
          S('tcsj','tcch','taxi','約 12 分鐘','12分','回飯店休息、加衣服'),
-         S('tcch','xile','taxi','約 10 分鐘','10分','計程車到餐廳（永春東七路）'),
-         S('xile','tcch','taxi','約 10 分鐘','10分','吃完回市政府站'),
+         'DINNER',
          S('tcch','tcwh','mrt','約 5 分鐘','5分','捷運綠線往北 2 站到文華高中站',[[120.655,24.166]]),
          S('tcwh','tcvenue','walk','約 10 分鐘','10分','跟著人潮走到水湳中央公園'),
          S('tcvenue','tcch','mrt','約 30 分鐘','30分','走回文華高中站搭綠線（散場加開，約 7.5 分一班到 02:00）',[[120.6602,24.1714],[120.655,24.166]])],
-   tl:[['10:30','高鐵到台中，捷運到市政府站寄放行李'],['11:30','附近吃午餐'],['13:00','國美館（免費）、審計新村'],['15:30','回飯店休息，晚上要熬夜'],['17:45','計程車到席樂'],['18:00','法式套餐，約 2 小時'],['20:15','捷運到文華高中站，走到會場'],['23:30','周湯豪壓軸'],['24:00','倒數＋煙火 180 秒'],['00:05','美秀集團開唱 2027 第一首'],['01:00','晚會結束，捷運回飯店']],
-   tips:['席樂只賣套餐，每人至少一份；線上訂位 2 人不收訂金，但節日當天不能改期或退訂','席樂網站沒有公開價格，訂位時問清楚跨年夜套餐價（如果超過預算，可改訂備案中山招待所）','會場周邊 17:00 起交通管制，計程車會停在外圍','台中晚上比高雄冷，外套要夠暖'],
-   couple:'吃完法式套餐再一起等周湯豪、美秀集團，倒數那一刻剛好在煙火底下。'},
+   tl:[['10:30','高鐵到台中，捷運到市政府站寄放行李'],['11:30','附近吃午餐'],['13:00','國美館（免費）、審計新村'],['15:30','回飯店休息，晚上要熬夜'],['DIN'],['20:15','捷運到文華高中站，走到會場'],['23:30','周湯豪壓軸'],['24:00','倒數＋煙火 180 秒'],['00:05','美秀集團開唱 2027 第一首'],['01:00','晚會結束，捷運回飯店']],
+   tips:['會場周邊 17:00 起交通管制，計程車會停在外圍','台中晚上比高雄冷，外套要夠暖','晚餐選好就訂，跨年夜位子少'],
+   couple:'吃完晚餐再一起等周湯豪、美秀集團，倒數那一刻剛好在煙火底下。'},
   {label:'1/1',date:'週五・元旦',t:'睡飽・草悟道散步・回新竹',
    segs:[S('tcch','tcart','taxi','約 10 分鐘','10分','計程車到國美館一帶'),
          S('tcart','tcch','taxi','約 10 分鐘','10分','回飯店拿行李'),
@@ -318,23 +384,37 @@ routes:[
  extra:[
   {h:'晚會資訊',items:['<b>2027 台中最強跨年夜</b>','地點：水湳中央公園（西屯區中科路 2966 號）','時間：12/31 18:00 – 1/1 01:00','主持：阿Ken、蔡尚樺','煙火：倒數後 180 秒、1,888 發','電視：三立都會台／綜合台、台視等']},
   {h:'卡司（已公布 15 組，共 20 組）',items:['周湯豪（倒數前壓軸）','美秀集團（倒數後第一組）','理想混蛋（開場）','孫淑媚、TRASH、icyball 冰球樂團、公館青少年','GENBLUE 幻藍小熊、ARKis、陳忻玥、粗大Band、蔡亞露','DJ Double K、Breaking Bad Crew、Beacon Studio']},
-  {h:'晚餐：席樂法式料理',items:['12/31 2 人晚餐 18:00、18:30、19:00 還有位（12/26 查）','只賣套餐，前菜、湯、主餐、甜點一道道上','南屯區永春東七路 869 號 1 樓・04-2255-5587','訂位：inline 線上訂位（4 人以上才收訂金）','網路沒公開價格，訂位時確認跨年夜價格','<b>備案</b>：中山招待所（五權西六街 27 號）18:00–19:00 有位，套餐 NT$2,380＋水資＋10%，每人約 NT$2,700，訂金每人 NT$1,000']},
   {h:'交通',items:['捷運綠線 19:00–02:00 約 7.5 分鐘一班','文華高中站、文心櫻花站都可以走到會場','另有 3 條免費接駁（市府、松竹、轉運中心），17:00–01:30']}]},
-{id:'kaohsiung',c:'--r1',name:'高雄雄嗨趴跨年',short:'高雄',tag:'駁二 → 炭火地中海 → 夢時代 → 旗津',
+{id:'kaohsiung',c:'--r1',name:'高雄雄嗨趴跨年',short:'高雄',tag:'駁二 → 晚餐 → 夢時代 → 旗津',
  sub:'住：鹽埕埔站周邊',desc:'南部最暖，晚上不用穿太多。FLOW 第一次來台灣跨年，HUR+ 現在的團員最後一場。元旦搭渡輪去旗津。',
- stats:[['交通','高鐵約 1 小時 20 分'],['晚餐','CavaFuoco（單點分享）'],['晚會','約 19:00–01:00'],['夜間氣溫','約 17–22°C']],
+ stats:[['交通','高鐵約 1 小時 20 分'],['晚餐',''],['晚會','約 19:00–01:00'],['夜間氣溫','約 17–22°C']],
+ dinners:[
+  {id:'jack',n:'傑克兄弟 愛河店',tag:'美式牛排雙人套餐',price:'主廚精選雙人套餐 NT$2,580＋10%（每人約 NT$1,420，低於預算）',slots:'17:00–20:00 每 15 分鐘都有',
+   fmt:'雙人套餐：蜂蜜黑麥麵包、湯、凱薩沙拉、開胃菜、牛排主菜、海鮮主菜、飲品，依序上菜。',
+   tips:['就在愛河邊、離鹽埕住處很近','兩人用餐可能要和別桌併桌','用餐 2 小時'],
+   addr:'高雄市鹽埕區河西路 6 號',tel:'07-532-6188',book:'https://inline.app/booking/-NKT8ZO7r37zBhvySy56:inline-live-3/-NKT8_A-ZPwyllM-JiPQ',
+   menus:["https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-756ae365-112e-49d4-8807-2b048aa0d25a.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-0615eab6-f4c7-4011-8f25-cea0a33d0022.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-7f3a7248-108e-489b-981b-66ec99ed81ec.jpg"],
+   segs:[S('p2','jack','walk','約 10 分鐘','10分','沿愛河邊走到河西路'),S('jack','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2853,22.6236],[120.302,22.631],[120.302,22.614]])],
+   tl:[['17:20','走到傑克兄弟（愛河邊）'],['17:30','雙人套餐，約 2 小時'],['19:30','走到鹽埕埔站，捷運到凱旋站']]},
+  {id:'cava',n:'CavaFuoco',tag:'炭火地中海（單點）',price:'每人低消 NT$1,800＋10%（約 NT$1,980）',slots:'17:30、18:00、18:30、19:00',
+   fmt:'單點、兩人分享，不是固定套餐；可以請店家依序上菜。炭火海鮮、義式麵、中東香料料理。',
+   tips:['17:30 這輪最晚 19:30 要離席，剛好接晚會','坐吧台可以看主廚用炭火烤海鮮','酒水另計'],
+   addr:'高雄市苓雅區永明街 27 號',tel:'07-211-1913',book:'https://inline.app/booking/-OV5xXqmZ_v6ocRexMGU:inline-live-3/-OV5xY1EpUrgnStDQMMi',
+   menus:["https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-69d27a71-9426-49f7-b0c4-d8d03e928fcd.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-0d6bcda9-57aa-410d-b21c-f0111e9f2742.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-9c08e4c1-21f4-41b1-89ff-26538db67148.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-97ea01c6-3aa7-419f-8cb2-9dcceb0ee14a.jpg"],
+   segs:[S('p2','cava','taxi','約 10 分鐘','10分','計程車到餐廳（永明街）'),S('cava','ksks','mrt','約 20 分鐘','20分','走到中央公園站搭紅線往小港，凱旋站下',[[120.301,22.624],[120.302,22.614]])],
+   tl:[['17:15','計程車到 CavaFuoco'],['17:30','炭火晚餐（第一輪用餐到 19:30）'],['19:40','走到中央公園站搭捷運到凱旋站']]}
+ ],
  days:[
-  {label:'12/31',date:'週四',t:'駁二・炭火晚餐・夢時代跨年',
+  {label:'12/31',date:'週四',t:'駁二・晚餐・夢時代跨年',
    segs:[S('hsr','zy','hsr','約 1 小時 20 分','1.3h','高鐵往南，直達車約 1 小時 20 分',HSR.slice(1,-1)),
          S('zy','yc','mrt','約 25 分鐘','25分','捷運紅線到美麗島站，轉橘線到鹽埕埔站',[[120.302,22.666],[120.302,22.631],[120.295,22.629]]),
          S('yc','p2','walk','約 5 分鐘','5分','走到駁二'),
-         S('p2','cava','taxi','約 10 分鐘','10分','計程車到餐廳（永明街）'),
-         S('cava','ksks','mrt','約 20 分鐘','20分','走到中央公園站搭紅線往小港，凱旋站下',[[120.301,22.624],[120.302,22.614]]),
+         'DINNER',
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
          S('dream','yc','mrt','約 40 分鐘','40分','走回凱旋站搭紅線，美麗島轉橘線回鹽埕埔（人多需排隊）',[[120.3154,22.5968],[120.302,22.614],[120.302,22.631],[120.295,22.629]])],
-   tl:[['10:00','高鐵到左營'],['11:00','捷運到鹽埕放行李，吃午餐'],['13:00','駁二藝術特區、大港橋'],['16:00','回飯店休息'],['17:15','計程車到 CavaFuoco'],['17:30','炭火晚餐（第一輪用餐到 19:30）'],['19:40','走到中央公園站搭捷運到凱旋站'],['20:15','夢時代時代大道晚會'],['24:00','倒數＋亞灣跨年煙火'],['01:00','捷運回飯店']],
-   tips:['CavaFuoco 是單點、兩人分享，不是固定套餐；每人低消 NT$1,800＋10%，可以請店家依序上菜','17:30 這輪最晚 19:30 要離席，剛好接晚會','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩','管制從 15:00 開始，計程車進不去會場周邊'],
-   couple:'坐吧台看主廚用炭火烤海鮮，再一起去港邊等煙火。'},
+   tl:[['10:00','高鐵到左營'],['11:00','捷運到鹽埕放行李，吃午餐'],['13:00','駁二藝術特區、大港橋'],['16:00','回飯店休息'],['DIN'],['20:15','夢時代時代大道晚會'],['24:00','倒數＋亞灣跨年煙火'],['01:00','捷運回飯店']],
+   tips:['輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩','管制從 15:00 開始，計程車進不去會場周邊'],
+   couple:'吃完晚餐，一起去港邊等煙火。'},
   {label:'1/1',date:'週五・元旦',t:'渡輪去旗津・西子灣・回新竹',
    segs:[S('yc','gs','walk','約 12 分鐘','12分','往哈瑪星方向走到鼓山輪渡站',[[120.280,22.624]]),
          S('gs','cj','ferry','約 5 分鐘','5分','鼓山—旗津渡輪，可刷卡',[[120.271,22.618]]),
@@ -351,11 +431,34 @@ routes:[
  extra:[
   {h:'晚會資訊',items:['<b>2027 雄嗨趴</b>','地點：夢時代時代大道（前鎮區）','時間：約 19:00 – 1/1 01:00','主持：木木林葦妮、黃偉晉','煙火：亞灣跨年煙火（規模未公布，2026 年是 240 秒、6,900 發）','電視：年代 MUCH、壹電視']},
   {h:'卡司',items:['FLOW（日本樂團，第一次來台跨年，和 TRASH 同台）','TRASH、宇宙人','彭佳慧、孫淑媚、許富凱','Bii 畢書盡、Janice 閻奕格','Ozone、HUR+（現有團員最後一場）','台鋼雄鷹 Wing Stars']},
-  {h:'晚餐：CavaFuoco',items:['12/31 2 人 17:30、18:00、18:30、19:00 還有位（12/26 查）','炭火、義式、中東香料料理，單點分享','每人低消 NT$1,800＋10%（約 NT$1,980），酒水另計','苓雅區永明街 27 號・07-211-1913','訂位：inline 線上訂位，只接受 30 天內','<b>注意</b>：高雄在 inline 上找不到 12/31 還有位、每人 2,000 左右的固定套餐西餐，這家最接近；想要正式套餐可打電話問飯店西餐廳']},
-  {h:'交通',items:['捷運紅線凱旋站 3 號出口最近','輕軌 C3、C6 有停，C4、C5 17:00 起不停','捷運跨年夜延長到約 02:00']}]},
-{id:'tainan',c:'--r2',name:'台南好 Young 跨年',short:'台南',tag:'赤崁樓 → 法式 5 道 → 永華市政中心 → 安平',
- sub:'住：台南車站周邊',desc:'吃的最好、價格最剛好：尼法法式 5 道套餐每人約 NT$2,000。卡司有玖壹壹、艾怡良、邱鋒澤。元旦去安平。',
- stats:[['交通','高鐵約 1 小時＋沙崙線'],['晚餐','尼法法式（5 道套餐）'],['晚會','18:00–00:30'],['夜間氣溫','約 15–21°C']],
+  {h:'交通',items:['捷運紅線凱旋站 3 號出口最近','輕軌 C3、C6 有停，C4、C5 17:00 起不停','捷運跨年夜延長到約 02:00']},
+  {h:'關於高雄的晚餐',items:['在 inline 上找不到 12/31 還有位、每人 2,000 左右的正式法式套餐','傑克兄弟是有套餐、比較平價的選擇；CavaFuoco 比較精緻但是單點','想要飯店的正式套餐，可以打電話問各大飯店西餐廳']}]},
+{id:'tainan',c:'--r2',name:'台南好 Young 跨年',short:'台南',tag:'赤崁樓 → 法式套餐 → 永華市政中心 → 安平',
+ sub:'住：台南車站周邊',desc:'吃的選擇最好：法式套餐每人約 NT$2,000–2,400，有幾家都還有位。卡司有玖壹壹、艾怡良、邱鋒澤。元旦去安平。',
+ stats:[['交通','高鐵約 1 小時＋沙崙線'],['晚餐',''],['晚會','18:00–00:30'],['夜間氣溫','約 15–21°C']],
+ dinners:[
+  {id:'nephi',n:'尼法法式餐廳',tag:'法式 5 道套餐',price:'主菜 NT$1,680–2,280＋水資 NT$100＋10%（每人約 NT$1,960–2,620）',slots:'18:00（19:00 已滿）',
+   fmt:'5 道套餐：麵包、湯、主菜、主甜點、飲品；可加價升級 8 道（＋NT$600）。晚餐有桌邊火焰甜點。',
+   tips:['訂完 inline 後店家會傳匯款資料：晚餐訂金每人 NT$1,500，匯完回傳後五碼才算訂好','訂位時要先選主菜；過敏或忌口要在 4 天前告知','只收現金或轉帳，不能刷卡'],
+   addr:'台南市北區東豐路 111 號',tel:'06-236-5880',book:'https://inline.app/booking/-L_paS2npuD8KGldtQuD:inline-live-2a466/-L_paS6wWo0ZmDjqGy2c',
+   menus:["https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-de258b3a-f34e-45fc-b245-4c9384242ff3.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-cb8a1d1e-4045-4e0f-9456-b527af829238.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-53760960-de0c-4ab2-ad90-afd137d55a59.jpg"],
+   segs:[S('tnst','nephi','taxi','約 8 分鐘','8分','計程車到東豐路'),S('nephi','tnvenue','taxi','約 15 分鐘','15分','計程車往永華市政中心，管制區外下車走進去')],
+   tl:[['17:45','計程車到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','計程車到永華市政中心']]},
+  {id:'lesoun',n:'Le Söun 太陽法式',tag:'法式晚間套餐',price:'每人 NT$2,180＋10% 起（約 NT$2,400）',slots:'18:30、19:00',
+   fmt:'依當季食材的法式套餐，主菜三選一，常常會多送幾道小點；開放式廚房，可選吧台座位。',
+   tips:['訂位要綁信用卡，每人 NT$1,000（不會先扣款），3 天前取消不扣','就在安平古堡旁，離晚會會場約 2.5 公里','生日或紀念日備註，會招待慶祝蛋糕'],
+   addr:'台南市安平區安北路 169 號',tel:'0978-673-359',book:'https://inline.app/booking/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3/-OPTr2TKYjyM8o0XSUe9',
+   menus:["https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-96284c6f-dc1a-4307-9535-92658484f3f3.jpeg", "https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-181b382e-fc20-4f4d-9771-937ab9e40599.jpeg"],
+   segs:[S('tnst','lesoun','taxi','約 20 分鐘','20分','計程車到安平安北路'),S('lesoun','tnvenue','taxi','約 10 分鐘','10分','計程車往永華市政中心（約 2.5 公里），管制區外下車')],
+   tl:[['18:05','計程車到 Le Söun（安平，約 20 分鐘）'],['18:30','法式套餐，約 2 小時'],['20:40','計程車到永華市政中心']]},
+  {id:'jd',n:'君得餐坊 J.D. Bistro',tag:'地中海料理',price:'無菜單套餐價格要問店家；單點主菜 NT$350–680',slots:'18:00、18:30、19:00、19:30',
+   fmt:'可選無菜單套餐（同桌要選同價位）或單點；只有一位主廚，套餐會一道道上。',
+   tips:['訂位時選無菜單並備註過敏與忌口','只收現金或轉帳','在東區崇善路一帶，離會場比較遠（計程車約 20 分鐘）'],
+   addr:'台南市東區崇善十街 28 巷 1 號',tel:'0966-605-601',book:'https://inline.app/booking/-OP-X8kuciGN_wc-yPK9:inline-live-3/-OP-X8uJO-HK59zAWwjf',
+   menus:["https://inline.imgix.net/menus/-OP-X8kuciGN_wc-yPK9:inline-live-3--OP-X8uJO-HK59zAWwjf-5d25a39d-e4a0-4465-9e10-0c5055130e70.jpeg"],
+   segs:[S('tnst','jd','taxi','約 12 分鐘','12分','計程車到崇善十街'),S('jd','tnvenue','taxi','約 20 分鐘','20分','計程車往永華市政中心，管制區外下車')],
+   tl:[['17:40','計程車到君得餐坊'],['18:00','套餐或單點，約 2 小時'],['20:10','計程車到永華市政中心（約 20 分鐘）']]}
+ ],
  days:[
   {label:'12/31',date:'週四',t:'赤崁樓・法式套餐・市政中心跨年',
    segs:[S('hsr','tnhsr','hsr','約 1 小時','1h','高鐵往南，直達車約 1 小時',HSR.slice(1,6)),
@@ -363,12 +466,11 @@ routes:[
          S('tnst','ckt','walk','約 15 分鐘','15分','沿成功路、民族路走到赤崁樓'),
          S('ckt','sn','walk','約 10 分鐘','10分','往西走到神農街'),
          S('sn','tnst','taxi','約 10 分鐘','10分','回飯店休息、換衣服'),
-         S('tnst','nephi','taxi','約 8 分鐘','8分','計程車到東豐路'),
-         S('nephi','tnvenue','taxi','約 15 分鐘','15分','計程車往永華市政中心，管制區外下車走進去'),
+         'DINNER',
          S('tnvenue','tnst','taxi','約 30 分鐘','30分','散場後走出管制區再叫車，或搭加開公車回車站',[[120.200,22.993]])],
-   tl:[['10:30','高鐵到台南，沙崙線到台南車站'],['11:30','放行李，吃牛肉湯或小吃'],['13:00','赤崁樓'],['14:30','神農街、海安路散步'],['16:00','回飯店休息'],['17:45','計程車到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','計程車到永華市政中心'],['23:50','玖壹壹壓軸'],['24:00','倒數'],['00:30','晚會結束，回飯店']],
-   tips:['尼法訂完 inline 後，店家會傳匯款資料：晚餐訂金每人 NT$1,500，匯完要回傳後五碼才算訂好','訂位時就要先選好主菜；過敏或忌口要在 4 天前告知','現場只收現金或轉帳，不能刷卡','12/31 19:00 那輪已滿，只剩 18:00'],
-   couple:'尼法的火焰甜點會在桌邊表演，是很好的跨年前奏。'},
+   tl:[['10:30','高鐵到台南，沙崙線到台南車站'],['11:30','放行李，吃牛肉湯或小吃'],['13:00','赤崁樓'],['14:30','神農街、海安路散步'],['16:00','回飯店休息'],['DIN'],['23:50','玖壹壹壓軸'],['24:00','倒數'],['00:30','晚會結束，回飯店']],
+   tips:['晚餐選好就訂，跨年夜位子少','永華市政中心周邊會管制，計程車停外圍再走進去'],
+   couple:'吃完法式晚餐，走進人潮等玖壹壹和倒數。'},
   {label:'1/1',date:'週五・元旦',t:'安平古堡・老街・回新竹',
    segs:[S('tnst','apf','taxi','約 20 分鐘','20分','計程車或 2 號公車到安平'),
          S('apf','apo','walk','約 3 分鐘','3分','出古堡就是老街'),
@@ -382,8 +484,8 @@ routes:[
  extra:[
   {h:'晚會資訊',items:['<b>2027 台南好 Young 跨年晚會</b>','地點：永華市政中心西側廣場（安平區永華路二段 6 號）','時間：12/31 18:00 – 1/1 00:30','主持：吳建恆、徐凱希','煙火：尚未公布']},
   {h:'卡司',items:['玖壹壹（壓軸）','艾怡良、邱鋒澤、小宇宋念宇','SHIN WON HO 申原昊、大支','陳華、康康、Solar 頌樂','AcQUA 源少年、ARKis、Saturnday、曾瑋中、Dena']},
-  {h:'晚餐：尼法法式餐廳',items:['12/31 2 人晚餐 18:00 還有位（19:00 已滿，12/26 查）','5 道套餐：麵包、湯、主菜、甜點、飲品，一道道上','主菜價格：澎湖中卷明蝦 NT$1,680、法式小羔羊 NT$1,780、夏多布里昂牛排 NT$1,880、伊比利豬 NT$2,280','另加水資每人 NT$100＋10% 服務費 → 每人約 NT$1,960–2,620','想多吃前菜可升級 8 道（＋NT$600）','北區東豐路 111 號・06-236-5880','訂金每人 NT$1,500（匯款），48 小時前取消可全額退']},
-  {h:'交通',items:['台南沒有捷運，靠公車和計程車','公車 0 左／右、6、10、14、19、70、77 經過市政中心','高鐵台南站有 H31 接駁到市區']}]}
+  {h:'交通',items:['台南沒有捷運，靠公車和計程車','公車 0 左／右、6、10、14、19、70、77 經過市政中心','高鐵台南站有 H31 接駁到市區']},
+  {h:'超出預算的選擇',items:['FUKAI（東區）：12/31 有位，但只供應聖誕跨年特別套餐 NT$3,980 起','Principe 原則（北區）：12/31 18:30 有位，跨年檔期菜單 NT$4,800']}]}
 ],
 base:{
  polys:[
@@ -445,13 +547,21 @@ const MODE={car:'包車',hsr:'高鐵',train:'火車',mrt:'捷運',lrt:'輕軌',b
 const MS={car:'車',hsr:'高鐵',train:'火車',mrt:'捷運',lrt:'輕軌',bus:'公車',walk:'走',bike:'騎',shuttle:'接駁',taxi:'車',ferry:'船',boat:'船'};
 const PL=CFG.places, ROUTES=CFG.routes;
 ROUTES.forEach(r=>{r.days=r.days.map(d=>JSON.parse(JSON.stringify(d)));});
+/* dinner options: each route can list several restaurants; 'DINNER' in a day's segs expands to every option's segments (tagged dv) */
+const DSEL=ROUTES.map(r=>{let v=0;try{const k=localStorage.getItem('ny-din-'+r.id);const i=(r.dinners||[]).findIndex(x=>x.id===k);if(i>=0)v=i;}catch(e){}return v;});
+ROUTES.forEach(r=>r.days.forEach(d=>{const out=[];d.segs.forEach(x=>{if(x==='DINNER')(r.dinners||[]).forEach((dn,k)=>dn.segs.forEach(q=>out.push({...JSON.parse(JSON.stringify(q)),dv:k})));else out.push(x);});d.segs=out;}));
+const vis=s=>s.dv===undefined||s.dv===DSEL[s.r];
+const DINP={};ROUTES.forEach((r,ri)=>(r.dinners||[]).forEach((dn,k)=>{DINP[dn.id]={r:ri,k};}));
+const curDin=ri=>{const r=ROUTES[ri];return r.dinners?r.dinners[DSEL[ri]]:null;};
+const tlOf=(ri,d)=>d.tl.flatMap(e=>e[0]==='DIN'?((curDin(ri)||{}).tl||[]):[e]);
+const statsOf=ri=>ROUTES[ri].stats.map(([k,v])=>k==='晚餐'&&curDin(ri)?[k,curDin(ri).n]:[k,v]);
 const SEG=[];
 ROUTES.forEach((r,ri)=>r.days.forEach((d,di)=>d.segs.forEach(s=>{
   s.r=ri;s.d=di;s.id=SEG.length;
   s.pts=[[PL[s.f].lo,PL[s.f].la],...(s.mid||[]),[PL[s.t].lo,PL[s.t].la]].map(p=>[X(p[0]),Y(p[1])]);
   s.len=s.pts.slice(1).reduce((a,q,k)=>a+Math.hypot(q[0]-s.pts[k][0],q[1]-s.pts[k][1]),0);
   SEG.push(s);})));
-ROUTES.forEach(r=>r.days.forEach(d=>{d.stops=[d.segs[0].f,...d.segs.map(s=>s.t)];}));
+ROUTES.forEach(r=>r.days.forEach(d=>{Object.defineProperty(d,'stops',{configurable:true,get(){const v=d.segs.filter(vis);return [v[0].f,...v.map(s=>s.t)];}});}));
 
 /* base map */
 const P=pts=>pts.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ');
@@ -490,7 +600,7 @@ for(const id in PL){const p=PL[id];const pg=el('g',{class:'pin '+(p.m?'major':'m
   addS(pg,X(p.lo),Y(p.la));pinEls[id]=pg;
   bindHover(pg,ev=>placeTip(id,ev.clientX,ev.clientY),()=>pg.classList.add('hl'),()=>pg.classList.remove('hl'));}
 
-const ADDR={"hsr": {"pid": "ChIJcZS36Kk3aDQRUH1UctWAeuc", "q": "高鐵新竹站", "a": "Zhubei City, Hsinchu County, Taiwan 302", "lat": 24.80714, "lon": 121.04048}, "zy": {"pid": "ChIJVXhMJCsFbjQR9-DVjEq6Ah0", "q": "高鐵左營站", "a": "No. 105, Gaotie Rd, Zuoying District, Kaohsiung City, Taiwan 813", "lat": 22.68731, "lon": 120.30736}, "yc": {"pid": "ChIJz2CQF3cEbjQRsaYILt1u1r4", "q": "捷運鹽埕埔站", "a": "No. 70, Fuye Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.6235, "lon": 120.28378}, "p2": {"pid": "ChIJW8ThIHYEbjQR8k12HL3R1uY", "q": "駁二藝術特區", "a": "No. 1, Dayong Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.61998, "lon": 120.28153}, "xzw": {"pid": "ChIJK14oxggEbjQR7C0EK_wuKQM", "q": "西子灣", "a": "Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.62819, "lon": 120.26449}, "dream": {"pid": "ChIJJ9PJ63IDbjQR-dpo3hF9MZI", "q": "夢時代購物中心", "a": "No. 789, Zhonghua 5th Rd, Cianjhen District, Kaohsiung City, Taiwan 806", "lat": 22.59487, "lon": 120.30575}, "gs": {"pid": "ChIJg1VQtfUDbjQR5xvpkq1UyfI", "q": "鼓山輪渡站", "a": "No. 1, Binhai 2nd Rd, Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.61979, "lon": 120.27006}, "cj": {"pid": "ChIJw5Es9fEDbjQRwouNEzeC4bA", "q": "旗津天后宮", "a": "No. 93, Miaoqian Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.61337, "lon": 120.26837}, "cjb": {"pid": "ChIJpUASyeoDbjQRxlnmoOXkT0A", "q": "旗津海岸公園", "a": "No. 990, Qijin 3rd Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.60111, "lon": 120.27382}, "tchsr": {"pid": "ChIJf5E136M-aTQRrbA-aDZfycA", "q": "高鐵台中站", "a": "台中市烏日區高鐵東一路8號", "lat": 24.11006, "lon": 120.61419}, "tcch": {"pid": "ChIJ035H2I09aTQRXcRsZ06hq9Y", "q": "台中捷運市政府站", "a": "台中市西屯區文心路二段（市政府站）", "lat": 24.16162, "lon": 120.64861}, "tcart": {"pid": "ChIJyVHkNqY9aTQRDilsyqDVfbg", "q": "國立台灣美術館", "a": "台中市西區五權西路一段2號", "lat": 24.14119, "lon": 120.66331}, "tcsj": {"pid": "ChIJ-6EWw6E9aTQR3zvU6TYesbg", "q": "審計新村", "a": "台中市西區民生路368巷", "lat": 24.14461, "lon": 120.66284}, "xile": {"pid": "ChIJs-qET-49aTQRPJwxdFarp3U", "q": "席樂法式料理", "a": "台中市南屯區永春東七路869號1樓", "lat": 24.14985, "lon": 120.63314}, "zsz": {"pid": "ChIJg3ZFNaQ9aTQRVtKqwbhctg8", "q": "中山招待所", "a": "台中市西區五權西六街27號", "lat": 24.13862, "lon": 120.65892}, "tcwh": {"pid": "ChIJ5x1zYikWaTQRJmCX2Otrk28", "q": "台中捷運文華高中站", "a": "台中市西屯區文心路三段（文華高中站）", "lat": 24.17135, "lon": 120.66022}, "tcvenue": {"pid": "ChIJq9e1KgAXaTQR3WQPuKBkw1s", "q": "水湳中央公園", "a": "台中市西屯區中科路2966號", "lat": 24.17817, "lon": 120.65525}, "cava": {"pid": "ChIJRe0v8lYFbjQRXS0Xhfn18iA", "q": "CavaFuoco", "a": "高雄市苓雅區永明街27號", "lat": 22.61796, "lon": 120.29417}, "ksks": {"pid": "ChIJPUFu_WsDbjQRVfJlGvzuKFQ", "q": "高雄捷運凱旋站", "a": "高雄市前鎮區中山三路1號", "lat": 22.59679, "lon": 120.31544}, "tnhsr": {"pid": "ChIJfXKoA6ZzbjQRrgQ9yogpRsI", "q": "高鐵台南站", "a": "台南市歸仁區歸仁大道100號", "lat": 22.92464, "lon": 120.28566}, "tnst": {"pid": "ChIJCaqM84x2bjQRRqzST46i6cM", "q": "台南火車站", "a": "台南市東區前鋒路210號", "lat": 22.99709, "lon": 120.21298}, "ckt": {"pid": "ChIJbYl7d2F2bjQRnFdvyMBuZfI", "q": "赤崁樓", "a": "台南市中西區民族路二段212號", "lat": 22.99748, "lon": 120.20254}, "sn": {"pid": "ChIJn4ahgmZ2bjQRRpYB7Ku1hcU", "q": "神農街", "a": "台南市中西區神農街", "lat": 22.99757, "lon": 120.19655}, "nephi": {"pid": "ChIJ8RWk_e12bjQRwspg_RCUNWo", "q": "尼法法式餐廳", "a": "台南市北區東豐路111號", "lat": 23.00385, "lon": 120.21704}, "tnvenue": {"pid": "ChIJh1m-qXN2bjQRgp_UbPtMLiM", "q": "台南市政府永華市政中心", "a": "台南市安平區永華路二段6號", "lat": 22.99224, "lon": 120.18505}, "apf": {"pid": "ChIJZ-TjeHN2bjQR8a3Jat0VHps", "q": "安平古堡", "a": "台南市安平區國勝路82號", "lat": 23.00151, "lon": 120.16062}, "apo": {"pid": "ChIJ_____wN2bjQRIOio8uGV_Og", "q": "安平老街", "a": "台南市安平區延平街", "lat": 23.00072, "lon": 120.16164}};
+const ADDR={"hsr": {"pid": "ChIJcZS36Kk3aDQRUH1UctWAeuc", "q": "高鐵新竹站", "a": "Zhubei City, Hsinchu County, Taiwan 302", "lat": 24.80714, "lon": 121.04048}, "zy": {"pid": "ChIJVXhMJCsFbjQR9-DVjEq6Ah0", "q": "高鐵左營站", "a": "No. 105, Gaotie Rd, Zuoying District, Kaohsiung City, Taiwan 813", "lat": 22.68731, "lon": 120.30736}, "yc": {"pid": "ChIJz2CQF3cEbjQRsaYILt1u1r4", "q": "捷運鹽埕埔站", "a": "No. 70, Fuye Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.6235, "lon": 120.28378}, "p2": {"pid": "ChIJW8ThIHYEbjQR8k12HL3R1uY", "q": "駁二藝術特區", "a": "No. 1, Dayong Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.61998, "lon": 120.28153}, "xzw": {"pid": "ChIJK14oxggEbjQR7C0EK_wuKQM", "q": "西子灣", "a": "Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.62819, "lon": 120.26449}, "dream": {"pid": "ChIJJ9PJ63IDbjQR-dpo3hF9MZI", "q": "夢時代購物中心", "a": "No. 789, Zhonghua 5th Rd, Cianjhen District, Kaohsiung City, Taiwan 806", "lat": 22.59487, "lon": 120.30575}, "gs": {"pid": "ChIJg1VQtfUDbjQR5xvpkq1UyfI", "q": "鼓山輪渡站", "a": "No. 1, Binhai 2nd Rd, Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.61979, "lon": 120.27006}, "cj": {"pid": "ChIJw5Es9fEDbjQRwouNEzeC4bA", "q": "旗津天后宮", "a": "No. 93, Miaoqian Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.61337, "lon": 120.26837}, "cjb": {"pid": "ChIJpUASyeoDbjQRxlnmoOXkT0A", "q": "旗津海岸公園", "a": "No. 990, Qijin 3rd Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.60111, "lon": 120.27382}, "tchsr": {"pid": "ChIJf5E136M-aTQRrbA-aDZfycA", "q": "高鐵台中站", "a": "台中市烏日區高鐵東一路8號", "lat": 24.11006, "lon": 120.61419}, "tcch": {"pid": "ChIJ035H2I09aTQRXcRsZ06hq9Y", "q": "台中捷運市政府站", "a": "台中市西屯區文心路二段（市政府站）", "lat": 24.16162, "lon": 120.64861}, "tcart": {"pid": "ChIJyVHkNqY9aTQRDilsyqDVfbg", "q": "國立台灣美術館", "a": "台中市西區五權西路一段2號", "lat": 24.14119, "lon": 120.66331}, "tcsj": {"pid": "ChIJ-6EWw6E9aTQR3zvU6TYesbg", "q": "審計新村", "a": "台中市西區民生路368巷", "lat": 24.14461, "lon": 120.66284}, "xile": {"pid": "ChIJs-qET-49aTQRPJwxdFarp3U", "q": "席樂法式料理", "a": "台中市南屯區永春東七路869號1樓", "lat": 24.14985, "lon": 120.63314}, "zsz": {"pid": "ChIJg3ZFNaQ9aTQRVtKqwbhctg8", "q": "中山招待所", "a": "台中市西區五權西六街27號", "lat": 24.13862, "lon": 120.65892}, "tcwh": {"pid": "ChIJ5x1zYikWaTQRJmCX2Otrk28", "q": "台中捷運文華高中站", "a": "台中市西屯區文心路三段（文華高中站）", "lat": 24.17135, "lon": 120.66022}, "tcvenue": {"pid": "ChIJq9e1KgAXaTQR3WQPuKBkw1s", "q": "水湳中央公園", "a": "台中市西屯區中科路2966號", "lat": 24.17817, "lon": 120.65525}, "cava": {"pid": "ChIJRe0v8lYFbjQRXS0Xhfn18iA", "q": "CavaFuoco", "a": "高雄市苓雅區永明街27號", "lat": 22.61796, "lon": 120.29417}, "ksks": {"pid": "ChIJPUFu_WsDbjQRVfJlGvzuKFQ", "q": "高雄捷運凱旋站", "a": "高雄市前鎮區中山三路1號", "lat": 22.59679, "lon": 120.31544}, "tnhsr": {"pid": "ChIJfXKoA6ZzbjQRrgQ9yogpRsI", "q": "高鐵台南站", "a": "台南市歸仁區歸仁大道100號", "lat": 22.92464, "lon": 120.28566}, "tnst": {"pid": "ChIJCaqM84x2bjQRRqzST46i6cM", "q": "台南火車站", "a": "台南市東區前鋒路210號", "lat": 22.99709, "lon": 120.21298}, "ckt": {"pid": "ChIJbYl7d2F2bjQRnFdvyMBuZfI", "q": "赤崁樓", "a": "台南市中西區民族路二段212號", "lat": 22.99748, "lon": 120.20254}, "sn": {"pid": "ChIJn4ahgmZ2bjQRRpYB7Ku1hcU", "q": "神農街", "a": "台南市中西區神農街", "lat": 22.99757, "lon": 120.19655}, "nephi": {"pid": "ChIJ8RWk_e12bjQRwspg_RCUNWo", "q": "尼法法式餐廳", "a": "台南市北區東豐路111號", "lat": 23.00385, "lon": 120.21704}, "tnvenue": {"pid": "ChIJh1m-qXN2bjQRgp_UbPtMLiM", "q": "台南市政府永華市政中心", "a": "台南市安平區永華路二段6號", "lat": 22.99224, "lon": 120.18505}, "apf": {"pid": "ChIJZ-TjeHN2bjQR8a3Jat0VHps", "q": "安平古堡", "a": "台南市安平區國勝路82號", "lat": 23.00151, "lon": 120.16062}, "apo": {"pid": "ChIJ_____wN2bjQRIOio8uGV_Og", "q": "安平老街", "a": "台南市安平區延平街", "lat": 23.00072, "lon": 120.16164}, "yashi": {"pid": "ChIJCViLL-k9aTQRjlcpPKMcCtY", "q": "雅室牛排 台中七期店", "a": "台中市西屯區朝富路137號", "lat": 24.16443, "lon": 120.63649}, "douniu": {"pid": "ChIJrTfsL6Y9aTQROiP7gYxB4cY", "q": "荳牛西班牙料理", "a": "台中市西區五權西四街114號", "lat": 24.13567, "lon": 120.66248}, "ret": {"pid": "ChIJ2zPkMos9aTQR39X0I-JlpLA", "q": "迴鮭 Return", "a": "台中市西屯區杏林路83巷7號", "lat": 24.16805, "lon": 120.64312}, "jack": {"pid": "ChIJwaxCBnkEbjQRRrSr2Nxo93o", "q": "傑克兄弟 高雄愛河店", "a": "高雄市鹽埕區河西路6號", "lat": 22.62174, "lon": 120.28904}, "lesoun": {"pid": "ChIJAfA1ptx3bjQRanSuq-lGTVg", "q": "Le Söun 太陽法式料理", "a": "台南市安平區安北路169號", "lat": 23.00267, "lon": 120.16048}, "jd": {"pid": "ChIJizQbt8p1bjQRU9BcL5gIHSo", "q": "君得餐坊 J.D. Bistro", "a": "台南市東區崇善十街28巷1號", "lat": 22.97121, "lon": 120.23129}};
 const enc=encodeURIComponent;
 function mapUrls(id){const p=PL[id],a=ADDR[id]||{};const q=a.q||p.n;
   const g='https://www.google.com/maps/search/?api=1&query='+enc(q)+(a.pid?'&query_place_id='+a.pid:'');
@@ -571,13 +681,14 @@ function go(r,d,noScroll){st.r=r;st.d=d;render();if(!noScroll&&matchMedia('(max-
 const KEY=`<div class="key"><span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>鐵路・捷運・公車</span><span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5"/></svg>船・計程車</span><span><svg width="26" height="6"><line x1="2" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="1 6" stroke-linecap="round"/></svg>步行・單車</span></div>`;
 function applyMap(){
   hideTip();
-  const act=s=>st.r>=0&&s.r===st.r&&(st.d<0||s.d===st.d);
+  const act=s=>st.r>=0&&s.r===st.r&&(st.d<0||s.d===st.d)&&vis(s);
   svg.classList.toggle('dim',st.r>=0);
-  SEG.forEach(s=>{const on=act(s);s.g.classList.toggle('on',on);s.badge.classList.toggle('on',on);s.g.classList.remove('hl');s.badge.classList.remove('hl');if(on)rLayer.append(s.g);});
+  SEG.forEach(s=>{const on=act(s);s.g.classList.toggle('off',!vis(s));s.badge.classList.toggle('off',!vis(s));s.g.classList.toggle('on',on);s.badge.classList.toggle('on',on);s.g.classList.remove('hl');s.badge.classList.remove('hl');if(on)rLayer.append(s.g);});
   const stops=new Set();if(st.r>=0)ROUTES[st.r].days.forEach((d,i)=>{if(st.d<0||st.d===i)d.stops.forEach(x=>stops.add(x));});
   for(const id in pinEls)pinEls[id].classList.toggle('on',stops.has(id));
+  for(const id in DINP)if(pinEls[id])pinEls[id].classList.toggle('off',DSEL[DINP[id].r]!==DINP[id].k);
   const actS=SEG.filter(act),loc=actS.filter(s=>s.mode!=='hsr');
-  const pts=st.r<0?SEG.flatMap(s=>s.pts):(loc.length?loc:actS).flatMap(s=>s.pts);
+  const pts=st.r<0?SEG.filter(vis).flatMap(s=>s.pts):(loc.length?loc:actS).flatMap(s=>s.pts);
   animateTo(fit(pts,CFG.minFit||16));
 }
 function renderLegend(){
@@ -587,13 +698,14 @@ function renderLegend(){
     legend.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go(+b.dataset.r,-1,true));return;}
   const r=ROUTES[st.r];legend.style.setProperty('--c',`var(${r.c})`);
   let h=`<div><h3 style="color:var(${r.c})">${r.name}</h3><p class="sub">${r.sub||''}</p></div>
-  <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${t}</button>`).join('')}</div><ol class="iti">`;
+  <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${t}</button>`).join('')}</div>${r.dinners?`<label class="dinsel">晚餐<select id="dinSel">${r.dinners.map((dn,k)=>`<option value="${k}"${k===DSEL[st.r]?' selected':''}>${dn.n}・${dn.tag}</option>`).join('')}</select></label>`:''}<ol class="iti">`;
   r.days.forEach((d,di)=>{if(st.d>=0&&st.d!==di)return;
     const stop=id=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"></span>${PL[id].n}</button>${mlinks(id)}</li>`;
-    h+=`<li class="dh">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.segs[0].f);
-    d.segs.forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span>${s.dur}</span><small>${s.how}</small></li>`+stop(s.t);});});
+    h+=`<li class="dh">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0]);
+    d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span>${s.dur}</span><small>${s.how}</small></li>`+stop(s.t);});});
   legend.innerHTML=h+'</ol>'+KEY;
   legend.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.d;applyMap();renderLegend();});
+  const ds=legend.querySelector('#dinSel');if(ds)ds.onchange=()=>setDin(st.r,+ds.value,false);
   legend.querySelectorAll('.hop').forEach(row=>{const s=SEG[+row.dataset.s];
     const on=()=>{hlSeg(s,true);const [cx,cy]=worldToClient(...s.midW);const rc=chart.getBoundingClientRect();if(cx>rc.left&&cx<rc.right&&cy>rc.top&&cy<rc.bottom)segTip(s,cx,cy);};
     const off=()=>{hlSeg(s,false);hideTip();};
@@ -607,25 +719,37 @@ function renderLegend(){
 const list=(items,cls)=>`<ul${cls?` class="${cls}"`:''}>${items.map(t=>`<li>${t}</li>`).join('')}</ul>`;
 function renderPane(){
   if(st.r<0){
-    pane.innerHTML=`<section><div class="sec-h"><h2>${CFG.cmpTitle}</h2><p>點一張卡片看細節</p></div><div class="rgrid">${ROUTES.map((r,i)=>`<button class="rcard" type="button" data-r="${i}" style="--c:var(${r.c})"><b>${r.name}</b><span>${r.desc}</span>${r.stats.map(([k,v])=>`<span class="mini">${k}：${v}</span>`).join('')}</button>`).join('')}</div></section>
+    pane.innerHTML=`<section><div class="sec-h"><h2>${CFG.cmpTitle}</h2><p>點一張卡片看細節</p></div><div class="rgrid">${ROUTES.map((r,i)=>`<button class="rcard" type="button" data-r="${i}" style="--c:var(${r.c})"><b>${r.name}</b><span>${r.desc}</span>${statsOf(i).map(([k,v])=>`<span class="mini">${k}：${v}</span>`).join('')}</button>`).join('')}</div></section>
     ${CFG.info&&CFG.info.length?`<section><div class="sec-h"><h2>${CFG.infoTitle}</h2></div><div class="info">${CFG.info.map(c=>`<div class="card"><h3>${c.h}</h3>${list(c.items)}</div>`).join('')}</div></section>`:''}`;
     pane.querySelectorAll('.rcard[data-r]').forEach(b=>b.onclick=()=>{go(+b.dataset.r,-1,true);toMap();});
     return;}
   const r=ROUTES[st.r];
   pane.innerHTML=`<div style="--c:var(${r.c});display:grid;gap:16px">
   <div class="rhead"><h2>${r.name}</h2><p>${r.desc}</p></div>
-  <div class="stats">${r.stats.map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+  <div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
   <div class="pgrid">${r.days.map((d,di)=>`<article class="card"><span class="ctag">${d.label?d.label.toUpperCase():'DAY '+(di+1)}${d.date?'・'+d.date:''}</span><h3>${d.t}</h3>
-    <ul class="tl">${d.tl.map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join('')}</ul>
-    <div class="hops">${d.segs.map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
+    <ul class="tl">${tlOf(st.r,d).map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join('')}</ul>
+    <div class="hops">${d.segs.filter(vis).map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
     ${PLACE_LIST(d.stops)}
     <h3 style="font-size:15px">注意事項</h3>${list(d.tips,'warn')}
     ${d.couple?`<div class="couple">${d.couple}</div>`:''}
     <button class="tab" type="button" data-showd="${di}" style="justify-self:start">在地圖上看這一天</button></article>`).join('')}</div>
+  ${r.dinners?dinBlock(st.r):''}
   <div class="info">${(r.extra||[]).map(c=>`<div class="card"><h3>${c.h}</h3>${list(c.items)}</div>`).join('')}</div></div>`;
+  pane.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>setDin(st.r,+b.dataset.pick,true));
   pane.querySelectorAll('[data-zs]').forEach(c=>{const s=SEG[+c.dataset.zs];c.onmouseenter=()=>hlSeg(s,true);c.onmouseleave=()=>hlSeg(s,false);c.onclick=()=>{animateTo(fit(s.pts,10));toMap();};});
   pane.querySelectorAll('[data-showd]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.showd;applyMap();renderLegend();toMap();});
 }
+function dinBlock(ri){const r=ROUTES[ri];
+  return `<section class="dins" id="dins"><div class="sec-h"><h2>晚餐選擇</h2><p>按「選這家」，地圖、交通和時間表會換成這家</p></div><div class="dgrid">${r.dinners.map((dn,k)=>{const sel=k===DSEL[ri];return `<article class="dcard${sel?' sel':''}">
+    <div class="dh"><b>${dn.n}</b><span class="dtag">${dn.tag}</span></div>
+    <div class="dmeta"><span><b>價格</b>${dn.price}</span><span><b>12/31 空位</b>${dn.slots}</span><span><b>地址</b>${dn.addr}・${dn.tel}</span></div>
+    <p>${dn.fmt}</p>${list(dn.tips)}
+    ${dn.menus.length?`<div class="menus" aria-label="${dn.n} 菜單">${dn.menus.map((u,j)=>`<a href="${u}?w=1600" target="_blank" rel="noopener"><img loading="lazy" src="${u}?w=360&auto=format" alt="${dn.n} 菜單 ${j+1}" onerror="this.parentNode.remove()"></a>`).join('')}</div>`:'<p class="nomenu">沒有提供線上菜單</p>'}
+    <div class="row"><button class="tab pick" type="button" data-pick="${k}" aria-pressed="${sel}">${sel?'已選這家':'選這家'}</button><a href="${dn.book}" target="_blank" rel="noopener">inline 訂位與完整菜單</a>${mlinks(dn.id)}</div></article>`;}).join('')}</div>
+    <p class="dnote">空位是 2026/12/26 查的 2 人晚餐時段，名額隨時會變；菜單圖片來自各餐廳的 inline 訂位頁，點圖可放大。</p></section>`;}
+function setDin(ri,k,keep){DSEL[ri]=k;try{localStorage.setItem('ny-din-'+ROUTES[ri].id,ROUTES[ri].dinners[k].id);}catch(e){}
+  const y=keep?window.scrollY:0;render();if(keep)window.scrollTo(0,y);}
 function render(){
   sideBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===st.r+1)));
   document.getElementById('mapTitle').textContent=st.r<0?'路線地圖':ROUTES[st.r].short+'路線圖';
