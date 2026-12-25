@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="新竹出發兩天一夜，四條大眾運輸路線與每月推薦。">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+/* real basemap tiles (OpenStreetMap data, CARTO style) under the SVG overlay */
+#svg>rect,#svg>.grid,#svg>polygon,#svg>path,#svg>g.lbl{display:none}
+#svg .tiles image{pointer-events:none}
+.chart{background:#ece9e2}
+@media (prefers-color-scheme: dark){.chart{background:#1f2326}}
+.pin text{stroke:var(--paper);stroke-width:3.5px}
+.route{filter:drop-shadow(0 0 1.5px var(--paper))}
+.attr{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.4;color:var(--muted);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:0 5px;border-radius:4px;pointer-events:auto}
+.attr a{color:inherit}
+</style>
 <title>新竹出發兩天一夜</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -246,6 +256,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <div class="mapbox">
         <div class="chart" id="chart">
           <svg id="svg" viewBox="0 0 640 500" role="img" aria-label="新竹苗栗互動路線圖"></svg>
+          <div class="attr">底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div>
           <div class="ctls">
             <button class="ctl" id="zin" type="button" aria-label="放大">+</button>
             <button class="ctl" id="zout" type="button" aria-label="縮小">−</button>
@@ -260,7 +271,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       </div>
     </section>
     <div id="pane"></div>
-    <footer>班次、票價與開放時間會變動，出發前請以台鐵、台灣好行、客運與景點官網公告為準。季節資訊為往年大約時間，實際依當年花況與天氣。地圖為示意。</footer>
+    <footer>班次、票價與開放時間會變動，出發前請以台鐵、台灣好行、客運與景點官網公告為準。季節資訊為往年大約時間，實際依當年花況與天氣。地圖上的路線線條為示意，實際路線請點 Google 地圖連結。</footer>
   </main>
 </div>
 </div>
@@ -268,10 +279,38 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 <script>
 (function(){
 const LON0=120.6, LAT1=24.925, K=800, W=640, H=500, AR=W/H;
-const X=lo=>(lo-LON0)*K, Y=la=>(LAT1-la)*K;
+const MR=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360)), DEG=180/Math.PI;
+const MY=MR(LAT1)*DEG*K;
+const X=lo=>(lo-LON0)*K, Y=la=>MY-MR(la)*DEG*K;
 const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('svg'), chart=document.getElementById('chart'), tip=document.getElementById('tip');
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+
+/* basemap tiles: OpenStreetMap data, CARTO Voyager style (dark_all in dark mode) */
+const tileG=el('g',{class:'tiles'});
+const TSTYLE=matchMedia('(prefers-color-scheme: dark)').matches?'dark_all':'rastertiles/voyager';
+const tCache=new Map();let tZ=-1,tNeed=new Set();
+function tPrune(){let all=true;tNeed.forEach(k=>{const im=tCache.get(k);if(im&&!im.dataset.ok)all=false;});
+  tCache.forEach((im,k)=>{if(tNeed.has(k))return;if(all||+im.dataset.z===tZ){im.remove();tCache.delete(k);}});}
+function updTiles(ppu){
+  const hi=(devicePixelRatio||1)>1;let z=Math.round(Math.log2(ppu*K*360/256));z=Math.max(3,Math.min(19,z));
+  const n=2**z,tw=360*K/n,M=Math.PI;
+  const jm=y=>(M-(MY-y)/(K*DEG))/(2*M)*n, im0=x=>(x/K+LON0+180)/360*n;
+  const i0=Math.floor(im0(view.x)),i1=Math.floor(im0(view.x+view.w)),j0=Math.max(0,Math.floor(jm(view.y))),j1=Math.min(n-1,Math.floor(jm(view.y+view.h)));
+  if((i1-i0+1)*(j1-j0+1)>120)return;
+  const need=new Set();
+  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=z+'/'+i+'/'+j;need.add(k);
+    let im=tCache.get(k);
+    if(!im){im=document.createElementNS(NS,'image');
+      const x=(i*360/n-180-LON0)*K,y=MY-(M-j*2*M/n)*DEG*K,o=tw*0.004;
+      im.setAttribute('x',x-o);im.setAttribute('y',y-o);im.setAttribute('width',tw+2*o);im.setAttribute('height',tw+2*o);
+      im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;
+      const ii=((i%n)+n)%n;
+      im.setAttribute('href',`https://${'abcd'[(ii+j)%4]}.basemaps.cartocdn.com/${TSTYLE}/${z}/${ii}/${j}${hi?'@2x':''}.png`);
+      const done=()=>{im.dataset.ok=1;tPrune();};im.addEventListener('load',done);im.addEventListener('error',done);
+      tCache.set(k,im);}
+    if(z!==tZ||!im.parentNode)tileG.appendChild(im);}
+  tZ=z;tNeed=need;tPrune();}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MODE={hsr:'高鐵',train:'火車',bus:'公車',walk:'步行',bike:'單車',shuttle:'接駁',taxi:'計程車'};
 const MS={hsr:'高鐵',train:'火車',bus:'公車',walk:'走',bike:'騎',shuttle:'接駁',taxi:'車'};
@@ -518,7 +557,7 @@ function setView(v){
   const r=svg.getBoundingClientRect();if(!r.width)return;
   const ppu=r.width/view.w;SEG.forEach(q=>q.badge.classList.toggle('tiny',q.len*ppu<56));
   const pxPerKm=ppu*K/101;const nice=[0.2,0.5,1,2,5,10,20,50].find(n=>n*pxPerKm>=60)||50;
-  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';
+  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';updTiles(ppu);
 }
 function animateTo(t){cancelAnimationFrame(anim);if(reduce){setView(t);return;}
   const f={...view},t0=performance.now(),Dur=750,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;

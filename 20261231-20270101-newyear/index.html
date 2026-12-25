@@ -191,6 +191,16 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .plist{list-style:none!important;padding:0!important;margin:0;display:grid;gap:10px}
 .plist li{display:grid;gap:1px;font-size:13px}
 .plist .ad,.ad{color:var(--muted);font-size:12px}
+
+/* real basemap tiles (OpenStreetMap data, CARTO style) under the SVG overlay */
+#svg>rect,#svg>.grid,#svg>polygon,#svg>path,#svg>g.lbl{display:none}
+#svg .tiles image{pointer-events:none}
+.chart{background:#ece9e2}
+@media (prefers-color-scheme: dark){.chart{background:#1f2326}}
+.pin text{stroke:var(--paper);stroke-width:3.5px}
+.route{filter:drop-shadow(0 0 1.5px var(--paper))}
+.attr{position:absolute;right:6px;bottom:4px;font-size:10px;line-height:1.4;color:var(--muted);background:color-mix(in srgb,var(--paper) 80%,transparent);padding:0 5px;border-radius:4px;pointer-events:auto}
+.attr a{color:inherit}
 </style>
 </head>
 <body>
@@ -214,6 +224,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       <div class="mapbox">
         <div class="chart" id="chart">
           <svg id="svg" viewBox="0 0 640 500" role="img" aria-label="互動路線圖"></svg>
+          <div class="attr">底圖 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a></div>
           <div class="ctls">
             <button class="ctl" id="zin" type="button" aria-label="放大">+</button>
             <button class="ctl" id="zout" type="button" aria-label="縮小">−</button>
@@ -228,7 +239,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
       </div>
     </section>
     <div id="pane"></div>
-    <footer>卡司、時程整理自各市政府公告與新聞報導（2026 年 12 月），演出順序與交通管制以官方最後公告為準。餐廳空位是 2026/12/26 在 inline 訂位系統查到的 2 人晚餐時段，名額隨時會變，請盡快訂。價格為大約值，地圖為示意。</footer>
+    <footer>卡司、時程整理自各市政府公告與新聞報導（2026 年 12 月），演出順序與交通管制以官方最後公告為準。餐廳空位是 2026/12/26 在 inline 訂位系統查到的 2 人晚餐時段，名額隨時會變，請盡快訂。價格為大約值，地圖上的路線線條為示意，實際路線請點 Google 地圖連結。</footer>
   </main>
 </div>
 </div>
@@ -398,10 +409,38 @@ base:{
 }};
 
 const {LON0,LAT1,K,W,H}=CFG; const AR=W/H;
-const X=lo=>(lo-LON0)*K, Y=la=>(LAT1-la)*K;
+const MR=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360)), DEG=180/Math.PI;
+const MY=MR(LAT1)*DEG*K;
+const X=lo=>(lo-LON0)*K, Y=la=>MY-MR(la)*DEG*K;
 const NS='http://www.w3.org/2000/svg';
 const svg=document.getElementById('svg'), chart=document.getElementById('chart'), tip=document.getElementById('tip');
 const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;};
+
+/* basemap tiles: OpenStreetMap data, CARTO Voyager style (dark_all in dark mode) */
+const tileG=el('g',{class:'tiles'});
+const TSTYLE=matchMedia('(prefers-color-scheme: dark)').matches?'dark_all':'rastertiles/voyager';
+const tCache=new Map();let tZ=-1,tNeed=new Set();
+function tPrune(){let all=true;tNeed.forEach(k=>{const im=tCache.get(k);if(im&&!im.dataset.ok)all=false;});
+  tCache.forEach((im,k)=>{if(tNeed.has(k))return;if(all||+im.dataset.z===tZ){im.remove();tCache.delete(k);}});}
+function updTiles(ppu){
+  const hi=(devicePixelRatio||1)>1;let z=Math.round(Math.log2(ppu*K*360/256));z=Math.max(3,Math.min(19,z));
+  const n=2**z,tw=360*K/n,M=Math.PI;
+  const jm=y=>(M-(MY-y)/(K*DEG))/(2*M)*n, im0=x=>(x/K+LON0+180)/360*n;
+  const i0=Math.floor(im0(view.x)),i1=Math.floor(im0(view.x+view.w)),j0=Math.max(0,Math.floor(jm(view.y))),j1=Math.min(n-1,Math.floor(jm(view.y+view.h)));
+  if((i1-i0+1)*(j1-j0+1)>120)return;
+  const need=new Set();
+  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++){const k=z+'/'+i+'/'+j;need.add(k);
+    let im=tCache.get(k);
+    if(!im){im=document.createElementNS(NS,'image');
+      const x=(i*360/n-180-LON0)*K,y=MY-(M-j*2*M/n)*DEG*K,o=tw*0.004;
+      im.setAttribute('x',x-o);im.setAttribute('y',y-o);im.setAttribute('width',tw+2*o);im.setAttribute('height',tw+2*o);
+      im.setAttribute('preserveAspectRatio','none');im.dataset.z=z;
+      const ii=((i%n)+n)%n;
+      im.setAttribute('href',`https://${'abcd'[(ii+j)%4]}.basemaps.cartocdn.com/${TSTYLE}/${z}/${ii}/${j}${hi?'@2x':''}.png`);
+      const done=()=>{im.dataset.ok=1;tPrune();};im.addEventListener('load',done);im.addEventListener('error',done);
+      tCache.set(k,im);}
+    if(z!==tZ||!im.parentNode)tileG.appendChild(im);}
+  tZ=z;tNeed=need;tPrune();}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MODE={car:'包車',hsr:'高鐵',train:'火車',mrt:'捷運',lrt:'輕軌',bus:'公車',walk:'步行',bike:'單車',shuttle:'接駁',taxi:'計程車',ferry:'渡輪',boat:'遊船'};
 const MS={car:'車',hsr:'高鐵',train:'火車',mrt:'捷運',lrt:'輕軌',bus:'公車',walk:'走',bike:'騎',shuttle:'接駁',taxi:'車',ferry:'船',boat:'船'};
@@ -485,7 +524,7 @@ let view={x:0,y:0,w:W,h:H},anim=0;
 const scaleEl=document.getElementById('scale');
 const KMU=111*Math.cos((LAT1-H/K/2)*Math.PI/180)/K;
 function setView(v){
-  const w=Math.max(6,Math.min(CFG.maxW||1400,v.w)),h=w/AR;
+  const w=Math.max(2,Math.min(CFG.maxW||1400,v.w)),h=w/AR;
   const cx=Math.max(BX[0],Math.min(BX[1],v.x+v.w/2)),cy=Math.max(BX[2],Math.min(BX[3],v.y+v.h/2));
   view={x:cx-w/2,y:cy-h/2,w,h};
   svg.setAttribute('viewBox',`${view.x} ${view.y} ${view.w} ${view.h}`);
@@ -495,7 +534,7 @@ function setView(v){
   const r=svg.getBoundingClientRect();if(!r.width)return;
   const ppu=r.width/view.w;SEG.forEach(q=>q.badge.classList.toggle('tiny',q.len*ppu<56));
   const pxPerKm=ppu/KMU;const nice=[0.2,0.5,1,2,5,10,20,50,100,200].find(n=>n*pxPerKm>=60)||200;
-  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';
+  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';updTiles(ppu);
 }
 function animateTo(t){cancelAnimationFrame(anim);if(reduce){setView(t);return;}
   const f={...view},t0=performance.now(),Dur=800,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -504,7 +543,7 @@ function animateTo(t){cancelAnimationFrame(anim);if(reduce){setView(t);return;}
 function fit(pts,minW){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);});
   const bw=x1-x0,bh=y1-y0;const w=Math.max(bw*1.4+12,(bh*1.4+12)*AR,minW||16);return{x:(x0+x1)/2-w/2,y:(y0+y1)/2-w/AR/2,w,h:w/AR};}
 function zoomAt(cx,cy,f){const r=svg.getBoundingClientRect();const wx=view.x+(cx-r.left)/r.width*view.w,wy=view.y+(cy-r.top)/r.height*view.h;
-  const w=Math.max(6,Math.min(CFG.maxW||1400,view.w/f)),h=w/AR;setView({x:wx-(cx-r.left)/r.width*w,y:wy-(cy-r.top)/r.height*h,w,h});}
+  const w=Math.max(2,Math.min(CFG.maxW||1400,view.w/f)),h=w/AR;setView({x:wx-(cx-r.left)/r.width*w,y:wy-(cy-r.top)/r.height*h,w,h});}
 const ptrs=new Map();let dragging=false,moved=false,start=null,lastPinch=null;
 svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(anim);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;start={x:e.clientX,y:e.clientY};if(ptrs.size===2)lastPinch=null;});
 svg.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);const r=svg.getBoundingClientRect();
