@@ -241,6 +241,24 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .hop.cur{background:color-mix(in srgb,var(--hc) 16%,transparent)}
 .himg{width:100%;height:150px;object-fit:cover;border-radius:8px;background:var(--line);display:block}
 .dayhint{font-size:12px;color:var(--muted)}
+.tm{font:600 12px var(--f-mono);color:var(--ink)}
+.live .pick{width:auto!important}
+.lst{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px}
+.lst i{display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--muted);margin-right:6px}
+.lst .ok i{background:#2f9e44}.lst .bad i{background:#e03131}.lst .bad{font-weight:700}.lst small{color:var(--muted)}
+.mline{min-width:0}.mline>b{font-size:13px;color:var(--lc)}
+.mline ol{list-style:none;margin:6px 0 0;padding:0 0 4px;display:flex;overflow-x:auto;scrollbar-width:thin}
+.mline li{flex:1 0 54px;position:relative;text-align:center;font-size:11px;line-height:1.3;color:var(--muted);padding-top:20px}
+.mline li::before{content:'';position:absolute;top:7px;left:50%;width:100%;height:2px;background:var(--line)}
+.mline li:last-child::before{display:none}.mline li.on::before{height:6px;top:5px;background:var(--lc)}
+.mline li i{position:absolute;top:3px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:9px;background:var(--paper);border:2px solid var(--line);z-index:1}
+.mline li.on i,.mline li.on+li i{border-color:var(--lc)}
+.mline li.end i{width:16px;height:16px;margin-left:-8px;top:0;background:var(--lc);border-color:var(--paper)}
+.mline li.end{color:var(--ink);font-weight:700}
+.rides{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.rides li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:7px 0 7px 10px;border-left:4px solid var(--lc);border-bottom:1px solid var(--line)}
+@media (max-width:560px){.rides li{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.rides .tm{grid-column:1/-1}}
+.rides small{display:block;color:var(--muted);font-size:12px}.rides em{font-style:normal;font-weight:700;text-align:right}
 </style>
 </head>
 <body>
@@ -289,6 +307,8 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 const S=(f,t,mode,dur,short,how,mid)=>({f,t,mode,dur,short,how,mid:mid||[]});
 const HSR=[[121.0405,24.8081],[120.826,24.605],[120.616,24.112],[120.575,23.874],[120.416,23.736],[120.323,23.459],[120.286,22.925],[120.3077,22.6874]];
 const HSR_N=[[121.214,25.013],[121.463,25.014]];
+const TC_R=[[120.6267,24.1086],[120.6307,24.1092],[120.6336,24.1103],[120.6485,24.1197],[120.6482,24.1229],[120.6462,24.1262],[120.6467,24.1583],[120.6516,24.1656],[120.6533,24.1672],[120.658,24.1706]];
+const KS_R=[[120.3123,22.6846],[120.3118,22.6827],[120.3084,22.6793],[120.3061,22.676],[120.3034,22.6702],[120.3031,22.6576],[120.3037,22.6522]];
 const TC_G=[[120.628,24.111],[120.656,24.118],[120.646,24.136],[120.648,24.150]];
 const RED_N=[[121.520,25.053],[121.519,25.063],[121.520,25.071],[121.526,25.094],[121.515,25.114],[121.498,25.132]];
 const CFG={
@@ -314,7 +334,26 @@ places:{
  tcwh:{n:'捷運文華高中站',lo:120.6602,la:24.1714,m:0,s:1,lp:'r',d:'離晚會最近的捷運站之一，出站走約 10 分鐘。'},
  tcvenue:{n:'水湳中央公園',lo:120.6553,la:24.1782,m:1,lp:'l',d:'2027 台中最強跨年夜的會場。'},
  zy:{n:'高鐵左營站',lo:120.3077,la:22.6874,m:1,s:1,lp:'r',d:'高雄高鐵站，轉捷運紅線。'},
- ycst:{n:'捷運鹽埕埔站',lo:120.2853,la:22.6236,m:0,s:1,lp:'l',d:'橘線，離鹽埕的飯店和駁二都近。'},
+ r7:{n:'捷運獅甲站',lo:120.3081,la:22.6063,m:0,s:1,lp:'r',d:'紅線，離夢時代比較近的一站。'},
+ r8:{n:'捷運三多商圈站',lo:120.3046,la:22.6139,m:0,s:1,lp:'r',d:'紅線，附近飯店和餐廳多。'},
+ ntc0:{n:"潣鑫旅居",lo:120.660847,la:24.174088,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$5,441・評分 8.4'},
+ ntc1:{n:"長弘時尚旅店 台中文心館",lo:120.66211,la:24.171733,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$7,072・評分 8.4'},
+ ntc2:{n:"逢甲 Cartoon",lo:120.645616,la:24.178193,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$4,480・評分 8.0'},
+ ntc3:{n:"逢甲沐旅",lo:120.64584,la:24.177297,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$3,680・評分 8.2'},
+ ntc4:{n:"樂萄萄逢甲",lo:120.645437,la:24.180215,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$8,333・評分 8.9'},
+ nks0:{n:"旅居文旅 高雄一心館",lo:120.312357,la:22.610395,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$6,584・評分 9.0'},
+ nks1:{n:"好地方飯店 一心館",lo:120.308058,la:22.612124,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$4,680・評分 8.3'},
+ nks2:{n:"米果的家",lo:120.304284,la:22.611384,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$5,320・評分 8.2'},
+ nks3:{n:"85四季",lo:120.300266,la:22.611729,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$7,300・評分 8.3'},
+ nks4:{n:"好地方大飯店 三多館",lo:120.302333,la:22.611888,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$6,480・評分 8.6'},
+ nks5:{n:"旅捷商旅",lo:120.302161,la:22.612647,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$5,563・評分 8.1'},
+ ntn0:{n:"河樂文旅",lo:120.193802,la:22.99504,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$6,205・評分 8.8'},
+ ntn1:{n:"郡象商旅",lo:120.194909,la:22.991384,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$5,832・評分 8.4'},
+ ntn2:{n:"台南艾莎公寓旅宿",lo:120.193444,la:22.991047,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$7,760・評分 8.9'},
+ ntn3:{n:"台南星鑽國際商旅",lo:120.193685,la:22.994681,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$8,213・評分 8.2'},
+ ntn4:{n:"客梢 Cushare",lo:120.182115,la:22.995199,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$8,970・評分 8.6'},
+ ntn5:{n:"安平留飯店",lo:120.185103,la:22.995448,m:1,lp:'r',d:'住宿選項：離跨年會場近，兩晚 NT$10,907・評分 8.8'},
+ ycst:{n:'捷運鹽埕埔站',lo:120.2838,la:22.6235,m:0,s:1,lp:'l',d:'橘線，離鹽埕的飯店和駁二都近。'},
  p2:{n:'駁二藝術特區',lo:120.2815,la:22.6200,m:1,lp:'b',d:'倉庫改建的藝文園區，大港橋就在旁邊。'},
  xty:{n:'新統一牛排館',lo:120.2882,la:22.6211,m:1,lp:'r',d:'晚餐選項：老牌牛排館，前菜到甜點一整套。'},
  jack:{n:'傑克兄弟 愛河店',lo:120.2890,la:22.6217,m:1,lp:'r',d:'晚餐選項：美式牛排館的雙人套餐。'},
@@ -357,56 +396,58 @@ places:{
 },
 routes:[
 {id:'taichung',c:'--r0',name:'台中最強跨年夜',short:'台中',tag:'國美館 → 西餐套餐 → 水湳中央公園',
- sub:'住：捷運市政府站周邊（12/30、12/31 兩晚）',desc:'離新竹最近，高鐵 25 分鐘就到。卡司最多（20 組），煙火 180 秒，捷運和接駁車都開到很晚。晚餐有 5 家可選。',
+ sub:'',desc:'離新竹最近，高鐵 25 分鐘就到。卡司最多（20 組），煙火 180 秒，捷運和接駁車都開到很晚。晚餐有 5 家可選。',
  stats:[['交通','高鐵約 25 分鐘'],['住宿',''],['晚餐',''],['晚會','18:00–01:00'],['夜間氣溫','約 13–18°C']],
- hotels:[{"id": "htc0", "n": "桂之旅", "price": "NT$5,960", "score": "8.3", "ci": "15:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,490", "addr": "台中市西屯區惠來路三段188號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/874241283.jpg?k=afcaaa68aeaa9b4440df9e0772a3734a49abb1626088a7a10d40dafd1837eb26&o=", "book": "https://www.booking.com/hotel/tw/gui-zhi-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htc1", "n": "塔木德酒店 台中館", "price": "NT$5,996", "score": "8.3", "ci": "15:00", "bed": "不指定房型（1 張雙人床或 2 張單人床），要備註想要雙人床", "pp": "NT$1,499", "addr": "台中市西屯區西屯路二段200號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/878643762.jpg?k=392c168ef9ddf2e0841d65393e24f8ba9d9d6c5dfe8f2c2340b04f1aa5068d9a&o=", "book": "https://www.booking.com/hotel/tw/yuande-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htc2", "n": "台中皇星商旅 上安館", "price": "NT$5,451", "score": "8.0", "ci": "15:00", "bed": "不指定房型，要備註想要雙人床", "pp": "NT$1,363", "addr": "台中市西屯區臺灣大道三段556巷1弄8號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/435719726.jpg?k=174dcf6f537e8e8e3709a34f6c5889e4287d22a8dbfd6f7fc55964b08ab1dd16&o=", "book": "https://www.booking.com/hotel/tw/huangshin-shangan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htc3", "n": "台中皇星商旅 中港館", "price": "NT$5,448", "score": "7.9", "ci": "15:00", "bed": "不指定房型・1 張雙人床", "pp": "NT$1,362", "addr": "台中市西屯區臺灣大道三段552號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/435719365.jpg?k=c03ee53586cb0bf1234638107d9658cce0a087277059f3e7d845f24c04b388d6&o=", "book": "https://www.booking.com/hotel/tw/huangshin-zhonggang.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htc4", "n": "希堤微旅 逢甲店", "price": "NT$8,438", "score": "9.0", "ci": "15:00", "bed": "標準雙人或雙床房，訂房時選雙人床", "pp": "NT$2,110", "addr": "台中市西屯區上石路158號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/88828560.jpg?k=671ff7166aba0513bc09eff027e06820910816b70ea637f3ec9f412b4515d58e&o=", "book": "https://www.booking.com/hotel/tw/xi-di-wei-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}],
+ hotels:[{"id": "ntc0", "n": "潣鑫旅居", "price": "NT$5,441", "score": "8.4", "ci": "15:00", "bed": "雙人房附陽台・1 張雙人床", "pp": "NT$1,360", "addr": "台中市西屯區大河里富強巷1弄13號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/318416354.jpg?k=538e45e83f0ac30f2515c99f5348d9446e44a4c02c3b5c28f30fb2e2f555ad7e&o=", "book": "https://www.booking.com/hotel/tw/xiang-xiang-jia.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tcwh"}, {"id": "ntc1", "n": "長弘時尚旅店 台中文心館", "price": "NT$7,072", "score": "8.4", "ci": "16:00", "bed": "高級家庭房・2 張加大雙人床", "pp": "NT$1,768", "addr": "台中市西屯區文心路三段362號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/950434409.jpg?k=09db28190420bb9636c3e53065e8d2066426b3710ea400be938c45a3c2f2e5d5&o=", "book": "https://www.booking.com/hotel/tw/grand-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tcwh"}, {"id": "ntc2", "n": "逢甲 Cartoon", "price": "NT$4,480", "score": "8.0", "ci": "15:00–23:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,120", "addr": "台中市西屯區逢甲路19巷16號5樓之23", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/773297402.jpg?k=5df351be35d258d64569c896bad73fe24ba56a46205ccd0a5e0b2deec7b92e19&o=", "book": "https://www.booking.com/hotel/tw/feng-jia-cartoon.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tcwh"}, {"id": "ntc3", "n": "逢甲沐旅", "price": "NT$3,680", "score": "8.2", "ci": "15:00–21:00", "bed": "小型雙人房・1 張雙人床", "pp": "NT$920", "addr": "台中市西屯區西屯路二段284巷37號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/714667958.jpg?k=afb2dec0605d9cb00164c66d284fd092d963db9c78645fea543cadc8803eaa3c&o=", "book": "https://www.booking.com/hotel/tw/feng-jia-lu-shu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tcwh"}, {"id": "ntc4", "n": "樂萄萄逢甲", "price": "NT$8,333", "score": "8.9", "ci": "16:00–21:00", "bed": "三人房附私人衛浴・1 張雙人床＋1 張單人床", "pp": "NT$2,083", "addr": "台中市西屯區福星路357號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/736972312.jpg?k=833c537b61f993e9feef779073c2d82aa11e72416cc9f9a51b37a9084380a960&o=", "book": "https://www.booking.com/hotel/tw/le-tao-tao-feng-jia.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tcwh"}, {"id": "htc0", "n": "桂之旅", "price": "NT$5,960", "score": "8.3", "ci": "15:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,490", "addr": "台中市西屯區惠來路三段188號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/874241283.jpg?k=afcaaa68aeaa9b4440df9e0772a3734a49abb1626088a7a10d40dafd1837eb26&o=", "book": "https://www.booking.com/hotel/tw/gui-zhi-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tcch"}, {"id": "htc1", "n": "塔木德酒店 台中館", "price": "NT$5,996", "score": "8.3", "ci": "15:00", "bed": "不指定房型（1 張雙人床或 2 張單人床），要備註想要雙人床", "pp": "NT$1,499", "addr": "台中市西屯區西屯路二段200號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/878643762.jpg?k=392c168ef9ddf2e0841d65393e24f8ba9d9d6c5dfe8f2c2340b04f1aa5068d9a&o=", "book": "https://www.booking.com/hotel/tw/yuande-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tcch"}, {"id": "htc2", "n": "台中皇星商旅 上安館", "price": "NT$5,451", "score": "8.0", "ci": "15:00", "bed": "不指定房型，要備註想要雙人床", "pp": "NT$1,363", "addr": "台中市西屯區臺灣大道三段556巷1弄8號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/435719726.jpg?k=174dcf6f537e8e8e3709a34f6c5889e4287d22a8dbfd6f7fc55964b08ab1dd16&o=", "book": "https://www.booking.com/hotel/tw/huangshin-shangan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tcch"}, {"id": "htc3", "n": "台中皇星商旅 中港館", "price": "NT$5,448", "score": "7.9", "ci": "15:00", "bed": "不指定房型・1 張雙人床", "pp": "NT$1,362", "addr": "台中市西屯區臺灣大道三段552號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/435719365.jpg?k=c03ee53586cb0bf1234638107d9658cce0a087277059f3e7d845f24c04b388d6&o=", "book": "https://www.booking.com/hotel/tw/huangshin-zhonggang.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tcch"}, {"id": "htc4", "n": "希堤微旅 逢甲店", "price": "NT$8,438", "score": "9.0", "ci": "15:00", "bed": "標準雙人或雙床房，訂房時選雙人床", "pp": "NT$2,110", "addr": "台中市西屯區上石路158號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/88828560.jpg?k=671ff7166aba0513bc09eff027e06820910816b70ea637f3ec9f412b4515d58e&o=", "book": "https://www.booking.com/hotel/tw/xi-di-wei-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tcch"}],
  hotelSearch:"https://www.booking.com/searchresults.zh-tw.html?ss=%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%94%BF%E5%BA%9C&checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD",
- hotelRefs:["tcch", "tcvenue"],
+ venue:'tcvenue',
+ stations:{tcch:{min:25,mid:TC_R.slice(0,-3)},tcwh:{min:30,mid:TC_R}},
+ at:[["14:22", "+8", "+3", "18:00", "21:00"], ["10:15", "11:30", "12:45", null, "+5", "+3", "25:00", "+10", "+3", "25:00"], ["11:00", "13:40", "14:20", "+5", "15:32"]],
  dinners:[
-  {id:'yashi',n:'雅室牛排 七期店',tag:'牛排套餐',price:'套餐 NT$1,780–2,580＋10%（每人約 NT$1,960–2,840）',slots:'17:00–18:15、19:30 之後',
+  {id:'yashi',at:["<17:30", "19:30"],n:'雅室牛排 七期店',tag:'牛排套餐',price:'套餐 NT$1,780–2,580＋10%（每人約 NT$1,960–2,840）',slots:'17:00–18:15、19:30 之後',
    fmt:'每人一份套餐：麵包、湯、前菜、主餐、配菜、甜點、飲品，一道道上。也有雙人分享套餐（NT$3,780–6,180／2 人）。',
    tips:['跨年是特殊節日，會改成節日菜單，價格以店家當天公告為準','用餐 2 小時；訂 17:30 吃到 19:30，剛好接晚會'],
    addr:'台中市西屯區朝富路 137 號',tel:'04-2255-8828',book:'https://inline.app/booking/-NE_n348458BzzMy0ne9:inline-live-1/-OVf6PpoGtW8Dm4qyKof',
    menus:["https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-e078a706-dc34-43f7-8962-0ed6b7639fea.jpg", "https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-8213b60f-ccc0-4784-9458-86ed7086508e.jpg", "https://inline.imgix.net/menus/-NE_n348458BzzMy0ne9:inline-live-1--OVf6PpoGtW8Dm4qyKof-afdefdb8-2c18-468c-b5b4-5dfbe8a7e2bb.jpg"],
    segs:[S('HOTEL','yashi','auto','','','前往雅室牛排'),S('yashi','tcch','auto','','','前往捷運市政府站')],
-   tl:[['17:15','{go:yashi}到雅室牛排'],['17:30','牛排套餐，用餐 2 小時']]},
-  {id:'douniu',n:'荳牛西班牙料理',tag:'西班牙分享套餐',price:'雙人分享套餐每人 NT$1,480–1,980 起',slots:'18:00、19:00、19:30（18:30 已滿）',
+   tl:[['{dep:yashi}','{go:yashi}到雅室牛排'],['17:30','牛排套餐，用餐 2 小時']]},
+  {id:'douniu',at:["<18:00", "20:00"],n:'荳牛西班牙料理',tag:'西班牙分享套餐',price:'雙人分享套餐每人 NT$1,480–1,980 起',slots:'18:00、19:00、19:30（18:30 已滿）',
    fmt:'湯或伊比利火腿、兩道 Tapas、第三道 Tapas 或炭烤蝦、主菜（海鮮飯、燉牛頰、炭烤和牛等）、甜點飲品，依序上菜。',
    tips:['節慶日只供應限定套餐、沒有單點，跨年價格以店家公告為準','特殊日期要綁信用卡，每人保留 NT$500，3 天內取消會扣'],
    addr:'台中市西區五權西四街 114 號',tel:'04-2378-5645',book:'https://inline.app/booking/-MGvdZIhbyt5f3lGUbE7:inline-live-1/-MGvdZT54bXTMYe5sVSY',
    menus:["https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-b90aceda-c403-43c7-a7b0-d6267e53950e.jpeg", "https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-64770b65-14d8-419d-9edd-20a0dc6517ab.jpeg", "https://inline.imgix.net/menus/-MGvdZIhbyt5f3lGUbE7:inline-live-1--MGvdZT54bXTMYe5sVSY-4ed38865-6c21-4fd1-b3d7-3f215d2ab136.png"],
    segs:[S('HOTEL','douniu','auto','','','前往荳牛'),S('douniu','tcch','auto','','','前往捷運市政府站')],
-   tl:[['17:40','{go:douniu}到荳牛'],['18:00','西班牙分享套餐，約 2 小時']]},
-  {id:'xile',n:'席樂法式料理',tag:'法式套餐',price:'網路沒公開價格，訂位時問跨年夜價錢',slots:'18:00、18:30、19:00',
+   tl:[['{dep:douniu}','{go:douniu}到荳牛'],['18:00','西班牙分享套餐，約 2 小時']]},
+  {id:'xile',at:["<18:00", "20:00"],n:'席樂法式料理',tag:'法式套餐',price:'網路沒公開價格，訂位時問跨年夜價錢',slots:'18:00、18:30、19:00',
    fmt:'只賣套餐，每人至少一份：前菜、湯、主餐、甜點一道道上。',
    tips:['線上訂位 2 人不收訂金，但節日當天不能改期或退訂','沒有線上菜單，價格要打電話或訂位時確認'],
    addr:'台中市南屯區永春東七路 869 號 1 樓',tel:'04-2255-5587',book:'https://inline.app/booking/-LigW3gKxH4g9U1qGRej:inline-live-1/-LigW3kKDgTMXYR0Fq5C',
    menus:[],
    segs:[S('HOTEL','xile','auto','','','前往席樂'),S('xile','tcch','auto','','','前往捷運市政府站')],
-   tl:[['17:45','{go:xile}到席樂'],['18:00','法式套餐，約 2 小時']]},
-  {id:'ret',n:'迴鮭 Return',tag:'季節無菜單套餐',price:'每人 NT$2,690＋10%（約 NT$2,960，稍微超過預算）',slots:'18:00、19:30',
+   tl:[['{dep:xile}','{go:xile}到席樂'],['18:00','法式套餐，約 2 小時']]},
+  {id:'ret',at:["<18:00", "20:00"],n:'迴鮭 Return',tag:'季節無菜單套餐',price:'每人 NT$2,690＋10%（約 NT$2,960，稍微超過預算）',slots:'18:00、19:30',
    fmt:'個人季節無菜單套餐，炭火入菜，同時段客人一起開餐。',
    tips:['要綁信用卡，3 天內取消扣每人 NT$1,000','遲到超過 30 分鐘不接待'],
    addr:'台中市西屯區杏林路 83 巷 7 號',tel:'0968-955-088',book:'https://inline.app/booking/-MOW3p5K_qhI1RX0sfYY:inline-live-2/-MOW3pFkukaUUv_NmnF3',
    menus:["https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-92da866a-0e65-407a-8c5e-281328940f03.jpeg", "https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-39950d66-7374-4a20-aab0-e069eb3a24eb.jpeg", "https://inline.imgix.net/menus/-MOW3p5K_qhI1RX0sfYY:inline-live-2--MOW3pFkukaUUv_NmnF3-c9922a23-2491-479b-9b4b-3c5b51ff42c1.jpeg"],
    segs:[S('HOTEL','ret','auto','','','前往迴鮭'),S('ret','tcch','auto','','','前往捷運市政府站')],
-   tl:[['17:45','{go:ret}到迴鮭'],['18:00','季節套餐，約 2 小時']]},
-  {id:'zsz',n:'中山招待所',tag:'法式套餐',price:'套餐 NT$2,380＋水資＋10%（每人約 NT$2,700）',slots:'18:00、18:30、19:00',
+   tl:[['{dep:ret}','{go:ret}到迴鮭'],['18:00','季節套餐，約 2 小時']]},
+  {id:'zsz',at:["<18:00", "20:00"],n:'中山招待所',tag:'法式套餐',price:'套餐 NT$2,380＋水資＋10%（每人約 NT$2,700）',slots:'18:00、18:30、19:00',
    fmt:'老洋房裡的法式套餐，前菜到甜點依序上。',
    tips:['訂位要付訂金每人 NT$1,000'],
    addr:'台中市西區五權西六街 27 號',tel:'04-2377-0808',book:'https://inline.app/booking/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2/-Mfk5aTcYhGbXhUcY_Qd',
    menus:["https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-b4795827-9a12-4e71-ab4c-dc25b01dc933.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-a587e3b8-cf52-4e46-983e-a1cd2cf9a167.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-5077d01a-c504-4a98-8923-fdb4efacf37b.jpg", "https://inline.imgix.net/menus/-Mfk5aIlqUGiRAyYz-Iz:inline-live-2--Mfk5aTcYhGbXhUcY_Qd-62ec1e7a-d57c-4cbf-b71d-a8bca4dbbd23.jpg"],
    segs:[S('HOTEL','zsz','auto','','','前往中山招待所'),S('zsz','tcch','auto','','','前往捷運市政府站')],
-   tl:[['17:45','{go:zsz}到中山招待所'],['18:00','法式套餐，約 2 小時']]}
+   tl:[['{dep:zsz}','{go:zsz}到中山招待所'],['18:00','法式套餐，約 2 小時']]}
  ],
  days:[
   {label:'12/30',date:'週三',t:'到台中・入住・逢甲夜市',
-   segs:[S('hsr','tchsr','hsr','約 25 分鐘','25分','高鐵往南，直達車約 25 分',HSR.slice(1,2)),
-         S('tchsr','tcch','mrt','約 25 分鐘','25分','台中捷運綠線往北屯，市政府站下',TC_G),
-         S('tcch','HOTEL','auto','','','出站到飯店'),
+   segs:[S('hsr','tchsr','hsr','約 24 分鐘','24分','645 次 14:22 → 14:46',HSR.slice(1,2)),
+         S('tchsr','STN','mrt','','','台中捷運綠線往北屯'),
+         S('STN','HOTEL','auto','','','出站到飯店'),
          S('HOTEL','fengjia','auto','','','去逢甲夜市'),
          S('fengjia','HOTEL','auto','','','逛完回飯店')],
-   tl:[['14:00','新竹搭高鐵'],['14:30','到台中，捷運到市政府站'],['{ci:15:00}','{hotel} 入住，休息'],['18:00','{go:fengjia}到逢甲夜市吃晚餐'],['21:00','回飯店，早點睡']],
+   tl:[['14:22','新竹搭高鐵 645 次'],['14:46','到台中，搭到{stn}'],['{ci:15:00}','{hotel} 入住，休息'],['18:00','{go:fengjia}到逢甲夜市吃晚餐'],['21:00','回飯店，早點睡']],
    tips:['跨年前一晚就住下來，12/31 不用趕車、不用寄放行李','逢甲夜市人多，貴重物品收好'],
    couple:'先住下來，晚上一起逛夜市。'},
   {label:'12/31',date:'週四',t:'國美館・西餐套餐・水湳跨年',
@@ -414,78 +455,83 @@ routes:[
          S('tcart','tcsj','walk','約 5 分鐘','5分','走到審計新村'),
          S('tcsj','HOTEL','auto','','','回飯店開會、休息'),
          'DINNER',
-         S('tcch','tcwh','mrt','約 5 分鐘','5分','捷運綠線往北 2 站到文華高中站',[[120.655,24.166]]),
+         S('tcch','tcwh','mrt','約 5 分鐘','5分','捷運綠線往北 2 站到文華高中站',[[120.6516,24.1656],[120.6533,24.1672],[120.658,24.1706]]),
          S('tcwh','tcvenue','walk','約 10 分鐘','10分','跟著人潮走到水湳中央公園'),
-         S('tcvenue','tcwh','walk','約 15 分鐘','15分','散場後走回文華高中站（人很多）'),
-         S('tcwh','tcch','mrt','約 10 分鐘','10分','捷運綠線（散場加開，約 7.5 分一班到 02:00）',[[120.655,24.166]]),
-         S('tcch','HOTEL','auto','','','回飯店')],
-   tl:[['09:30','起床、吃早餐'],['10:15','{go:tcart}到國美館（免費）'],['11:30','審計新村，附近吃午餐'],['12:45','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['20:15','捷運到文華高中站，走到會場'],['23:30','周湯豪壓軸'],['24:00','倒數＋煙火 180 秒'],['00:05','美秀集團開唱 2027 第一首'],['01:00','晚會結束，捷運回飯店']],
+         {...S('tcvenue','tcwh','walk','約 15 分鐘','15分','散場後走回文華高中站（人很多）'),only:'far'},
+         {...S('tcwh','tcch','mrt','約 10 分鐘','10分','捷運綠線（散場加開，約 7.5 分一班到 02:00）',[[120.6516,24.1656],[120.6533,24.1672],[120.658,24.1706]]),only:'far'},
+         {...S('tcch','HOTEL','auto','','','回飯店'),only:'far'},
+         {...S('tcvenue','HOTEL','foot','','','散場直接走回飯店，不用擠捷運'),only:'near'}],
+   tl:[['09:30','起床、吃早餐'],['10:15','{go:tcart}到國美館（免費）'],['11:30','審計新村，附近吃午餐'],['12:45','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['{arr:tcvenue}','到水湳中央公園會場'],['23:30','周湯豪壓軸'],['24:00','倒數＋煙火 180 秒'],['00:05','美秀集團開唱 2027 第一首'],['01:00','晚會結束，{home}']],
    tips:['13:30 要在飯店開會，最晚 13:00 前後要回到房間，先確認飯店 Wi-Fi','會場周邊 17:00 起交通管制，計程車會停在外圍','台中晚上比高雄冷，外套要夠暖','晚餐、住宿選好就訂，跨年夜位子少'],
    couple:'吃完晚餐再一起等周湯豪、美秀集團，倒數那一刻剛好在煙火底下。'},
   {label:'1/1',date:'週五・元旦',t:'睡飽・草悟道散步・回新竹',
    segs:[S('HOTEL','tcart','auto','','','去國美館、草悟道一帶'),
          S('tcart','HOTEL','auto','','','回飯店拿行李'),
-         S('HOTEL','tcch','auto','','','到捷運市政府站'),
-         S('tcch','tchsr','mrt','約 25 分鐘','25分','捷運綠線往高鐵台中站',TC_G.slice().reverse()),
-         S('tchsr','hsr','hsr','約 25 分鐘','25分','高鐵回新竹',HSR.slice(1,2))],
-   tl:[['10:30','睡飽、退房，行李寄放飯店'],['11:30','草悟道、勤美一帶早午餐'],['14:00','回飯店拿行李'],['15:00','捷運到高鐵台中站'],['15:45','高鐵回新竹']],
+         S('HOTEL','STN','auto','','','到捷運站'),
+         S('STN','tchsr','mrt','','','捷運綠線往高鐵台中站'),
+         S('tchsr','hsr','hsr','約 24 分鐘','24分','652 次 15:32 → 15:56',HSR.slice(1,2))],
+   tl:[['10:30','睡飽、退房，行李寄放飯店'],['11:00','{go:tcart}到草悟道、勤美一帶吃早午餐'],['13:40','回飯店拿行李'],['14:20','捷運到高鐵台中站'],['15:32','高鐵 652 次回新竹（15:56 到）']],
    tips:['元旦連假第一天，回程高鐵先訂好，或早點到自由座車廂排隊'],
    couple:'元旦不排行程，睡飽再出門。'}
  ],
  extra:[
   
+  {h:'高鐵班次（訂不到時的其他選擇）',items:['12/30 去程：639 次 13:22→13:46、643 次 13:56→14:23、651 次 15:22→15:46','1/1 回程：648 次 15:00→15:23、654 次 16:00→16:23、658 次 16:32→16:56','只是時刻表，有沒有座位要到高鐵訂票網站查']},
   {h:'晚會資訊',items:['<b>2027 台中最強跨年夜</b>','地點：水湳中央公園（西屯區中科路 2966 號）','時間：12/31 18:00 – 1/1 01:00','主持：阿Ken、蔡尚樺','煙火：倒數後 180 秒、1,888 發','電視：三立都會台／綜合台、台視等']},
   {h:'卡司（已公布 15 組，共 20 組）',items:['周湯豪（倒數前壓軸）','美秀集團（倒數後第一組）','理想混蛋（開場）','孫淑媚、TRASH、icyball 冰球樂團、公館青少年','GENBLUE 幻藍小熊、ARKis、陳忻玥、粗大Band、蔡亞露','DJ Double K、Breaking Bad Crew、Beacon Studio']},
   {h:'其他還有位的餐廳',items:['FORE 柴燒牛排（五權西四街 170 號）：12/31 17:30–19:15 有位，inline 標每人 NT$2,000 以上，套餐內容和價格要再問']},
   {h:'交通',items:['捷運綠線 19:00–02:00 約 7.5 分鐘一班','文華高中站、文心櫻花站都可以走到會場','另有 3 條免費接駁（市府、松竹、轉運中心），17:00–01:30']}]},
 {id:'kaohsiung',c:'--r1',name:'高雄雄嗨趴跨年',short:'高雄',tag:'駁二 → 晚餐 → 夢時代 → 旗津',
- sub:'住：鹽埕埔站周邊（12/30、12/31 兩晚）',desc:'南部最暖，晚上不用穿太多。FLOW 第一次來台灣跨年，HUR+ 現在的團員最後一場。元旦搭渡輪去旗津。',
+ sub:'',desc:'南部最暖，晚上不用穿太多。FLOW 第一次來台灣跨年，HUR+ 現在的團員最後一場。元旦搭渡輪去旗津。',
  stats:[['交通','高鐵約 1 小時 25 分'],['住宿',''],['晚餐',''],['晚會','約 19:00–01:00'],['夜間氣溫','約 17–22°C']],
- hotels:[{"id": "hks0", "n": "理歐111 鹽埕駁二館", "price": "NT$6,260", "score": "8.6", "ci": "16:00–18:00", "bed": "高級雙人房附浴缸・1 張雙人床", "pp": "NT$1,565", "addr": "高雄市鹽埕區光榮街71巷3號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/587681586.jpg?k=ffc0026f6ea07aae29cb9205bd3b770c41c5fa6ff6af11cd608ed6b3e03680c4&o=", "book": "https://www.booking.com/hotel/tw/li-ou-111-47-yan-cheng-bo-er-guan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "hks1", "n": "大智帕雅泰民宿", "price": "NT$4,860", "score": "8.8", "ci": "15:00", "bed": "雙人房附私人衛浴・1 張特大雙人床", "pp": "NT$1,215", "addr": "高雄市鹽埕區大智路89號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/608169244.jpg?k=968976b99525e0ec9550da58d21a1d77a349d28035d2ab904e79837ed57074f1&o=", "book": "https://www.booking.com/hotel/tw/da-zhi-pa-ya-tai-payathaimin-su.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "hks2", "n": "佑煦行旅", "price": "NT$7,782", "score": "8.2", "ci": "16:00", "bed": "標準雙人房・1 張加大雙人床", "pp": "NT$1,946", "addr": "高雄市鹽埕區光榮街83號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/472039151.jpg?k=11b9b8e2c5836803d97e7ef84fbc8d083615b757bcf4d87472dd18fc5da089ad&o=", "book": "https://www.booking.com/hotel/tw/xiang-fu-da-fan-dian.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "hks3", "n": "城市商旅 高雄駁二館", "price": "NT$7,718", "score": "8.1", "ci": "15:00", "bed": "標準雙人房（無窗）・1 張雙人床", "pp": "NT$1,930", "addr": "高雄市鹽埕區公園二路83號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/576384758.jpg?k=90a6cf31c494faf273596eac0c482991ea2a37fb131ed9d709b6f9b63999d406&o=", "book": "https://www.booking.com/hotel/tw/cheng-shi-shang-lu-gao-xiong-bo-er-guan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "hks4", "n": "Love River Inn 愛河日央", "price": "NT$5,454", "score": "8.1", "ci": "15:00", "bed": "標準四人房・2 張雙人床", "pp": "NT$1,364", "addr": "高雄市鹽埕區七賢二路423號3樓", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/811750834.jpg?k=91ff6a02c89aa17f150f1cd2026b17c339a33b97fd7874186b1e4e05a6a746b7&o=", "book": "https://www.booking.com/hotel/tw/ri-yang-shang-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "hks5", "n": "帕鉑候工所 高雄駁二館", "price": "NT$9,409", "score": "9.1", "ci": "16:00", "bed": "高級雙人房・1 張加大雙人床", "pp": "NT$2,352", "addr": "高雄市鹽埕區瀨南街4號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/857681223.jpg?k=dc864692f2b868f0df5207090009d6d63e0de8bf20575ed66cb220f90b6af5d3&o=", "book": "https://www.booking.com/hotel/tw/pa-bo-hou-gong-suo-papo-a-harbor.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}],
+ hotels:[{"id": "nks0", "n": "旅居文旅 高雄一心館", "price": "NT$6,584", "score": "9.0", "ci": "15:00", "bed": "精緻雙人房・1 張雙人床", "pp": "NT$1,646", "addr": "高雄市前鎮區一心二路15號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/573099938.jpg?k=7a2e0b2eee05bc3f27536f44e647b216f13e0a90f51ecc820534db2f4e56ed76&o=", "book": "https://www.booking.com/hotel/tw/gao-xiong-ba-li-xiang-she-da-fan-dian.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r7"}, {"id": "nks1", "n": "好地方飯店 一心館", "price": "NT$4,680", "score": "8.3", "ci": "15:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,170", "addr": "高雄市前鎮區林森三路94號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/608409651.jpg?k=656476281a75538985f947a4ac6dc45134d9c9a74cc6534cdce30a11a7eab204&o=", "book": "https://www.booking.com/hotel/tw/red-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r8"}, {"id": "nks2", "n": "米果的家", "price": "NT$5,320", "score": "8.2", "ci": "16:00", "bed": "小型套房附陽台・1 張加大雙人床", "pp": "NT$1,330", "addr": "高雄市前鎮區新光路21號B棟", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/309047858.jpg?k=2e06b01dc56416aec801938579fe43cab6bc8a1d311a7a92ee2035de2cbf5191&o=", "book": "https://www.booking.com/hotel/tw/migo-house.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r8"}, {"id": "nks3", "n": "85四季", "price": "NT$7,300", "score": "8.3", "ci": "15:00", "bed": "海景雙人房・1 張雙人床", "pp": "NT$1,825", "addr": "高雄市苓雅區自強三路5號29樓", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/272711240.jpg?k=4bfc0710bb5bc8af9d4ba12759021be283d04724cb233aa1e02a00223c0a7e7b&o=", "book": "https://www.booking.com/hotel/tw/85si-ji.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r8"}, {"id": "nks4", "n": "好地方大飯店 三多館", "price": "NT$6,480", "score": "8.6", "ci": "15:00", "bed": "標準四人房・2 張雙人床", "pp": "NT$1,620", "addr": "高雄市苓雅區三多四路63號16樓", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/572119061.jpg?k=d261383453bd8ebfe20467cdde5d35a06bf1cfe1e5ea99b84690836bb2c06b14&o=", "book": "https://www.booking.com/hotel/tw/san-duo-hao-di-fang-da-fan-dian-gao-xiong-shi-ling-ya-qu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r8"}, {"id": "nks5", "n": "旅捷商旅", "price": "NT$5,563", "score": "8.1", "ci": "15:00–23:00", "bed": "豪華雙人房・1 張雙人床", "pp": "NT$1,391", "addr": "高雄市苓雅區中華四路31號17樓之5", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/648837340.jpg?k=c17305340a900206761a29f991e1f3e05a74701516085784242a25966ea8e9e9&o=", "book": "https://www.booking.com/hotel/tw/lu-jie-shang-wu-lu-guan-you-xian-gong-si.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "r8"}, {"id": "hks0", "n": "理歐111 鹽埕駁二館", "price": "NT$6,260", "score": "8.6", "ci": "16:00–18:00", "bed": "高級雙人房附浴缸・1 張雙人床", "pp": "NT$1,565", "addr": "高雄市鹽埕區光榮街71巷3號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/587681586.jpg?k=ffc0026f6ea07aae29cb9205bd3b770c41c5fa6ff6af11cd608ed6b3e03680c4&o=", "book": "https://www.booking.com/hotel/tw/li-ou-111-47-yan-cheng-bo-er-guan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}, {"id": "hks1", "n": "大智帕雅泰民宿", "price": "NT$4,860", "score": "8.8", "ci": "15:00", "bed": "雙人房附私人衛浴・1 張特大雙人床", "pp": "NT$1,215", "addr": "高雄市鹽埕區大智路89號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/608169244.jpg?k=968976b99525e0ec9550da58d21a1d77a349d28035d2ab904e79837ed57074f1&o=", "book": "https://www.booking.com/hotel/tw/da-zhi-pa-ya-tai-payathaimin-su.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}, {"id": "hks2", "n": "佑煦行旅", "price": "NT$7,782", "score": "8.2", "ci": "16:00", "bed": "標準雙人房・1 張加大雙人床", "pp": "NT$1,946", "addr": "高雄市鹽埕區光榮街83號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/472039151.jpg?k=11b9b8e2c5836803d97e7ef84fbc8d083615b757bcf4d87472dd18fc5da089ad&o=", "book": "https://www.booking.com/hotel/tw/xiang-fu-da-fan-dian.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}, {"id": "hks3", "n": "城市商旅 高雄駁二館", "price": "NT$7,718", "score": "8.1", "ci": "15:00", "bed": "標準雙人房（無窗）・1 張雙人床", "pp": "NT$1,930", "addr": "高雄市鹽埕區公園二路83號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/576384758.jpg?k=90a6cf31c494faf273596eac0c482991ea2a37fb131ed9d709b6f9b63999d406&o=", "book": "https://www.booking.com/hotel/tw/cheng-shi-shang-lu-gao-xiong-bo-er-guan.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}, {"id": "hks4", "n": "Love River Inn 愛河日央", "price": "NT$5,454", "score": "8.1", "ci": "15:00", "bed": "標準四人房・2 張雙人床", "pp": "NT$1,364", "addr": "高雄市鹽埕區七賢二路423號3樓", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/811750834.jpg?k=91ff6a02c89aa17f150f1cd2026b17c339a33b97fd7874186b1e4e05a6a746b7&o=", "book": "https://www.booking.com/hotel/tw/ri-yang-shang-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}, {"id": "hks5", "n": "帕鉑候工所 高雄駁二館", "price": "NT$9,409", "score": "9.1", "ci": "16:00", "bed": "高級雙人房・1 張加大雙人床", "pp": "NT$2,352", "addr": "高雄市鹽埕區瀨南街4號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/857681223.jpg?k=dc864692f2b868f0df5207090009d6d63e0de8bf20575ed66cb220f90b6af5d3&o=", "book": "https://www.booking.com/hotel/tw/pa-bo-hou-gong-suo-papo-a-harbor.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "ycst"}],
  hotelSearch:"https://www.booking.com/searchresults.zh-tw.html?ss=%E9%B9%BD%E5%9F%95%E5%8D%80%2C%20%E9%AB%98%E9%9B%84&checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD",
- hotelRefs:["ycst", "p2"],
+ venue:'dream',
+ stations:{ycst:{min:25,mid:[...KS_R,[120.302,22.6313],[120.2849,22.6254]],how:'美麗島站轉橘線'},r8:{min:15,mid:[...KS_R,[120.301,22.6232]]},r7:{min:17,mid:[...KS_R,[120.301,22.6232],[120.3046,22.614]]}},
+ at:[["12:22", "+8", "+3", "16:20", "19:30"], ["10:20", "12:35", null, "+3", "25:00", "+10", "+3", "25:00"], ["<11:00", "11:05", "13:00", "14:00", "14:30", "15:00", "16:00", "+5", "17:00"]],
  dinners:[
-  {id:'xty',n:'新統一牛排館',tag:'牛排套餐',price:'主餐 NT$1,588–2,588＋10%（每人約 NT$1,750–2,850）',slots:'只剩 18:00',
+  {id:'xty',at:["<18:00", "20:00"],n:'新統一牛排館',tag:'牛排套餐',price:'主餐 NT$1,588–2,588＋10%（每人約 NT$1,750–2,850）',slots:'只剩 18:00',
    fmt:'1967 年開的老牌牛排館。選主餐就是一整套：香蒜麵包、前菜、湯、沙拉、主餐、甜點、飲品，一道道上。',
    tips:['節日訂位要付訂金每人 NT$500，每人低消 NT$1,580＋10%','紐澳菲力、鴨胸、石斑魚 NT$1,588；羊排、伊比利豬 NT$1,988；美國菲力 NT$2,288','跨年菜單以店家公告為準'],
    addr:'高雄市鹽埕區五福四路 31 號',tel:'07-551-1414',book:'https://inline.app/booking/-N9kE9Vn_as93kKZNbMb:inline-live-1/-N9kE9hiN7cBjrGsMPQ-',
    menus:["https://inline.imgix.net/menus/-N9kE9Vn_as93kKZNbMb:inline-live-1--N9kE9hiN7cBjrGsMPQ--fb203fbd-7e05-4ff0-91b6-e7fb899c3c8f.png", "https://inline.imgix.net/menus/-N9kE9Vn_as93kKZNbMb:inline-live-1--N9kE9hiN7cBjrGsMPQ--5c396794-b15d-4af3-9d03-f810e3a31638.png", "https://inline.imgix.net/menus/-N9kE9Vn_as93kKZNbMb:inline-live-1--N9kE9hiN7cBjrGsMPQ--14e2b7ba-17ec-45b2-8552-1b8af0a9447d.png", "https://inline.imgix.net/menus/-N9kE9Vn_as93kKZNbMb:inline-live-1--N9kE9hiN7cBjrGsMPQ--f3bd2734-3af1-4569-a942-25dac4df23b7.png"],
-   segs:[S('HOTEL','xty','auto','','','前往新統一'),S('xty','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2853,22.6236],[120.302,22.631],[120.302,22.614]])],
-   tl:[['17:45','{go:xty}到新統一牛排館'],['18:00','牛排套餐，約 2 小時'],['20:00','走到鹽埕埔站，捷運到凱旋站'],['20:45','到夢時代時代大道晚會']]},
-  {id:'jack',n:'傑克兄弟 愛河店',tag:'美式牛排雙人套餐',price:'主廚精選雙人套餐 NT$2,580＋10%（每人約 NT$1,420，低於預算）',slots:'17:00–20:00 每 15 分鐘都有',
+   segs:[S('HOTEL','xty','auto','','','前往新統一'),S('xty','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2838,22.6235],[120.2849,22.6254],[120.302,22.6313],[120.301,22.6232],[120.3071,22.6072]])],
+   tl:[['{dep:xty}','{go:xty}到新統一牛排館'],['18:00','牛排套餐，約 2 小時'],['20:00','走到鹽埕埔站，捷運到凱旋站'],['{arr:dream}','到夢時代時代大道晚會']]},
+  {id:'jack',at:["<17:30", "19:30"],n:'傑克兄弟 愛河店',tag:'美式牛排雙人套餐',price:'主廚精選雙人套餐 NT$2,580＋10%（每人約 NT$1,420，低於預算）',slots:'17:00–20:00 每 15 分鐘都有',
    fmt:'雙人套餐：蜂蜜黑麥麵包、湯、凱薩沙拉、開胃菜、牛排主菜、海鮮主菜、飲品，依序上菜。',
    tips:['就在愛河邊，鹽埕的飯店走路就到','兩人用餐可能要和別桌併桌','用餐 2 小時'],
    addr:'高雄市鹽埕區河西路 6 號',tel:'07-532-6188',book:'https://inline.app/booking/-NKT8ZO7r37zBhvySy56:inline-live-3/-NKT8_A-ZPwyllM-JiPQ',
    menus:["https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-756ae365-112e-49d4-8807-2b048aa0d25a.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-0615eab6-f4c7-4011-8f25-cea0a33d0022.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-7f3a7248-108e-489b-981b-66ec99ed81ec.jpg"],
-   segs:[S('HOTEL','jack','auto','','','前往傑克兄弟'),S('jack','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2853,22.6236],[120.302,22.631],[120.302,22.614]])],
-   tl:[['17:15','{go:jack}到傑克兄弟（愛河邊）'],['17:30','雙人套餐，約 2 小時'],['19:30','走到鹽埕埔站，捷運到凱旋站'],['20:15','到夢時代時代大道晚會']]},
-  {id:'cava',n:'CavaFuoco',tag:'炭火地中海（單點）',price:'每人低消 NT$1,800＋10%（約 NT$1,980）',slots:'17:30、18:00、19:00（18:30 已滿）',
+   segs:[S('HOTEL','jack','auto','','','前往傑克兄弟'),S('jack','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2838,22.6235],[120.2849,22.6254],[120.302,22.6313],[120.301,22.6232],[120.3071,22.6072]])],
+   tl:[['{dep:jack}','{go:jack}到傑克兄弟（愛河邊）'],['17:30','雙人套餐，約 2 小時'],['19:30','走到鹽埕埔站，捷運到凱旋站'],['{arr:dream}','到夢時代時代大道晚會']]},
+  {id:'cava',at:["<17:30", "19:30"],n:'CavaFuoco',tag:'炭火地中海（單點）',price:'每人低消 NT$1,800＋10%（約 NT$1,980）',slots:'17:30、18:00、19:00（18:30 已滿）',
    fmt:'單點、兩人分享，不是固定套餐；可以請店家依序上菜。炭火海鮮、義式麵、中東香料料理。',
    tips:['17:30 這輪最晚 19:30 要離席，剛好接晚會','坐吧台可以看主廚用炭火烤海鮮','酒水另計'],
    addr:'高雄市苓雅區永明街 27 號',tel:'07-211-1913',book:'https://inline.app/booking/-OV5xXqmZ_v6ocRexMGU:inline-live-3/-OV5xY1EpUrgnStDQMMi',
    menus:["https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-69d27a71-9426-49f7-b0c4-d8d03e928fcd.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-0d6bcda9-57aa-410d-b21c-f0111e9f2742.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-9c08e4c1-21f4-41b1-89ff-26538db67148.jpg", "https://inline.imgix.net/menus/-OV5xXqmZ_v6ocRexMGU:inline-live-3--OV5xY1EpUrgnStDQMMi-97ea01c6-3aa7-419f-8cb2-9dcceb0ee14a.jpg"],
-   segs:[S('HOTEL','cava','auto','','','前往 CavaFuoco'),S('cava','ksks','mrt','約 20 分鐘','20分','走到中央公園站搭紅線往小港，凱旋站下',[[120.301,22.624],[120.302,22.614]])],
-   tl:[['17:10','{go:cava}到 CavaFuoco'],['17:30','炭火晚餐（第一輪用餐到 19:30）'],['19:40','走到中央公園站搭捷運到凱旋站'],['20:15','到夢時代時代大道晚會']]}
+   segs:[S('HOTEL','cava','auto','','','前往 CavaFuoco'),S('cava','ksks','mrt','約 20 分鐘','20分','走到中央公園站搭紅線往小港，凱旋站下',[[120.3012,22.6248],[120.301,22.6232],[120.3071,22.6072]])],
+   tl:[['{dep:cava}','{go:cava}到 CavaFuoco'],['17:30','炭火晚餐（第一輪用餐到 19:30）'],['19:30','走到中央公園站搭捷運到凱旋站'],['{arr:dream}','到夢時代時代大道晚會']]}
  ],
  days:[
   {label:'12/30',date:'週三',t:'到高雄・入住・西子灣夕陽',
-   segs:[S('hsr','zy','hsr','約 1 小時 25 分','1.4h','高鐵往南，直達車約 1 小時 25 分',HSR.slice(1,-1)),
-         S('zy','ycst','mrt','約 25 分鐘','25分','捷運紅線到美麗島站，轉橘線到鹽埕埔站',[[120.302,22.666],[120.302,22.631],[120.295,22.629]]),
-         S('ycst','HOTEL','auto','','','出站到飯店'),
+   segs:[S('hsr','zy','hsr','約 1 小時 23 分','1.4h','633 次 12:22 → 13:45',HSR.slice(1,-1)),
+         S('zy','STN','mrt','','','捷運紅線往小港'),
+         S('STN','HOTEL','auto','','','出站到飯店'),
          S('HOTEL','xzw','auto','','','經哈瑪星到西子灣'),
          S('xzw','HOTEL','auto','','','回鹽埕吃晚餐')],
-   tl:[['12:00','新竹搭高鐵'],['13:30','到左營，捷運到鹽埕埔站'],['14:00','鹽埕吃午餐'],['{ci:15:00}','{hotel} 入住，休息'],['16:30','{go:xzw}到西子灣看夕陽'],['18:30','鹽埕老店晚餐']],
-   tips:['跨年前一晚就住下來，12/31 不用趕車','12/30 高鐵班次和 12/31 不一樣，訂票時再查'],
+   tl:[['12:22','新竹搭高鐵 633 次'],['13:45','到左營，搭到{stn}'],['14:20','飯店附近吃午餐'],['{ci:15:00}','{hotel} 入住，休息'],['{dep:xzw}','{go:xzw}到西子灣看夕陽'],['18:00','鹽埕老店晚餐'],['19:30','回飯店']],
+   tips:['跨年前一晚就住下來，12/31 不用趕車','高鐵時刻是公告的班次，座位要另外訂'],
    couple:'西子灣的夕陽配上港口船隻，很適合拍照。'},
   {label:'12/31',date:'週四',t:'駁二・晚餐・夢時代跨年',
    segs:[S('HOTEL','p2','auto','','','去駁二'),
          S('p2','HOTEL','auto','','','回飯店開會、休息'),
          'DINNER',
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
-         S('dream','ksks','walk','約 20 分鐘','20分','散場後走回凱旋站（人很多）'),
-         S('ksks','ycst','mrt','約 25 分鐘','25分','紅線到美麗島轉橘線回鹽埕埔（人多需排隊）',[[120.302,22.614],[120.302,22.631],[120.295,22.629]]),
-         S('ycst','HOTEL','auto','','','回飯店')],
-   tl:[['09:30','起床、吃早餐'],['10:30','{go:p2}到駁二、大港橋'],['12:00','駁二或鹽埕吃午餐'],['13:00','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['01:00','捷運回飯店']],
+         {...S('dream','ksks','walk','約 20 分鐘','20分','散場後走回凱旋站（人很多）'),only:'far'},
+         {...S('ksks','ycst','mrt','約 25 分鐘','25分','紅線到美麗島轉橘線回鹽埕埔（人多需排隊）',[[120.3071,22.6072],[120.301,22.6232],[120.302,22.6313],[120.2849,22.6254]]),only:'far'},
+         {...S('ycst','HOTEL','auto','','','回飯店'),only:'far'},
+         {...S('dream','HOTEL','foot','','','散場直接走回飯店，不用擠捷運'),only:'near'}],
+   tl:[['09:30','起床、吃早餐'],['{dep:p2}','{go:p2}到駁二、大港橋'],['12:00','駁二或鹽埕吃午餐'],['12:35','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['01:00','晚會結束，{home}']],
    tips:['13:30 要在飯店開會，最晚 13:00 前後要回到房間，先確認飯店 Wi-Fi','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩','管制從 15:00 開始，計程車進不去會場周邊'],
    couple:'吃完晚餐，一起去港邊等煙火。'},
   {label:'1/1',date:'週五・元旦',t:'渡輪去旗津・回新竹',
@@ -495,57 +541,60 @@ routes:[
          S('cjb','cj','bike','約 10 分鐘','10分','騎回渡輪站',[[120.270,22.611]]),
          S('cj','gs','ferry','約 5 分鐘','5分','渡輪回鼓山',[[120.270,22.619]]),
          S('gs','HOTEL','auto','','','回飯店拿行李'),
-         S('HOTEL','ycst','auto','','','到捷運鹽埕埔站'),
-         S('ycst','zy','mrt','約 25 分鐘','25分','橘線到美麗島轉紅線到左營',[[120.295,22.629],[120.302,22.631],[120.302,22.666]]),
-         S('zy','hsr','hsr','約 1 小時 25 分','1.4h','高鐵回新竹',HSR.slice(1,-1).reverse())],
-   tl:[['10:00','睡飽、退房，行李寄放飯店'],['11:00','鼓山輪渡站搭渡輪到旗津'],['11:30','旗津老街海鮮午餐'],['13:00','租腳踏車到旗津海岸公園、彩虹教堂'],['14:30','渡輪回鼓山，哈瑪星散步'],['16:00','回飯店拿行李，捷運到左營'],['17:00','高鐵回新竹']],
+         S('HOTEL','STN','auto','','','到捷運站'),
+         S('STN','zy','mrt','','','捷運到左營'),
+         S('zy','hsr','hsr','約 1 小時 23 分','1.4h','666 次 17:00 → 18:23',HSR.slice(1,-1).reverse())],
+   tl:[['10:00','睡飽、退房，行李寄放飯店'],['{dep:gs}','{go:gs}到鼓山輪渡站'],['11:05','搭渡輪到旗津'],['11:30','旗津老街海鮮午餐'],['13:00','租腳踏車到旗津海岸公園、彩虹教堂'],['14:30','渡輪回鼓山，回飯店拿行李'],['16:00','捷運到左營'],['17:00','高鐵 666 次回新竹（18:23 到）']],
    tips:['元旦旗津渡輪排隊人多，早點出發','海產店先問清楚秤重價格','回程高鐵連假很滿，先訂好'],
    couple:'渡輪只要 5 分鐘，站在船尾看港口很舒服。'}
  ],
  extra:[
   
+  {h:'高鐵班次（訂不到時的其他選擇）',items:['12/30 去程：625 次 10:56→12:20、627 次 11:22→12:45、637 次 12:56→14:20','1/1 回程：660 次 16:00→17:23、664 次 16:35→17:56、670 次 17:35→18:56','只是時刻表，有沒有座位要到高鐵訂票網站查']},
   {h:'晚會資訊',items:['<b>2027 雄嗨趴</b>','地點：夢時代時代大道（前鎮區）','時間：約 19:00 – 1/1 01:00','主持：木木林葦妮、黃偉晉','煙火：亞灣跨年煙火（規模未公布，2026 年是 240 秒、6,900 發）','電視：年代 MUCH、壹電視']},
   {h:'卡司',items:['FLOW（日本樂團，第一次來台跨年，和 TRASH 同台）','TRASH、宇宙人','彭佳慧、孫淑媚、許富凱','Bii 畢書盡、Janice 閻奕格','Ozone、HUR+（現有團員最後一場）','台鋼雄鷹 Wing Stars']},
   {h:'交通',items:['捷運紅線凱旋站 3 號出口最近','輕軌 C3、C6 有停，C4、C5 17:00 起不停','捷運跨年夜延長到約 02:00']},
   {h:'其他還有位的餐廳',items:['A-GRILL（前金區中山二路）：12/31 17:00–20:15 有位，inline 標每人 NT$2,000 以上，套餐內容和價格要再問','茹絲葵牛排館 高雄店：12/31 17:30 有位，每人 NT$2,000 以上，價格要再問']}]},
 {id:'tainan',c:'--r2',name:'台南好 Young 跨年',short:'台南',tag:'赤崁樓 → 法式套餐 → 永華市政中心 → 安平',
- sub:'住：台南車站周邊（12/30、12/31 兩晚）',desc:'吃的選擇最好：法式套餐每人約 NT$2,000–2,400，有幾家都還有位。卡司有玖壹壹、艾怡良、邱鋒澤。元旦去安平。',
+ sub:'',desc:'吃的選擇最好：法式套餐每人約 NT$2,000–2,400，有幾家都還有位。卡司有玖壹壹、艾怡良、邱鋒澤。元旦去安平。',
  stats:[['交通','高鐵約 1 小時＋沙崙線'],['住宿',''],['晚餐',''],['晚會','18:00–00:30'],['夜間氣溫','約 15–21°C']],
- hotels:[{"id": "htn0", "n": "新東亞旅埕", "price": "NT$5,958", "score": "8.8", "ci": "15:00–18:00", "bed": "豪華雙人房・1 張雙人床", "pp": "NT$1,490", "addr": "台南市北區成功路68巷45號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/903916436.jpg?k=019598b167dab3807f3b87ff7b1ce0d7708b9cad13fe44debfc767757b335d02&o=", "book": "https://www.booking.com/hotel/tw/xin-dong-ya-lu-cheng.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htn1", "n": "House123巷", "price": "NT$6,275", "score": "8.8", "ci": "15:00–20:00", "bed": "雙人房附陽台・1 張雙人床", "pp": "NT$1,569", "addr": "台南市中西區北門路一段123巷42-1號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/71166513.jpg?k=9f52f9f99346cd1ab360307a013d3b0d113f8a79e5ca520d5baf6a189b32b575&o=", "book": "https://www.booking.com/hotel/tw/house-123xiang.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htn2", "n": "泊川飯店", "price": "NT$6,180", "score": "8.4", "ci": "16:00", "bed": "豪華雙人房附浴缸・1 張雙人床", "pp": "NT$1,545", "addr": "台南市中西區中山路199號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/818679661.jpg?k=3a98ee8cfb977eff4f400bce48f0bc85698869c5affffdec0a8131bc82d3b5ae&o=", "book": "https://www.booking.com/hotel/tw/han-gong-wen-lu-tai-nan-shi.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htn3", "n": "嵐茵商旅", "price": "NT$6,700", "score": "8.0", "ci": "15:00", "bed": "雙人房・1 張雙人床", "pp": "NT$1,675", "addr": "台南市北區成功路2號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/757428138.jpg?k=a07c28668a1102d7232e40a83df31b880ca3feea5ef11beb823b3003d187dbd8&o=", "book": "https://www.booking.com/hotel/tw/tie-dao-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htn4", "n": "32小巷弄", "price": "NT$5,174", "score": "7.8", "ci": "16:00", "bed": "雙人房附陽台・1 張雙人床", "pp": "NT$1,294", "addr": "台南市中西區北門路一段161巷32號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/627600332.jpg?k=db6695469ca40e04054facf531f89875bbf0674230b42c76bdfd7fb22f060472&o=", "book": "https://www.booking.com/hotel/tw/ai-han-mian-netrelax.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}, {"id": "htn5", "n": "三道門建築文創旅店", "price": "NT$9,540", "score": "8.6", "ci": "15:00", "bed": "大型雙人房・1 張加大雙人床", "pp": "NT$2,385", "addr": "台南市中西區成功路77號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/883311498.jpg?k=fddc770d4127215525fa34f3c4eb3d71d9cee354f54e5f1f64946c9ffb81a263&o=", "book": "https://www.booking.com/hotel/tw/san-dao-men-jian-zhu-wen-chuang-lu-dian.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD"}],
+ hotels:[{"id": "ntn0", "n": "河樂文旅", "price": "NT$6,205", "score": "8.8", "ci": "16:00–22:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,551", "addr": "台南市中西區金華路三段230號9樓", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/285888454.jpg?k=5b9619e732e3d05f4232fcb5d22ecb70e72b0d3cd14c246205c6fdbbfacc23f1&o=", "book": "https://www.booking.com/hotel/tw/he-le-wen-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "ntn1", "n": "郡象商旅", "price": "NT$5,832", "score": "8.4", "ci": "15:00", "bed": "標準雙人房・1 張雙人床", "pp": "NT$1,458", "addr": "台南市中西區郡西路136號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/97371287.jpg?k=6959fb269515d3e40606704b4ebffbc65f651bb3286e10f65cb2001bd85aad1d&o=", "book": "https://www.booking.com/hotel/tw/jun-xiang-shang-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "ntn2", "n": "台南艾莎公寓旅宿", "price": "NT$7,760", "score": "8.9", "ci": "16:00", "bed": "豪華四人房・2 張雙人床", "pp": "NT$1,940", "addr": "台南市中西區大智街59-1號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/495600704.jpg?k=8e78a7588c3d5f0520cd962728488ed1888031c769825a0a75a45039d3012b0c&o=", "book": "https://www.booking.com/hotel/tw/elsa-house.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "ntn3", "n": "台南星鑽國際商旅", "price": "NT$8,213", "score": "8.2", "ci": "15:30", "bed": "雙人房（無窗）・1 張特大雙人床", "pp": "NT$2,053", "addr": "台南市中西區金華路三段218號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/127539263.jpg?k=f29c22f9cec3ca0d4b79c95231d19aa7a43e8a5bbd3d608da8a15d34aaf8bf29&o=", "book": "https://www.booking.com/hotel/tw/xing-zuan-jin-hua-guo-ji-shang-lu.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "ntn4", "n": "客梢 Cushare", "price": "NT$8,970", "score": "8.6", "ci": "15:00", "bed": "家庭房・2 張雙人床", "pp": "NT$2,242", "addr": "台南市安平區永華三街260號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/131071934.jpg?k=0898b5d1a63fce37c7a99d8be3e64c1af1dbb6b3f812d5ad858590db672d8ab1&o=", "book": "https://www.booking.com/hotel/tw/ke-shao.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "ntn5", "n": "安平留飯店", "price": "NT$10,907", "score": "8.8", "ci": "15:00–23:00", "bed": "豪華雙人房含早餐・1 張加大雙人床（超過預算，但離會場最近）", "pp": "NT$2,727", "addr": "台南市安平區府前四街99號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/198015219.jpg?k=7bcdc6e0275214d8af99d9461d836f9214d1a4323b85ddfedc2a44b152604650&o=", "book": "https://www.booking.com/hotel/tw/de-leau-an-ping-liu-fan-dian-tai-nan12.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "near": 1, "stn": "tnst"}, {"id": "htn0", "n": "新東亞旅埕", "price": "NT$5,958", "score": "8.8", "ci": "15:00–18:00", "bed": "豪華雙人房・1 張雙人床", "pp": "NT$1,490", "addr": "台南市北區成功路68巷45號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/903916436.jpg?k=019598b167dab3807f3b87ff7b1ce0d7708b9cad13fe44debfc767757b335d02&o=", "book": "https://www.booking.com/hotel/tw/xin-dong-ya-lu-cheng.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}, {"id": "htn1", "n": "House123巷", "price": "NT$6,275", "score": "8.8", "ci": "15:00–20:00", "bed": "雙人房附陽台・1 張雙人床", "pp": "NT$1,569", "addr": "台南市中西區北門路一段123巷42-1號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/71166513.jpg?k=9f52f9f99346cd1ab360307a013d3b0d113f8a79e5ca520d5baf6a189b32b575&o=", "book": "https://www.booking.com/hotel/tw/house-123xiang.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}, {"id": "htn2", "n": "泊川飯店", "price": "NT$6,180", "score": "8.4", "ci": "16:00", "bed": "豪華雙人房附浴缸・1 張雙人床", "pp": "NT$1,545", "addr": "台南市中西區中山路199號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/818679661.jpg?k=3a98ee8cfb977eff4f400bce48f0bc85698869c5affffdec0a8131bc82d3b5ae&o=", "book": "https://www.booking.com/hotel/tw/han-gong-wen-lu-tai-nan-shi.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}, {"id": "htn3", "n": "嵐茵商旅", "price": "NT$6,700", "score": "8.0", "ci": "15:00", "bed": "雙人房・1 張雙人床", "pp": "NT$1,675", "addr": "台南市北區成功路2號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/757428138.jpg?k=a07c28668a1102d7232e40a83df31b880ca3feea5ef11beb823b3003d187dbd8&o=", "book": "https://www.booking.com/hotel/tw/tie-dao-hotel.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}, {"id": "htn4", "n": "32小巷弄", "price": "NT$5,174", "score": "7.8", "ci": "16:00", "bed": "雙人房附陽台・1 張雙人床", "pp": "NT$1,294", "addr": "台南市中西區北門路一段161巷32號", "img": "https://r-xx.bstatic.com/xdata/images/hotel/1200x630/627600332.jpg?k=db6695469ca40e04054facf531f89875bbf0674230b42c76bdfd7fb22f060472&o=", "book": "https://www.booking.com/hotel/tw/ai-han-mian-netrelax.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}, {"id": "htn5", "n": "三道門建築文創旅店", "price": "NT$9,540", "score": "8.6", "ci": "15:00", "bed": "大型雙人房・1 張加大雙人床", "pp": "NT$2,385", "addr": "台南市中西區成功路77號", "img": "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/883311498.jpg?k=fddc770d4127215525fa34f3c4eb3d71d9cee354f54e5f1f64946c9ffb81a263&o=", "book": "https://www.booking.com/hotel/tw/san-dao-men-jian-zhu-wen-chuang-lu-dian.zh-tw.html?checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD", "stn": "tnst"}],
  hotelSearch:"https://www.booking.com/searchresults.zh-tw.html?ss=%E5%8F%B0%E5%8D%97%E7%81%AB%E8%BB%8A%E7%AB%99&checkin=2026-12-30&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD",
- hotelRefs:["tnst", "tnvenue"],
+ venue:'tnvenue',
+ stations:{},
+ at:[["13:22", "+10", "+3", "17:20", "18:20", "21:00"], ["09:45", "10:55", "12:40", null, "24:30", "24:30"], ["10:40", "11:50", "14:00", "15:00", "+8", "16:13"]],
  dinners:[
-  {id:'nephi',n:'尼法法式餐廳',tag:'法式 5 道套餐',price:'主菜 NT$1,680–2,280＋水資 NT$100＋10%（每人約 NT$1,960–2,620）',slots:'18:00（19:00 已滿）',
+  {id:'nephi',at:["<18:00", "20:20"],n:'尼法法式餐廳',tag:'法式 5 道套餐',price:'主菜 NT$1,680–2,280＋水資 NT$100＋10%（每人約 NT$1,960–2,620）',slots:'18:00（19:00 已滿）',
    fmt:'5 道套餐：麵包、湯、主菜、主甜點、飲品；可加價升級 8 道（＋NT$600）。晚餐有桌邊火焰甜點。',
    tips:['訂完 inline 後店家會傳匯款資料：晚餐訂金每人 NT$1,500，匯完回傳後五碼才算訂好','訂位時要先選主菜；過敏或忌口要在 4 天前告知','只收現金或轉帳，不能刷卡'],
    addr:'台南市北區東豐路 111 號',tel:'06-236-5880',book:'https://inline.app/booking/-L_paS2npuD8KGldtQuD:inline-live-2a466/-L_paS6wWo0ZmDjqGy2c',
    menus:["https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-de258b3a-f34e-45fc-b245-4c9384242ff3.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-cb8a1d1e-4045-4e0f-9456-b527af829238.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-53760960-de0c-4ab2-ad90-afd137d55a59.jpg"],
    segs:[S('HOTEL','nephi','auto','','','前往尼法'),S('nephi','tnvenue','taxi','約 15 分鐘','15分','計程車往永華市政中心，管制區外下車走進去')],
-   tl:[['17:45','{go:nephi}到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','計程車到永華市政中心']]},
-  {id:'lesoun',n:'Le Söun 太陽法式',tag:'法式晚間套餐',price:'每人 NT$2,180＋10% 起（約 NT$2,400）',slots:'18:30、19:00',
+   tl:[['{dep:nephi}','{go:nephi}到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','計程車到永華市政中心']]},
+  {id:'lesoun',at:["<18:30", "20:40"],n:'Le Söun 太陽法式',tag:'法式晚間套餐',price:'每人 NT$2,180＋10% 起（約 NT$2,400）',slots:'18:30、19:00',
    fmt:'依當季食材的法式套餐，主菜三選一，常常會多送幾道小點；開放式廚房，可選吧台座位。',
    tips:['訂位要綁信用卡，每人 NT$1,000（不會先扣款），3 天前取消不扣','就在安平古堡旁，離晚會會場約 2.5 公里','生日或紀念日備註，會招待慶祝蛋糕'],
    addr:'台南市安平區安北路 169 號',tel:'0978-673-359',book:'https://inline.app/booking/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3/-OPTr2TKYjyM8o0XSUe9',
    menus:["https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-96284c6f-dc1a-4307-9535-92658484f3f3.jpeg", "https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-181b382e-fc20-4f4d-9771-937ab9e40599.jpeg"],
    segs:[S('HOTEL','lesoun','auto','','','前往Le Söun'),S('lesoun','tnvenue','taxi','約 10 分鐘','10分','計程車往永華市政中心（約 2.5 公里），管制區外下車')],
-   tl:[['18:05','{go:lesoun}到 Le Söun（安平）'],['18:30','法式套餐，約 2 小時'],['20:40','計程車到永華市政中心']]},
-  {id:'jd',n:'君得餐坊 J.D. Bistro',tag:'地中海料理',price:'無菜單套餐價格要問店家；單點主菜 NT$350–680',slots:'18:00、18:30、19:00、19:30',
+   tl:[['{dep:lesoun}','{go:lesoun}到 Le Söun（安平）'],['18:30','法式套餐，約 2 小時'],['20:40','計程車到永華市政中心']]},
+  {id:'jd',at:["<18:00", "20:10"],n:'君得餐坊 J.D. Bistro',tag:'地中海料理',price:'無菜單套餐價格要問店家；單點主菜 NT$350–680',slots:'18:00、18:30、19:00、19:30',
    fmt:'可選無菜單套餐（同桌要選同價位）或單點；只有一位主廚，套餐會一道道上。',
    tips:['訂位時選無菜單並備註過敏與忌口','只收現金或轉帳','在東區崇善路一帶，離會場比較遠（計程車約 20 分鐘）'],
    addr:'台南市東區崇善十街 28 巷 1 號',tel:'0966-605-601',book:'https://inline.app/booking/-OP-X8kuciGN_wc-yPK9:inline-live-3/-OP-X8uJO-HK59zAWwjf',
    menus:["https://inline.imgix.net/menus/-OP-X8kuciGN_wc-yPK9:inline-live-3--OP-X8uJO-HK59zAWwjf-5d25a39d-e4a0-4465-9e10-0c5055130e70.jpeg"],
    segs:[S('HOTEL','jd','auto','','','前往君得餐坊'),S('jd','tnvenue','taxi','約 20 分鐘','20分','計程車往永華市政中心，管制區外下車')],
-   tl:[['17:40','{go:jd}到君得餐坊'],['18:00','套餐或單點，約 2 小時'],['20:10','計程車到永華市政中心（約 20 分鐘）']]}
+   tl:[['{dep:jd}','{go:jd}到君得餐坊'],['18:00','套餐或單點，約 2 小時'],['20:10','計程車到永華市政中心（約 20 分鐘）']]}
  ],
  days:[
   {label:'12/30',date:'週三',t:'到台南・入住・赤崁樓夜景',
-   segs:[S('hsr','tnhsr','hsr','約 1 小時','1h','高鐵往南，直達車約 1 小時',HSR.slice(1,6)),
+   segs:[S('hsr','tnhsr','hsr','約 1 小時 10 分','1.2h','639 次 13:22 → 14:32',HSR.slice(1,6)),
          S('tnhsr','tnst','train','約 25 分鐘','25分','台鐵沙崙線到台南車站（約 30 分一班）',[[120.268,22.95],[120.232,22.975]]),
          S('tnst','HOTEL','auto','','','出站到飯店'),
          S('HOTEL','ckt','auto','','','去赤崁樓'),
          S('ckt','sn','walk','約 10 分鐘','10分','往西走到神農街'),
          S('sn','HOTEL','auto','','','回飯店')],
-   tl:[['13:30','新竹搭高鐵'],['14:30','到台南，沙崙線到台南車站'],['{ci:15:30}','{hotel} 入住，休息'],['17:30','{go:ckt}到赤崁樓（晚上有點燈）'],['18:30','神農街、海安路吃晚餐'],['21:00','回飯店']],
+   tl:[['13:22','新竹搭高鐵 639 次'],['14:32','到台南，沙崙線到台南車站'],['{ci:15:30}','{hotel} 入住，休息'],['{dep:ckt}','{go:ckt}到赤崁樓（晚上有點燈）'],['18:20','神農街、海安路吃晚餐'],['21:00','回飯店']],
    tips:['跨年前一晚就住下來，12/31 不用趕車','沙崙線約 30 分鐘一班，先查好時刻'],
    couple:'赤崁樓晚上點燈很漂亮，散步到神農街吃晚餐。'},
   {label:'12/31',date:'週四',t:'林百貨・法式套餐・市政中心跨年',
@@ -553,8 +602,9 @@ routes:[
          S('kong','lin','walk','約 5 分鐘','5分','走到林百貨'),
          S('lin','HOTEL','auto','','','回飯店開會、休息'),
          'DINNER',
-         S('tnvenue','HOTEL','taxi','約 30 分鐘','30分','散場後走出管制區再叫車，或搭加開公車',[[120.200,22.993]])],
-   tl:[['09:00','早起吃牛肉湯'],['10:00','{go:kong}到孔廟、府中街散步'],['11:00','林百貨 11:00 開門，頂樓看看'],['12:00','附近吃午餐'],['12:50','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['23:50','玖壹壹壓軸'],['24:00','倒數'],['00:30','晚會結束，回飯店']],
+         {...S('tnvenue','HOTEL','taxi','約 30 分鐘','30分','散場後走出管制區再叫車，或搭加開公車',[[120.200,22.993]]),only:'far'},
+         {...S('tnvenue','HOTEL','foot','','','散場直接走回飯店，不用叫車'),only:'near'}],
+   tl:[['09:00','早起吃牛肉湯'],['{dep:kong}','{go:kong}到孔廟、府中街散步'],['11:00','林百貨 11:00 開門，頂樓看看'],['12:00','附近吃午餐'],['12:40','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['23:50','玖壹壹壓軸'],['24:00','倒數'],['00:30','晚會結束，{home}']],
    tips:['13:30 要在飯店開會，最晚 13:00 前後要回到房間，先確認飯店 Wi-Fi','晚餐、住宿選好就訂，跨年夜位子少','永華市政中心周邊會管制，計程車停外圍再走進去'],
    couple:'吃完法式晚餐，走進人潮等玖壹壹和倒數。'},
   {label:'1/1',date:'週五・元旦',t:'安平古堡・老街・回新竹',
@@ -563,13 +613,14 @@ routes:[
          S('apo','HOTEL','auto','','','回飯店拿行李'),
          S('HOTEL','tnst','auto','','','到台南車站'),
          S('tnst','tnhsr','train','約 25 分鐘','25分','沙崙線回高鐵台南站',[[120.232,22.975],[120.268,22.95]]),
-         S('tnhsr','hsr','hsr','約 1 小時','1h','高鐵回新竹',HSR.slice(1,6).reverse())],
-   tl:[['10:00','睡飽、退房，行李寄放飯店'],['11:00','{go:apf}到安平古堡'],['12:00','安平老街吃蝦捲、豆花'],['14:30','回飯店拿行李'],['15:30','沙崙線到高鐵台南站'],['16:15','高鐵回新竹']],
+         S('tnhsr','hsr','hsr','約 1 小時 10 分','1.2h','660 次 16:13 → 17:23',HSR.slice(1,6).reverse())],
+   tl:[['10:00','睡飽、退房，行李寄放飯店'],['{dep:apf}','{go:apf}到安平古堡'],['11:50','安平老街吃蝦捲、豆花'],['14:00','回飯店拿行李'],['15:00','到台南車站，搭沙崙線到高鐵台南站'],['16:13','高鐵 660 次回新竹（17:23 到）']],
    tips:['元旦安平人很多，早點去','回程沙崙線先查好時刻'],
    couple:'安平古堡上瞭望台看看新年第一天的台南。'}
  ],
  extra:[
   
+  {h:'高鐵班次（訂不到時的其他選擇）',items:['12/30 去程：633 次 12:22→13:32、637 次 12:56→14:06、643 次 13:56→15:06','1/1 回程：658 次 15:48→16:56、664 次 16:48→17:56、666 次 17:13→18:23','只是時刻表，有沒有座位要到高鐵訂票網站查']},
   {h:'晚會資訊',items:['<b>2027 台南好 Young 跨年晚會</b>','地點：永華市政中心西側廣場（安平區永華路二段 6 號）','時間：12/31 18:00 – 1/1 00:30','主持：吳建恆、徐凱希','煙火：尚未公布']},
   {h:'卡司',items:['玖壹壹（壓軸）','艾怡良、邱鋒澤、小宇宋念宇','SHIN WON HO 申原昊、大支','陳華、康康、Solar 頌樂','AcQUA 源少年、ARKis、Saturnday、曾瑋中、Dena']},
   {h:'交通',items:['台南沒有捷運，靠公車和計程車','公車 0 左／右、6、10、14、19、70、77 經過市政中心','高鐵台南站有 H31 接駁到市區']},
@@ -637,19 +688,29 @@ const PL=CFG.places, ROUTES=CFG.routes;
 ROUTES.forEach(r=>{r.days=r.days.map(d=>JSON.parse(JSON.stringify(d)));});
 /* dinner options: each route can list several restaurants; 'DINNER' in a day's segs expands to every option's segments (tagged dv) */
 const DSEL=ROUTES.map(r=>{let v=0;try{const k=localStorage.getItem('ny-din-'+r.id);const i=(r.dinners||[]).findIndex(x=>x.id===k);if(i>=0)v=i;}catch(e){}return v;});
+ROUTES.forEach(r=>{(r.at||[]).forEach((l,i)=>l.forEach((t,k)=>{const x=r.days[i].segs[k];if(t&&typeof x==='object')x.at=t;}));(r.dinners||[]).forEach(dn=>(dn.at||[]).forEach((t,k)=>{dn.segs[k].at=t;}));});
 ROUTES.forEach(r=>r.days.forEach(d=>{const out=[];d.segs.forEach(x=>{if(x==='DINNER')(r.dinners||[]).forEach((dn,k)=>dn.segs.forEach(q=>out.push({...JSON.parse(JSON.stringify(q)),dv:k})));else out.push(x);});d.segs=out;}));
 const HSEL=ROUTES.map(r=>{let v=0;try{const k=localStorage.getItem('ny-hotel-'+r.id);const i=(r.hotels||[]).findIndex(x=>x.id===k);if(i>=0)v=i;}catch(e){}return v;});
 /* 'HOTEL' in a segment expands to one copy per hotel option (tagged hv); 'auto' legs pick walk or taxi from the distance */
 const KM=(a,b)=>{const R=6371,q=Math.PI/180,dl=(b.la-a.la)*q,dn=(b.lo-a.lo)*q;const x=Math.sin(dl/2)**2+Math.cos(a.la*q)*Math.cos(b.la*q)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x));};
-const leg=(f,t)=>{const d=KM(PL[f],PL[t])*1.3;if(d<=1.4){const m=Math.max(2,Math.round(d/4.5*60));return{mode:'walk',min:m,txt:'走路約 '+m+' 分鐘'};}const m=Math.round(5+d/22*60);return{mode:'taxi',min:m,txt:'計程車約 '+m+' 分鐘'};};
-ROUTES.forEach(r=>r.days.forEach(d=>{const out=[];d.segs.forEach(x=>{if(x.f==='HOTEL'||x.t==='HOTEL')(r.hotels||[]).forEach((h,k)=>{const q=JSON.parse(JSON.stringify(x));if(q.f==='HOTEL')q.f=h.id;if(q.t==='HOTEL')q.t=h.id;q.hv=k;out.push(q);});else out.push(x);});
-  out.forEach(q=>{if(q.mode==='auto'){const l=leg(q.f,q.t);q.mode=l.mode;q.dur='約 '+l.min+' 分鐘';q.short=l.min+'分';q.how=(q.how?q.how+'，':'')+l.txt.replace(/約 \d+ 分鐘/,'').trim();}});d.segs=out;}));
+const leg=(f,t,foot)=>{const d=KM(PL[f],PL[t])*1.3;if(foot||d<=1.4){const m=Math.max(2,Math.round(d/4.5*60));return{mode:'walk',min:m,txt:'走路約 '+m+' 分鐘'};}const m=Math.round(5+d/22*60);return{mode:'taxi',min:m,txt:'計程車約 '+m+' 分鐘'};};
+ROUTES.forEach(r=>r.days.forEach(d=>{const out=[];d.segs.forEach(x=>{if(x.only||[x.f,x.t].some(v=>v==='HOTEL'||v==='STN'))(r.hotels||[]).forEach((h,k)=>{if(x.only&&(x.only==='near')!==!!h.near)return;const q=JSON.parse(JSON.stringify(x));
+    if(q.mode==='mrt'&&(q.f==='STN'||q.t==='STN')){const a=r.stations[h.stn];q.mid=q.f==='STN'?a.mid.slice().reverse():a.mid;q.dur='約 '+a.min+' 分鐘';q.short=a.min+'分';q.how+=(a.how?'，'+a.how:'')+(q.t==='STN'?'，'+PL[h.stn].n.replace('捷運','')+'下車':'');}
+    if(q.f==='HOTEL')q.f=h.id;if(q.t==='HOTEL')q.t=h.id;if(q.f==='STN')q.f=h.stn;if(q.t==='STN')q.t=h.stn;q.hv=k;out.push(q);});else out.push(x);});
+  out.forEach(q=>{if(q.mode==='auto'||q.mode==='foot'){const l=leg(q.f,q.t,q.mode==='foot');q.mode=l.mode;q.dur='約 '+l.min+' 分鐘';q.short=l.min+'分';q.how=(q.how?q.how+'，':'')+l.txt.replace(/約 \d+ 分鐘/,'').trim();}
+    q.min=(+(q.dur.match(/(\d+) 小時/)||[0,0])[1])*60+(+(q.dur.match(/(\d+) 分/)||[0,0])[1]);});d.segs=out;}));
+const toMin=t=>{const [a,b]=t.split(':');return a*60+ +b;},clk=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+/* clock times: walk through the visible hops of each day */
+function plan(ri){ROUTES[ri].days.forEach(d=>{let now=0;d.segs.filter(vis).forEach(q=>{const a=q.at||'+5';let t;
+  if(a[0]==='+')t=now+ +a.slice(1);else if(a[0]==='<')t=Math.max(now,Math.floor((toMin(a.slice(1))-q.min-5)/5)*5);else t=Math.max(now,toMin(a));
+  q.dep=t;q.arr=now=t+q.min;});});}
+const span=q=>clk(q.dep)+'–'+clk(q.arr);
 const vis=s=>(s.dv===undefined||s.dv===DSEL[s.r])&&(s.hv===undefined||s.hv===HSEL[s.r]);
 const HOTP={};ROUTES.forEach((r,ri)=>(r.hotels||[]).forEach((h,k)=>{HOTP[h.id]={r:ri,k};}));
 const curHotel=ri=>{const r=ROUTES[ri];return r.hotels?r.hotels[HSEL[ri]]:null;};
 const DINP={};ROUTES.forEach((r,ri)=>(r.dinners||[]).forEach((dn,k)=>{DINP[dn.id]={r:ri,k};}));
 const curDin=ri=>{const r=ROUTES[ri];return r.dinners?r.dinners[DSEL[ri]]:null;};
-const tlOf=(ri,d)=>{const h=curHotel(ri);return d.tl.flatMap(e=>e[0]==='DIN'?((curDin(ri)||{}).tl||[]):[e]).map(([t,x])=>[t.replace(/^\{ci:(.+)\}$/,(m,p)=>h&&h.ci.slice(0,5)>p?h.ci.slice(0,5):p),x.replace(/\{hotel\}/g,h?h.n:'飯店').replace(/\{go:(\w+)\}/g,(m,p)=>h?leg(h.id,p).txt:'')]);};
+const tlOf=(ri,d)=>{plan(ri);const h=curHotel(ri),at=(p,k)=>{const q=d.segs.find(q=>vis(q)&&q.t===p);return q?clk(q[k]):'';};return d.tl.flatMap(e=>e[0]==='DIN'?((curDin(ri)||{}).tl||[]):[e]).map(([t,x])=>[t.replace(/^\{ci:(.+)\}$/,(m,p)=>h&&h.ci.slice(0,5)>p?h.ci.slice(0,5):p).replace(/^\{(dep|arr):(\w+)\}$/,(m,k,p)=>at(p,k)),x.replace(/\{hotel\}/g,h?h.n:'飯店').replace('{stn}',h?PL[h.stn].n:'').replace('{home}',h&&h.near?leg(ROUTES[ri].venue,h.id,1).txt+'回飯店':ri===2?'搭車回飯店':'搭捷運回飯店').replace(/\{go:(\w+)\}/g,(m,p)=>h?leg(h.id,p).txt:'')]);};
 const statsOf=ri=>ROUTES[ri].stats.map(([k,v])=>k==='晚餐'&&curDin(ri)?[k,curDin(ri).n]:k==='住宿'&&curHotel(ri)?[k,curHotel(ri).n]:[k,v]);
 const SEG=[];
 ROUTES.forEach((r,ri)=>r.days.forEach((d,di)=>d.segs.forEach(s=>{
@@ -672,7 +733,7 @@ const scaled=[];const addS=(n,x,y,r)=>{const o={el:n,x,y,r:r||0};scaled.push(o);
 CFG.base.labels.forEach(([t,lo,la,c,rot])=>{const gg=el('g',{class:'lbl'});const e=el('text',{class:c,'text-anchor':'middle'},gg);e.textContent=t;addS(gg,X(lo),Y(la),rot);});
 
 /* routes */
-function setBadge(s,num,mini){const label=num&&mini?String(num):(num?num+'・':'')+`${MS[s.mode]} ${s.short}`;if(s.txt.textContent===label)return;s.txt.textContent=label;
+function setBadge(s,num,mini){const tm=num&&st.d>=0&&s.dep!=null?'・'+clk(s.dep):'';const label=num&&mini?num+tm:(num?num+tm+'・':'')+`${MS[s.mode]} ${s.short}`;if(s.txt.textContent===label)return;s.txt.textContent=label;
   const w=[...label].reduce((a,ch)=>a+(/[　-鿿]/.test(ch)?10.5:6.3),0)+12;s.rect.setAttribute('x',-w/2);s.rect.setAttribute('width',w);}
 /* in a route view: colour by day, number each hop, and spread lines that share both ends so they don't sit on top of each other */
 let OFFG=[];
@@ -712,7 +773,7 @@ for(const id in PL){const p=PL[id];const pg=el('g',{class:'pin '+(p.m?'major':'m
   addS(pg,X(p.lo),Y(p.la));pinEls[id]=pg;
   bindHover(pg,ev=>placeTip(id,ev.clientX,ev.clientY),()=>pg.classList.add('hl'),()=>pg.classList.remove('hl'));}
 
-const ADDR={"hsr": {"pid": "ChIJcZS36Kk3aDQRUH1UctWAeuc", "q": "高鐵新竹站", "a": "Zhubei City, Hsinchu County, Taiwan 302", "lat": 24.80714, "lon": 121.04048}, "zy": {"pid": "ChIJVXhMJCsFbjQR9-DVjEq6Ah0", "q": "高鐵左營站", "a": "No. 105, Gaotie Rd, Zuoying District, Kaohsiung City, Taiwan 813", "lat": 22.68731, "lon": 120.30736}, "yc": {"pid": "ChIJz2CQF3cEbjQRsaYILt1u1r4", "q": "捷運鹽埕埔站", "a": "No. 70, Fuye Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.6235, "lon": 120.28378}, "p2": {"pid": "ChIJW8ThIHYEbjQR8k12HL3R1uY", "q": "駁二藝術特區", "a": "No. 1, Dayong Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.61998, "lon": 120.28153}, "xzw": {"pid": "ChIJK14oxggEbjQR7C0EK_wuKQM", "q": "西子灣", "a": "Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.62819, "lon": 120.26449}, "dream": {"pid": "ChIJJ9PJ63IDbjQR-dpo3hF9MZI", "q": "夢時代購物中心", "a": "No. 789, Zhonghua 5th Rd, Cianjhen District, Kaohsiung City, Taiwan 806", "lat": 22.59487, "lon": 120.30575}, "gs": {"pid": "ChIJg1VQtfUDbjQR5xvpkq1UyfI", "q": "鼓山輪渡站", "a": "No. 1, Binhai 2nd Rd, Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.61979, "lon": 120.27006}, "cj": {"pid": "ChIJw5Es9fEDbjQRwouNEzeC4bA", "q": "旗津天后宮", "a": "No. 93, Miaoqian Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.61337, "lon": 120.26837}, "cjb": {"pid": "ChIJpUASyeoDbjQRxlnmoOXkT0A", "q": "旗津海岸公園", "a": "No. 990, Qijin 3rd Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.60111, "lon": 120.27382}, "tchsr": {"pid": "ChIJf5E136M-aTQRrbA-aDZfycA", "q": "高鐵台中站", "a": "台中市烏日區高鐵東一路8號", "lat": 24.11006, "lon": 120.61419}, "tcch": {"pid": "ChIJ035H2I09aTQRXcRsZ06hq9Y", "q": "台中捷運市政府站", "a": "台中市西屯區文心路二段（市政府站）", "lat": 24.16162, "lon": 120.64861}, "tcart": {"pid": "ChIJyVHkNqY9aTQRDilsyqDVfbg", "q": "國立台灣美術館", "a": "台中市西區五權西路一段2號", "lat": 24.14119, "lon": 120.66331}, "tcsj": {"pid": "ChIJ-6EWw6E9aTQR3zvU6TYesbg", "q": "審計新村", "a": "台中市西區民生路368巷", "lat": 24.14461, "lon": 120.66284}, "xile": {"pid": "ChIJs-qET-49aTQRPJwxdFarp3U", "q": "席樂法式料理", "a": "台中市南屯區永春東七路869號1樓", "lat": 24.14985, "lon": 120.63314}, "zsz": {"pid": "ChIJg3ZFNaQ9aTQRVtKqwbhctg8", "q": "中山招待所", "a": "台中市西區五權西六街27號", "lat": 24.13862, "lon": 120.65892}, "tcwh": {"pid": "ChIJ5x1zYikWaTQRJmCX2Otrk28", "q": "台中捷運文華高中站", "a": "台中市西屯區文心路三段（文華高中站）", "lat": 24.17135, "lon": 120.66022}, "tcvenue": {"pid": "ChIJq9e1KgAXaTQR3WQPuKBkw1s", "q": "水湳中央公園", "a": "台中市西屯區中科路2966號", "lat": 24.17817, "lon": 120.65525}, "cava": {"pid": "ChIJRe0v8lYFbjQRXS0Xhfn18iA", "q": "CavaFuoco", "a": "高雄市苓雅區永明街27號", "lat": 22.61796, "lon": 120.29417}, "ksks": {"pid": "ChIJPUFu_WsDbjQRVfJlGvzuKFQ", "q": "高雄捷運凱旋站", "a": "高雄市前鎮區中山三路1號", "lat": 22.59679, "lon": 120.31544}, "tnhsr": {"pid": "ChIJfXKoA6ZzbjQRrgQ9yogpRsI", "q": "高鐵台南站", "a": "台南市歸仁區歸仁大道100號", "lat": 22.92464, "lon": 120.28566}, "tnst": {"pid": "ChIJCaqM84x2bjQRRqzST46i6cM", "q": "台南火車站", "a": "台南市東區前鋒路210號", "lat": 22.99709, "lon": 120.21298}, "ckt": {"pid": "ChIJbYl7d2F2bjQRnFdvyMBuZfI", "q": "赤崁樓", "a": "台南市中西區民族路二段212號", "lat": 22.99748, "lon": 120.20254}, "sn": {"pid": "ChIJn4ahgmZ2bjQRRpYB7Ku1hcU", "q": "神農街", "a": "台南市中西區神農街", "lat": 22.99757, "lon": 120.19655}, "nephi": {"pid": "ChIJ8RWk_e12bjQRwspg_RCUNWo", "q": "尼法法式餐廳", "a": "台南市北區東豐路111號", "lat": 23.00385, "lon": 120.21704}, "tnvenue": {"pid": "ChIJh1m-qXN2bjQRgp_UbPtMLiM", "q": "台南市政府永華市政中心", "a": "台南市安平區永華路二段6號", "lat": 22.99224, "lon": 120.18505}, "apf": {"pid": "ChIJZ-TjeHN2bjQR8a3Jat0VHps", "q": "安平古堡", "a": "台南市安平區國勝路82號", "lat": 23.00151, "lon": 120.16062}, "apo": {"pid": "ChIJ_____wN2bjQRIOio8uGV_Og", "q": "安平老街", "a": "台南市安平區延平街", "lat": 23.00072, "lon": 120.16164}, "yashi": {"pid": "ChIJCViLL-k9aTQRjlcpPKMcCtY", "q": "雅室牛排 台中七期店", "a": "台中市西屯區朝富路137號", "lat": 24.16443, "lon": 120.63649}, "douniu": {"pid": "ChIJrTfsL6Y9aTQROiP7gYxB4cY", "q": "荳牛西班牙料理", "a": "台中市西區五權西四街114號", "lat": 24.13567, "lon": 120.66248}, "ret": {"pid": "ChIJ2zPkMos9aTQR39X0I-JlpLA", "q": "迴鮭 Return", "a": "台中市西屯區杏林路83巷7號", "lat": 24.16805, "lon": 120.64312}, "jack": {"pid": "ChIJwaxCBnkEbjQRRrSr2Nxo93o", "q": "傑克兄弟 高雄愛河店", "a": "高雄市鹽埕區河西路6號", "lat": 22.62174, "lon": 120.28904}, "lesoun": {"pid": "ChIJAfA1ptx3bjQRanSuq-lGTVg", "q": "Le Söun 太陽法式料理", "a": "台南市安平區安北路169號", "lat": 23.00267, "lon": 120.16048}, "jd": {"pid": "ChIJizQbt8p1bjQRU9BcL5gIHSo", "q": "君得餐坊 J.D. Bistro", "a": "台南市東區崇善十街28巷1號", "lat": 22.97121, "lon": 120.23129}, "fengjia": {"pid": "ChIJK4W2WSIWaTQROebP2ugIGg8", "q": "逢甲夜市", "a": "台中市西屯區文華路", "lat": 24.17617, "lon": 120.64563}, "lin": {"pid": "ChIJrZJc4GJ2bjQRa3BRyIgtRcM", "q": "林百貨", "a": "台南市中西區忠義路二段63號", "lat": 22.99179, "lon": 120.20252}, "kong": {"pid": "ChIJFbzVrGJ2bjQRkZC9jslaIgs", "q": "台南孔廟", "a": "台南市中西區南門路2號", "lat": 22.99053, "lon": 120.20404}, "htc0": {"q": "桂之旅", "a": "台中市西屯區惠來路三段188號", "lat": 24.169951, "lon": 120.648904}, "htc1": {"q": "塔木德酒店 台中館", "a": "台中市西屯區西屯路二段200號", "lat": 24.168662, "lon": 120.64917}, "htc2": {"q": "台中皇星商旅 上安館", "a": "台中市西屯區臺灣大道三段556巷1弄8號", "lat": 24.168686, "lon": 120.640209}, "htc3": {"q": "台中皇星商旅 中港館", "a": "台中市西屯區臺灣大道三段552號", "lat": 24.168721, "lon": 120.640354}, "htc4": {"q": "希堤微旅 逢甲店", "a": "台中市西屯區上石路158號", "lat": 24.169893, "lon": 120.645581}, "hks0": {"q": "理歐111 鹽埕駁二館", "a": "高雄市鹽埕區光榮街71巷3號", "lat": 22.623484, "lon": 120.285267}, "hks1": {"q": "大智帕雅泰民宿", "a": "高雄市鹽埕區大智路89號", "lat": 22.621953, "lon": 120.285532}, "hks2": {"q": "佑煦行旅", "a": "高雄市鹽埕區光榮街83號", "lat": 22.624601, "lon": 120.286097}, "hks3": {"q": "城市商旅 高雄駁二館", "a": "高雄市鹽埕區公園二路83號", "lat": 22.620214, "lon": 120.285295}, "hks4": {"q": "Love River Inn 愛河日央", "a": "高雄市鹽埕區七賢二路423號3樓", "lat": 22.629706, "lon": 120.285715}, "hks5": {"q": "帕鉑候工所 高雄駁二館", "a": "高雄市鹽埕區瀨南街4號", "lat": 22.620469, "lon": 120.280339}, "htn0": {"q": "新東亞旅埕", "a": "台南市北區成功路68巷45號", "lat": 22.998897, "lon": 120.206825}, "htn1": {"q": "House123巷", "a": "台南市中西區北門路一段123巷42-1號", "lat": 22.995111, "lon": 120.210922}, "htn2": {"q": "泊川飯店", "a": "台南市中西區中山路199號", "lat": 22.996599, "lon": 120.211003}, "htn3": {"q": "嵐茵商旅", "a": "台南市北區成功路2號", "lat": 22.997602, "lon": 120.21119}, "htn4": {"q": "32小巷弄", "a": "台南市中西區北門路一段161巷32號", "lat": 22.995936, "lon": 120.211326}, "htn5": {"q": "三道門建築文創旅店", "a": "台南市中西區成功路77號", "lat": 22.997731, "lon": 120.208401}, "ycst": {"q": "捷運鹽埕埔站", "a": "高雄市鹽埕區大勇路", "lat": 22.6236, "lon": 120.2853}, "xty": {"pid": "ChIJVVokUngEbjQR-a2eD4kbT70", "q": "新統一牛排館", "a": "高雄市鹽埕區五福四路31號", "lat": 22.62107, "lon": 120.28816}};
+const ADDR={"hsr": {"pid": "ChIJcZS36Kk3aDQRUH1UctWAeuc", "q": "高鐵新竹站", "a": "Zhubei City, Hsinchu County, Taiwan 302", "lat": 24.80714, "lon": 121.04048}, "zy": {"pid": "ChIJVXhMJCsFbjQR9-DVjEq6Ah0", "q": "高鐵左營站", "a": "No. 105, Gaotie Rd, Zuoying District, Kaohsiung City, Taiwan 813", "lat": 22.68731, "lon": 120.30736}, "yc": {"pid": "ChIJz2CQF3cEbjQRsaYILt1u1r4", "q": "捷運鹽埕埔站", "a": "No. 70, Fuye Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.6235, "lon": 120.28378}, "p2": {"pid": "ChIJW8ThIHYEbjQR8k12HL3R1uY", "q": "駁二藝術特區", "a": "No. 1, Dayong Rd, Yancheng District, Kaohsiung City, Taiwan 803", "lat": 22.61998, "lon": 120.28153}, "xzw": {"pid": "ChIJK14oxggEbjQR7C0EK_wuKQM", "q": "西子灣", "a": "Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.62819, "lon": 120.26449}, "dream": {"pid": "ChIJJ9PJ63IDbjQR-dpo3hF9MZI", "q": "夢時代購物中心", "a": "No. 789, Zhonghua 5th Rd, Cianjhen District, Kaohsiung City, Taiwan 806", "lat": 22.59487, "lon": 120.30575}, "gs": {"pid": "ChIJg1VQtfUDbjQR5xvpkq1UyfI", "q": "鼓山輪渡站", "a": "No. 1, Binhai 2nd Rd, Gushan District, Kaohsiung City, Taiwan 804", "lat": 22.61979, "lon": 120.27006}, "cj": {"pid": "ChIJw5Es9fEDbjQRwouNEzeC4bA", "q": "旗津天后宮", "a": "No. 93, Miaoqian Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.61337, "lon": 120.26837}, "cjb": {"pid": "ChIJpUASyeoDbjQRxlnmoOXkT0A", "q": "旗津海岸公園", "a": "No. 990, Qijin 3rd Rd, Qijin District, Kaohsiung City, Taiwan 805", "lat": 22.60111, "lon": 120.27382}, "tchsr": {"pid": "ChIJf5E136M-aTQRrbA-aDZfycA", "q": "高鐵台中站", "a": "台中市烏日區高鐵東一路8號", "lat": 24.11006, "lon": 120.61419}, "tcch": {"pid": "ChIJ035H2I09aTQRXcRsZ06hq9Y", "q": "台中捷運市政府站", "a": "台中市西屯區文心路二段（市政府站）", "lat": 24.16162, "lon": 120.64861}, "tcart": {"pid": "ChIJyVHkNqY9aTQRDilsyqDVfbg", "q": "國立台灣美術館", "a": "台中市西區五權西路一段2號", "lat": 24.14119, "lon": 120.66331}, "tcsj": {"pid": "ChIJ-6EWw6E9aTQR3zvU6TYesbg", "q": "審計新村", "a": "台中市西區民生路368巷", "lat": 24.14461, "lon": 120.66284}, "xile": {"pid": "ChIJs-qET-49aTQRPJwxdFarp3U", "q": "席樂法式料理", "a": "台中市南屯區永春東七路869號1樓", "lat": 24.14985, "lon": 120.63314}, "zsz": {"pid": "ChIJg3ZFNaQ9aTQRVtKqwbhctg8", "q": "中山招待所", "a": "台中市西區五權西六街27號", "lat": 24.13862, "lon": 120.65892}, "tcwh": {"pid": "ChIJ5x1zYikWaTQRJmCX2Otrk28", "q": "台中捷運文華高中站", "a": "台中市西屯區文心路三段（文華高中站）", "lat": 24.17135, "lon": 120.66022}, "tcvenue": {"pid": "ChIJq9e1KgAXaTQR3WQPuKBkw1s", "q": "水湳中央公園", "a": "台中市西屯區中科路2966號", "lat": 24.17817, "lon": 120.65525}, "cava": {"pid": "ChIJRe0v8lYFbjQRXS0Xhfn18iA", "q": "CavaFuoco", "a": "高雄市苓雅區永明街27號", "lat": 22.61796, "lon": 120.29417}, "ksks": {"pid": "ChIJPUFu_WsDbjQRVfJlGvzuKFQ", "q": "高雄捷運凱旋站", "a": "高雄市前鎮區中山三路1號", "lat": 22.59679, "lon": 120.31544}, "tnhsr": {"pid": "ChIJfXKoA6ZzbjQRrgQ9yogpRsI", "q": "高鐵台南站", "a": "台南市歸仁區歸仁大道100號", "lat": 22.92464, "lon": 120.28566}, "tnst": {"pid": "ChIJCaqM84x2bjQRRqzST46i6cM", "q": "台南火車站", "a": "台南市東區前鋒路210號", "lat": 22.99709, "lon": 120.21298}, "ckt": {"pid": "ChIJbYl7d2F2bjQRnFdvyMBuZfI", "q": "赤崁樓", "a": "台南市中西區民族路二段212號", "lat": 22.99748, "lon": 120.20254}, "sn": {"pid": "ChIJn4ahgmZ2bjQRRpYB7Ku1hcU", "q": "神農街", "a": "台南市中西區神農街", "lat": 22.99757, "lon": 120.19655}, "nephi": {"pid": "ChIJ8RWk_e12bjQRwspg_RCUNWo", "q": "尼法法式餐廳", "a": "台南市北區東豐路111號", "lat": 23.00385, "lon": 120.21704}, "tnvenue": {"pid": "ChIJh1m-qXN2bjQRgp_UbPtMLiM", "q": "台南市政府永華市政中心", "a": "台南市安平區永華路二段6號", "lat": 22.99224, "lon": 120.18505}, "apf": {"pid": "ChIJZ-TjeHN2bjQR8a3Jat0VHps", "q": "安平古堡", "a": "台南市安平區國勝路82號", "lat": 23.00151, "lon": 120.16062}, "apo": {"pid": "ChIJ_____wN2bjQRIOio8uGV_Og", "q": "安平老街", "a": "台南市安平區延平街", "lat": 23.00072, "lon": 120.16164}, "yashi": {"pid": "ChIJCViLL-k9aTQRjlcpPKMcCtY", "q": "雅室牛排 台中七期店", "a": "台中市西屯區朝富路137號", "lat": 24.16443, "lon": 120.63649}, "douniu": {"pid": "ChIJrTfsL6Y9aTQROiP7gYxB4cY", "q": "荳牛西班牙料理", "a": "台中市西區五權西四街114號", "lat": 24.13567, "lon": 120.66248}, "ret": {"pid": "ChIJ2zPkMos9aTQR39X0I-JlpLA", "q": "迴鮭 Return", "a": "台中市西屯區杏林路83巷7號", "lat": 24.16805, "lon": 120.64312}, "jack": {"pid": "ChIJwaxCBnkEbjQRRrSr2Nxo93o", "q": "傑克兄弟 高雄愛河店", "a": "高雄市鹽埕區河西路6號", "lat": 22.62174, "lon": 120.28904}, "lesoun": {"pid": "ChIJAfA1ptx3bjQRanSuq-lGTVg", "q": "Le Söun 太陽法式料理", "a": "台南市安平區安北路169號", "lat": 23.00267, "lon": 120.16048}, "jd": {"pid": "ChIJizQbt8p1bjQRU9BcL5gIHSo", "q": "君得餐坊 J.D. Bistro", "a": "台南市東區崇善十街28巷1號", "lat": 22.97121, "lon": 120.23129}, "fengjia": {"pid": "ChIJK4W2WSIWaTQROebP2ugIGg8", "q": "逢甲夜市", "a": "台中市西屯區文華路", "lat": 24.17617, "lon": 120.64563}, "lin": {"pid": "ChIJrZJc4GJ2bjQRa3BRyIgtRcM", "q": "林百貨", "a": "台南市中西區忠義路二段63號", "lat": 22.99179, "lon": 120.20252}, "kong": {"pid": "ChIJFbzVrGJ2bjQRkZC9jslaIgs", "q": "台南孔廟", "a": "台南市中西區南門路2號", "lat": 22.99053, "lon": 120.20404}, "htc0": {"q": "桂之旅", "a": "台中市西屯區惠來路三段188號", "lat": 24.169951, "lon": 120.648904}, "htc1": {"q": "塔木德酒店 台中館", "a": "台中市西屯區西屯路二段200號", "lat": 24.168662, "lon": 120.64917}, "htc2": {"q": "台中皇星商旅 上安館", "a": "台中市西屯區臺灣大道三段556巷1弄8號", "lat": 24.168686, "lon": 120.640209}, "htc3": {"q": "台中皇星商旅 中港館", "a": "台中市西屯區臺灣大道三段552號", "lat": 24.168721, "lon": 120.640354}, "htc4": {"q": "希堤微旅 逢甲店", "a": "台中市西屯區上石路158號", "lat": 24.169893, "lon": 120.645581}, "hks0": {"q": "理歐111 鹽埕駁二館", "a": "高雄市鹽埕區光榮街71巷3號", "lat": 22.623484, "lon": 120.285267}, "hks1": {"q": "大智帕雅泰民宿", "a": "高雄市鹽埕區大智路89號", "lat": 22.621953, "lon": 120.285532}, "hks2": {"q": "佑煦行旅", "a": "高雄市鹽埕區光榮街83號", "lat": 22.624601, "lon": 120.286097}, "hks3": {"q": "城市商旅 高雄駁二館", "a": "高雄市鹽埕區公園二路83號", "lat": 22.620214, "lon": 120.285295}, "hks4": {"q": "Love River Inn 愛河日央", "a": "高雄市鹽埕區七賢二路423號3樓", "lat": 22.629706, "lon": 120.285715}, "hks5": {"q": "帕鉑候工所 高雄駁二館", "a": "高雄市鹽埕區瀨南街4號", "lat": 22.620469, "lon": 120.280339}, "htn0": {"q": "新東亞旅埕", "a": "台南市北區成功路68巷45號", "lat": 22.998897, "lon": 120.206825}, "htn1": {"q": "House123巷", "a": "台南市中西區北門路一段123巷42-1號", "lat": 22.995111, "lon": 120.210922}, "htn2": {"q": "泊川飯店", "a": "台南市中西區中山路199號", "lat": 22.996599, "lon": 120.211003}, "htn3": {"q": "嵐茵商旅", "a": "台南市北區成功路2號", "lat": 22.997602, "lon": 120.21119}, "htn4": {"q": "32小巷弄", "a": "台南市中西區北門路一段161巷32號", "lat": 22.995936, "lon": 120.211326}, "htn5": {"q": "三道門建築文創旅店", "a": "台南市中西區成功路77號", "lat": 22.997731, "lon": 120.208401}, "ycst": {"q": "捷運鹽埕埔站", "a": "高雄市鹽埕區大勇路", "lat": 22.6235, "lon": 120.2838}, "xty": {"pid": "ChIJVVokUngEbjQR-a2eD4kbT70", "q": "新統一牛排館", "a": "高雄市鹽埕區五福四路31號", "lat": 22.62107, "lon": 120.28816}, "ntc0": {"q": "潣鑫旅居", "a": "台中市西屯區大河里富強巷1弄13號", "lat": 24.174088, "lon": 120.660847}, "ntc1": {"q": "長弘時尚旅店 台中文心館", "a": "台中市西屯區文心路三段362號", "lat": 24.171733, "lon": 120.66211}, "ntc2": {"q": "逢甲 Cartoon", "a": "台中市西屯區逢甲路19巷16號5樓之23", "lat": 24.178193, "lon": 120.645616}, "ntc3": {"q": "逢甲沐旅", "a": "台中市西屯區西屯路二段284巷37號", "lat": 24.177297, "lon": 120.64584}, "ntc4": {"q": "樂萄萄逢甲", "a": "台中市西屯區福星路357號", "lat": 24.180215, "lon": 120.645437}, "nks0": {"q": "旅居文旅 高雄一心館", "a": "高雄市前鎮區一心二路15號", "lat": 22.610395, "lon": 120.312357}, "nks1": {"q": "好地方飯店 一心館", "a": "高雄市前鎮區林森三路94號", "lat": 22.612124, "lon": 120.308058}, "nks2": {"q": "米果的家", "a": "高雄市前鎮區新光路21號B棟", "lat": 22.611384, "lon": 120.304284}, "nks3": {"q": "85四季", "a": "高雄市苓雅區自強三路5號29樓", "lat": 22.611729, "lon": 120.300266}, "nks4": {"q": "好地方大飯店 三多館", "a": "高雄市苓雅區三多四路63號16樓", "lat": 22.611888, "lon": 120.302333}, "nks5": {"q": "旅捷商旅", "a": "高雄市苓雅區中華四路31號17樓之5", "lat": 22.612647, "lon": 120.302161}, "ntn0": {"q": "河樂文旅", "a": "台南市中西區金華路三段230號9樓", "lat": 22.99504, "lon": 120.193802}, "ntn1": {"q": "郡象商旅", "a": "台南市中西區郡西路136號", "lat": 22.991384, "lon": 120.194909}, "ntn2": {"q": "台南艾莎公寓旅宿", "a": "台南市中西區大智街59-1號", "lat": 22.991047, "lon": 120.193444}, "ntn3": {"q": "台南星鑽國際商旅", "a": "台南市中西區金華路三段218號", "lat": 22.994681, "lon": 120.193685}, "ntn4": {"q": "客梢 Cushare", "a": "台南市安平區永華三街260號", "lat": 22.995199, "lon": 120.182115}, "ntn5": {"q": "安平留飯店", "a": "台南市安平區府前四街99號", "lat": 22.995448, "lon": 120.185103}, "r7": {"q": "高雄捷運獅甲站", "a": "高雄市前鎮區中山三路", "lat": 22.6063, "lon": 120.3081}, "r8": {"q": "高雄捷運三多商圈站", "a": "高雄市前鎮區中山二路", "lat": 22.6139, "lon": 120.3046}};
 const enc=encodeURIComponent;
 function mapUrls(id){const p=PL[id],a=ADDR[id]||{};const q=a.q||p.n;
   const g='https://www.google.com/maps/search/?api=1&query='+enc(q)+(a.pid?'&query_place_id='+a.pid:'');
@@ -727,7 +788,7 @@ function showTip(html,cx,cy){const r=chart.getBoundingClientRect();tip.innerHTML
   tip.style.transform=(y-th-20<0)?'translate(-50%,16px)':'translate(-50%,calc(-100% - 14px))';
   tip.style.left=x+'px';tip.style.top=y+'px';}
 function hideTip(){tip.hidden=true;tipLock=false;tip.classList.remove('lock');}
-function segTip(s,cx,cy){const r=ROUTES[s.r];showTip(`<b><span class="k">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}</b><div>${s.dur}</div><div class="m">${s.how}</div><div class="m">${r.short}・${r.days[s.d].label||('第 '+(s.d+1)+' 天')}</div>`,cx,cy);}
+function segTip(s,cx,cy){const r=ROUTES[s.r];showTip(`<b><span class="k">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}</b><div>${st.r===s.r&&s.dep!=null?span(s)+'・':''}${s.dur}</div><div class="m">${s.how}</div><div class="m">${r.short}・${r.days[s.d].label||('第 '+(s.d+1)+' 天')}</div>`,cx,cy);}
 function placeTip(id,cx,cy){const p=PL[id],u=mapUrls(id);showTip(`<b>${p.n}</b><div class="m">${p.d}</div>${u.addr?`<div class="ad">${u.addr}</div>`:''}${mlinks(id)}`,cx,cy);}
 function worldToClient(wx,wy){const r=svg.getBoundingClientRect();return[r.left+(wx-view.x)/view.w*r.width,r.top+(wy-view.y)/view.h*r.height];}
 function bindHover(node,show,on,off){
@@ -798,10 +859,10 @@ function setStep(n){const N=dayHops().length;st.s=n<0?N:n>N?0:n;applyMap();
   legend.querySelectorAll('.hop').forEach(h=>{const q=SEG[+h.dataset.s];h.classList.toggle('cur',st.s>0&&q.num===st.s);});}
 function renderStepper(){const el=document.getElementById('stepper');const H=dayHops();el.hidden=!H.length;if(!H.length)return;
   const q=st.s>0?H[st.s-1]:null;
-  el.innerHTML=`<div><button type="button" aria-label="上一段">‹</button><span>${q?`<b class="hn" style="--hc:${segCol(q)}">${q.num}</b>${PL[q.f].n} → ${PL[q.t].n}`:`全部 ${H.length} 段・按 › 逐段看`}</span><button type="button" aria-label="下一段">›</button></div>`;
+  el.innerHTML=`<div><button type="button" aria-label="上一段">‹</button><span>${q?`<b class="hn" style="--hc:${segCol(q)}">${q.num}</b><b class="tm">${span(q)}</b> ${PL[q.f].n} → ${PL[q.t].n}`:`全部 ${H.length} 段・按 › 逐段看`}</span><button type="button" aria-label="下一段">›</button></div>`;
   const [a,b]=el.querySelectorAll('button');a.onclick=()=>setStep(st.s-1);b.onclick=()=>setStep(st.s+1);}
 function applyMap(){
-  hideTip();
+  hideTip();if(st.r>=0)plan(st.r);
   const act=s=>st.r>=0&&s.r===st.r&&(st.d<0||s.d===st.d)&&vis(s);
   svg.classList.toggle('dim',st.r>=0);
   const num={};SEG.forEach(s=>{const on=act(s);
@@ -828,12 +889,12 @@ function renderLegend(){
     <ul class="rlist">${ROUTES.map((r,i)=>`<li><button type="button" data-r="${i}"><span class="sw" style="background:var(${r.c})"></span><span><b>${r.name}</b><small>${r.tag}</small></span></button></li>`).join('')}</ul>`+KEY;
     legend.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go(+b.dataset.r,-1,true));return;}
   const r=ROUTES[st.r];legend.style.setProperty('--c',`var(${r.c})`);
-  let h=`<div><h3 style="color:var(${r.c})">${r.name}</h3><p class="sub">${r.sub||''}</p></div>
+  let h=`<div><h3 style="color:var(${r.c})">${r.name}</h3><p class="sub">住：${curHotel(st.r).n}（12/30、12/31 兩晚）</p></div>
   <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${i?`<span class="sw" style="background:var(--d${(i-1)%4})"></span>`:''}${t}</button>`).join('')}</div>${r.hotels?`<label class="dinsel">住宿<select id="hotSel">${r.hotels.map((h,k)=>`<option value="${k}"${k===HSEL[st.r]?' selected':''}>${h.n}・每人每晚 ${h.pp}</option>`).join('')}</select></label>`:''}${r.dinners?`<label class="dinsel">晚餐<select id="dinSel">${r.dinners.map((dn,k)=>`<option value="${k}"${k===DSEL[st.r]?' selected':''}>${dn.n}・${dn.tag}</option>`).join('')}</select></label>`:''}<ol class="iti">`;
   r.days.forEach((d,di)=>{if(st.d>=0&&st.d!==di)return;
     const stop=id=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"></span>${PL[id].n}</button>${mlinks(id)}</li>`;
     h+=`<li class="dh" style="color:var(--d${di%4})">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0]);
-    d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}" style="--hc:${segCol(s)}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span><b class="hn">${s.num}</b>${s.dur}</span><small>${s.how}</small></li>`+stop(s.t);});});
+    d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}" style="--hc:${segCol(s)}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span><b class="hn">${s.num}</b><b class="tm">${span(s)}</b> ${s.dur}</span><small>${s.how}</small></li>`+stop(s.t);});});
   legend.innerHTML=h+'</ol>'+KEY;
   legend.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.d;st.s=0;applyMap();renderLegend();});
   const ds=legend.querySelector('#dinSel');if(ds)ds.onchange=()=>setDin(st.r,+ds.value,false);
@@ -859,16 +920,17 @@ function renderPane(){
   pane.innerHTML=`<div style="--c:var(${r.c});display:grid;gap:16px">
   <div class="rhead"><h2>${r.name}</h2><p>${r.desc}</p></div>
   <div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-  ${r.hotels?hotBlock(st.r):''}${r.dinners?dinBlock(st.r):''}
+  ${liveBlock(st.r)}${r.hotels?hotBlock(st.r):''}${r.dinners?dinBlock(st.r):''}
   <div class="pgrid">${r.days.map((d,di)=>`<article class="card"><span class="ctag" style="color:var(--d${di%4})">${d.label?d.label.toUpperCase():'DAY '+(di+1)}${d.date?'・'+d.date:''}</span><h3>${d.t}</h3>
     <ul class="tl">${tlOf(st.r,d).map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join('')}</ul>
-    <div class="hops">${d.segs.filter(vis).map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
+    <div class="hops">${d.segs.filter(vis).map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><b class="tm">${span(s)}</b>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
     ${PLACE_LIST(d.stops)}
     <h3 style="font-size:15px">注意事項</h3>${list(d.tips,'warn')}
     ${d.couple?`<div class="couple">${d.couple}</div>`:''}
     <button class="tab" type="button" data-showd="${di}" style="justify-self:start">在地圖上看這一天</button></article>`).join('')}</div>
   <div class="info">${(r.extra||[]).map(c=>`<div class="card"><h3>${c.h}</h3>${list(c.items)}</div>`).join('')}</div></div>`;
   pane.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>setDin(st.r,+b.dataset.pick,true));
+  bindLive(st.r);
   pane.querySelectorAll('[data-hpick]').forEach(b=>b.onclick=()=>setHotel(st.r,+b.dataset.hpick,true));
   pane.querySelectorAll('[data-zs]').forEach(c=>{const s=SEG[+c.dataset.zs];c.onmouseenter=()=>hlSeg(s,true);c.onmouseleave=()=>hlSeg(s,false);c.onclick=()=>{animateTo(fit(s.pts,10));toMap();};});
   pane.querySelectorAll('[data-showd]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.showd;st.s=0;applyMap();renderLegend();toMap();});
@@ -881,11 +943,52 @@ function dinBlock(ri){const r=ROUTES[ri];
     ${dn.menus.length?`<div class="menus" aria-label="${dn.n} 菜單">${dn.menus.map((u,j)=>`<a href="${u}?w=1600" target="_blank" rel="noopener"><img loading="lazy" src="${u}?w=360&auto=format" alt="${dn.n} 菜單 ${j+1}" onerror="this.parentNode.remove()"></a>`).join('')}</div>`:'<p class="nomenu">沒有提供線上菜單</p>'}
     <div class="row"><button class="tab pick" type="button" data-pick="${k}" aria-pressed="${sel}">${sel?'已選這家':'選這家'}</button><a href="${dn.book}" target="_blank" rel="noopener">inline 訂位與完整菜單</a>${mlinks(dn.id)}</div></article>`;}).join('')}</div>
     <p class="dnote">空位是 2026/12/26 晚上重查的 2 人晚餐時段，名額隨時會變；菜單圖片來自各餐廳的 inline 訂位頁，點圖可放大。</p></section>`;}
+const LINES={
+ taichung:[{n:'台中捷運 綠線',c:'#4a9a3a',st:[['G17','高鐵臺中站'],['G16','烏日'],['G15','九德'],['G14','九張犁'],['G13','大慶'],['G12','豐樂公園'],['G11','南屯'],['G10a','文心森林公園'],['G10','水安宮'],['G9','市政府'],['G8a','文心櫻花'],['G8','文華高中'],['G7','文心中清'],['G6','文心崇德']]}],
+ kaohsiung:[{n:'高雄捷運 紅線',c:'#d5304a',st:[['R16','左營'],['R15','生態園區'],['R14','巨蛋'],['R13','凹子底'],['R12','後驛'],['R11','高雄車站'],['R10','美麗島'],['R9','中央公園'],['R8','三多商圈'],['R7','獅甲'],['R6','凱旋'],['R5','前鎮高中']]},
+  {n:'高雄捷運 橘線',c:'#e8870e',st:[['O1','哈瑪星（西子灣）'],['O2','鹽埕埔'],['O4','前金'],['O5','美麗島']]}],
+ tainan:[{n:'台鐵 沙崙線',c:'#2b6cb0',st:[['4272','沙崙'],['4271','長榮大學'],['4250','中洲'],['4240','保安'],['4220','台南']]}]};
+const PST={tchsr:'G17',tcch:'G9',tcwh:'G8',zy:'R16',ycst:'O2',r7:'R7',r8:'R8',ksks:'R6',xty:'O2',jack:'O2',cava:'R9',tnhsr:'4272',tnst:'4220'};
+/* rail hops we actually take, split at 美麗島 when they change lines */
+function rides(ri){plan(ri);const L=LINES[ROUTES[ri].id],find=id=>{for(const l of L){const i=l.st.findIndex(x=>x[0]===id);if(i>=0)return[l,i];}};const out=[];
+  ROUTES[ri].days.forEach(d=>d.segs.filter(q=>vis(q)&&(q.mode==='mrt'||q.mode==='train')).forEach(q=>{const a=PST[q.f],b=PST[q.t];if(!a||!b)return;
+    const [la]=find(a),[lb]=find(b);const legs=la===lb?[[a,b]]:la.n.includes('紅')?[[a,'R10'],['O5',b]]:[[a,'O5'],['R10',b]];
+    legs.forEach(([x,y],k)=>{const [l,i]=find(x),[,j]=find(y);out.push({l,i,j,x,y,xn:l.st[i][1],yn:l.st[j][1],day:d.label,at:k?'轉乘':clk(q.dep)});});}));return out;}
+const LIVE={};
+const rideDir=r=>r.l.n.includes('紅')?(r.j>r.i?'往小港':'往岡山'):r.l.n.includes('橘')?(r.j>r.i?'往大寮':'往哈瑪星'):r.l.n.includes('台中')?(r.j>r.i?'往北屯總站':'往高鐵臺中站'):(r.j>r.i?'往台南':'往沙崙');
+function nextTrain(ri,r){const D=LIVE[ri];if(!D||!D.board)return '';const b=D.board.filter(x=>x.s===r.x&&(ri===2?(r.j>r.i?x.d!=='4272':x.d==='4272'):r.l.n.includes('紅')?(r.j>r.i?x.d==='R3':x.d!=='R3'):(r.j>r.i?x.d!=='O1':x.d==='O1')));
+  if(!b.length)return '目前沒有列車資料';return b.slice(0,2).map(x=>x.t).join('、');}
+function liveBlock(ri){const R=rides(ri),D=LIVE[ri]||{},id=ROUTES[ri].id;
+  const bad=x=>x&&!/正常/.test(x);
+  return `<section class="live" id="live"><div class="sec-h"><h2>捷運路線與即時狀況</h2><button class="tab pick" type="button" id="liveBtn">${D.busy?'更新中…':'更新'}</button></div>
+  <div class="card"><div class="lst">${[['高鐵',D.thsr],[ri===2?'台鐵沙崙線':ri?'高雄捷運':'台中捷運',D.metro]].map(([n,v])=>`<span class="${bad(v)?'bad':v?'ok':''}"><i></i>${n}：${v||(D.err?'讀取失敗':D.busy?'讀取中':'—')}</span>`).join('')}<small>${D.time?'資料時間 '+D.time:''}</small></div>
+  ${D.err?`<p class="nomenu">${D.err}</p>`:''}
+  ${LINES[id].map(l=>{const on=new Set(),ends=new Set();R.filter(r=>r.l===l).forEach(r=>{for(let k=Math.min(r.i,r.j);k<Math.max(r.i,r.j);k++)on.add(k);ends.add(r.i);ends.add(r.j);});if(!on.size)return '';
+    return `<div class="mline" style="--lc:${l.c}"><b>${l.n}</b><ol>${l.st.map(([c,n],k)=>`<li class="${on.has(k)?'on ':''}${ends.has(k)?'end':''}"><i></i><span>${n}</span></li>`).join('')}</ol></div>`;}).join('')}
+  <ul class="rides">${R.map(r=>`<li style="--lc:${r.l.c}"><span class="tm">${r.day} ${r.at}</span><span><b>${r.xn}</b> → <b>${r.yn}</b><small>${rideDir(r)}・${Math.abs(r.j-r.i)} 站</small></span><em>${nextTrain(ri,r)}</em></li>`).join('')}</ul>
+  <p class="dnote">粗線是你們會搭的區段，右邊是<b>現在</b>的下一班車，不是跨年當天的班次。${ri===0?'台中捷運沒有開放到站倒數，只能看營運狀況。':''}資料來自交通部 TDX，免金鑰的查詢每天有次數限制，快到車站再按「更新」就好。</p></div></section>`;}
+async function loadLive(ri,force){const D=LIVE[ri];if(D&&(D.busy||!force&&!D.err||Date.now()-(D.ts||0)<20000))return;
+  LIVE[ri]={...(D||{}),busy:1,err:'',ts:Date.now()};paintLive(ri);
+  const get=async u=>{const r=await fetch('https://tdx.transportdata.tw/api/basic/'+u+(u.includes('?')?'&':'?')+'$format=JSON');if(!r.ok)throw new Error(r.status);return r.json();},gap=()=>new Promise(r=>setTimeout(r,400));
+  const N={busy:0,ts:Date.now(),err:''};
+  try{if(ri===2){const pick=j=>(j.StationLiveBoards||[]).filter(x=>x.StationID==='4272'?x.EndingStationID!=='4272':x.EndingStationID==='4272').map(x=>({s:x.StationID,d:x.EndingStationID,late:x.DelayTime,t:x.ScheduleDepartureTime.slice(0,5)+(x.DelayTime>0?`（晚 ${x.DelayTime} 分）`:'（準點）')}));
+      const a=pick(await get('v3/Rail/TRA/StationLiveBoard/Station/4272'));await gap();const b=pick(await get('v3/Rail/TRA/StationLiveBoard/Station/4220'));N.board=[...a,...b].sort((x,y)=>x.t<y.t?-1:1);
+      const m=Math.max(0,...N.board.map(x=>x.late));N.metro=!N.board.length?'目前沒有列車資料':m>5?`有列車晚 ${m} 分`:'正常';}
+    else{const c=ri?'KRTC':'TMRT';const a=await get('v2/Rail/Metro/Alert/'+c);N.metro=(a.Alerts||[]).map(x=>x.Title).join('、')||'沒有公告';
+      if(ri){await gap();const ids=[...new Set(rides(ri).map(r=>r.x))].concat(['O2','R16','R10','O5','R6']);const b=await get('v2/Rail/Metro/LiveBoard/KRTC?$filter='+encodeURIComponent([...new Set(ids)].map(i=>`StationID eq '${i}'`).join(' or ')));
+        N.board=b.map(x=>({s:x.StationID,d:x.DestinationStationID,m:x.EstimateTime,t:x.ServiceStatus?'未營運':x.EstimateTime>0?x.EstimateTime+' 分後':'進站中'})).sort((x,y)=>x.m-y.m);}}
+    await gap();N.thsr=((await get('v2/Rail/THSR/AlertInfo'))||[]).map(x=>x.Title.replace(/\(.*\)/,'')).join('、')||'沒有公告';
+    N.time=clk(new Date().getHours()*60+new Date().getMinutes());
+  }catch(e){N.err=/429/.test(e.message)?'今天查詢次數用完了，明天再試，或直接看車站螢幕。':'現在讀不到即時資料，等一下再按「更新」。';}
+  LIVE[ri]=N;paintLive(ri);}
+function paintLive(ri){if(st.r!==ri)return;const el=document.getElementById('live');if(!el)return;el.outerHTML=liveBlock(ri);bindLive(ri);}
+let liveIO;function bindLive(ri){const el=document.getElementById('live');if(!el)return;document.getElementById('liveBtn').onclick=()=>loadLive(ri,true);
+  if(LIVE[ri])return;if(liveIO)liveIO.disconnect();liveIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){liveIO.disconnect();if(st.r===ri)loadLive(ri);}});liveIO.observe(el);}
 function hotBlock(ri){const r=ROUTES[ri];
-  return `<section class="dins" id="hots"><div class="sec-h"><h2>住宿選擇</h2><p>按「選這家」，地圖上的飯店、每段交通和時間表都會換成這家</p></div><div class="dgrid">${r.hotels.map((h,k)=>{const sel=k===HSEL[ri];return `<article class="dcard hcard${sel?' sel':''}">
+  return `<section class="dins" id="hots"><div class="sec-h"><h2>住宿選擇</h2><p>按「選這家」，地圖、交通和時間表都會換成這家。標「離會場近」的排前面，散場可以直接走回去</p></div><div class="dgrid">${r.hotels.map((h,k)=>{const sel=k===HSEL[ri];return `<article class="dcard hcard${sel?' sel':''}">
     <img class="himg" loading="lazy" src="${h.img}" alt="${h.n}" onerror="this.remove()">
-    <div class="dh"><b>${h.n}</b><span class="dtag">評分 ${h.score}</span></div>
-    <div class="dmeta"><span><b>每人每晚</b>約 ${h.pp}（兩晚整間 ${h.price}）</span><span><b>房型</b>${h.bed}</span><span><b>入住</b>${h.ci}</span><span><b>地址</b>${h.addr}</span>${(r.hotelRefs||[]).map(p=>`<span><b>到${PL[p].n}</b>${leg(h.id,p).txt}</span>`).join('')}</div>
+    <div class="dh"><b>${h.n}</b><span class="dtag">${h.near?'離會場近・':''}評分 ${h.score}</span></div>
+    <div class="dmeta"><span><b>每人每晚</b>約 ${h.pp}（兩晚整間 ${h.price}）</span><span><b>房型</b>${h.bed}</span><span><b>入住</b>${h.ci}</span><span><b>地址</b>${h.addr}</span><span><b>到${PL[r.venue].n}</b>${leg(h.id,r.venue,h.near).txt}</span><span><b>到${PL[h.stn].n}</b>${leg(h.id,h.stn).txt}</span></div>
     <div class="row"><button class="tab pick" type="button" data-hpick="${k}" aria-pressed="${sel}">${sel?'已選這家':'選這家'}</button><a href="${h.book}" target="_blank" rel="noopener">Booking.com 訂房</a>${mlinks(h.id)}</div></article>`;}).join('')}</div>
     <p class="dnote">都是 12/30–1/1 可以連住兩晚的私人房間，沒有青年旅館或宿舍床位。房價是 2026/12/26 在 Booking.com 查的，會變動，很多只剩 1 間；交通時間是用距離估的。<a href="${r.hotelSearch}" target="_blank" rel="noopener">在 Booking.com 看這一帶更多空房</a></p></section>`;}
 function setHotel(ri,k,keep){st.s=0;HSEL[ri]=k;try{localStorage.setItem('ny-hotel-'+ROUTES[ri].id,ROUTES[ri].hotels[k].id);}catch(e){}
