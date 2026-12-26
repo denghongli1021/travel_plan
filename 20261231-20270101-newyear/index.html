@@ -278,7 +278,7 @@ const CFG={
 LON0:119.9,LAT1:25.4,K:300,W:640,H:500,grid:0.5,minFit:7,farW:60,maxW:1600,
 sideH:'跨年版本',ovSub:'三個城市比較',ovTitle:'三種跨年',ovText:'都是 12/31 上午出發、1/1 下午回新竹。晚上先吃西餐，再去晚會等倒數。每個版本都有幾家晚餐可以選，選了地圖就會跟著換。',cmpTitle:'版本比較',infoTitle:'跨年夜共同注意事項',
 info:[
- {h:'現在就要訂的',items:['<b>餐廳</b>：每個版本都列了 12/26 查時 12/31 晚餐還有 2 人空位的餐廳，跨年夜名額很少，選好就快訂','<b>高鐵</b>：12/31、1/1 對號座多半已很滿，訂不到可搭自由座（自由座車廂人多，提早到月台排隊）','<b>住宿</b>：跨年夜房價高，選離捷運站或車站近的']},
+ {h:'現在就要訂的',items:['<b>餐廳</b>：每個版本都列了 12/26 查時 12/31 晚餐還有 2 人空位的餐廳，跨年夜名額很少，選好就快訂','<b>高鐵</b>：12/31、1/1 對號座多半已很滿，訂不到可搭自由座（自由座車廂人多，提早到月台排隊）','<b>住宿</b>：每個版本都附了 Booking.com 連結和幾間還有空房的飯店；入住時間多是 15:00 或 16:00，早到可以先寄放行李']},
  {h:'跨年夜當晚',items:['晚會周邊下午就開始交通管制，計程車只能停在外圍，最後一段用走的','人多時手機訊號差，先約好走散時的集合點','煙火結束後散場要排很久，不急的話晚 30–60 分鐘再走']},
  {h:'穿著與攜帶',items:['室外站好幾個小時，帶外套（台中比較冷）、暖暖包','行動電源、輕便雨衣（現場不能撐傘）','吃完西餐再去晚會，穿好走的鞋']}
 ],
@@ -382,6 +382,7 @@ routes:[
    couple:'元旦不排行程，睡飽再出門。'}
  ],
  extra:[
+  {h:'住宿（12/31 一晚、2 人，12/26 在 Booking.com 查的房價）',items:["<a href=\"https://www.booking.com/searchresults.zh-tw.html?ss=%E5%8F%B0%E4%B8%AD%E5%B8%82%E6%94%BF%E5%BA%9C&checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\"><b>在 Booking.com 查這一帶 12/31 的空房</b></a>","沒有找到 13:00 就能入住的（都是 15:00 或 16:00）；可以先到櫃台寄放行李，或打電話問能不能提早入住","<a href=\"https://www.booking.com/hotel/tw/millennium-vee-taichung.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">台中日月千禧酒店</a>：約 NT$9,696・評分 9.1・15:00 入住・離市政府站約 0.9 公里","<a href=\"https://www.booking.com/hotel/tw/xi-di-wei-lu.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">希堤微旅 逢甲店</a>：約 NT$5,812・評分 9.0・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/gui-zhi-lu.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">桂之旅</a>：約 NT$4,658・評分 8.3・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/yuande-hotel.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">塔木德酒店 台中館</a>：約 NT$4,198・評分 8.3・15:00 入住"]},
   {h:'晚會資訊',items:['<b>2027 台中最強跨年夜</b>','地點：水湳中央公園（西屯區中科路 2966 號）','時間：12/31 18:00 – 1/1 01:00','主持：阿Ken、蔡尚樺','煙火：倒數後 180 秒、1,888 發','電視：三立都會台／綜合台、台視等']},
   {h:'卡司（已公布 15 組，共 20 組）',items:['周湯豪（倒數前壓軸）','美秀集團（倒數後第一組）','理想混蛋（開場）','孫淑媚、TRASH、icyball 冰球樂團、公館青少年','GENBLUE 幻藍小熊、ARKis、陳忻玥、粗大Band、蔡亞露','DJ Double K、Breaking Bad Crew、Beacon Studio']},
   {h:'交通',items:['捷運綠線 19:00–02:00 約 7.5 分鐘一班','文華高中站、文心櫻花站都可以走到會場','另有 3 條免費接駁（市府、松竹、轉運中心），17:00–01:30']}]},
@@ -406,13 +407,13 @@ routes:[
  ],
  days:[
   {label:'12/31',date:'週四',t:'駁二・晚餐・夢時代跨年',
-   segs:[S('hsr','zy','hsr','約 1 小時 20 分','1.3h','高鐵往南，直達車約 1 小時 20 分',HSR.slice(1,-1)),
+   segs:[S('hsr','zy','hsr','約 1 小時 24 分','1.4h','12/31 可搭 625 次 10:56→12:20，或 627 次 11:22→12:45',HSR.slice(1,-1)),
          S('zy','yc','mrt','約 25 分鐘','25分','捷運紅線到美麗島站，轉橘線到鹽埕埔站',[[120.302,22.666],[120.302,22.631],[120.295,22.629]]),
          S('yc','p2','walk','約 5 分鐘','5分','走到駁二'),
          'DINNER',
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
          S('dream','yc','mrt','約 40 分鐘','40分','走回凱旋站搭紅線，美麗島轉橘線回鹽埕埔（人多需排隊）',[[120.3154,22.5968],[120.302,22.614],[120.302,22.631],[120.295,22.629]])],
-   tl:[['10:00','高鐵到左營'],['11:00','捷運到鹽埕放行李，吃午餐'],['13:00','駁二藝術特區、大港橋'],['16:00','回飯店休息'],['DIN'],['20:15','夢時代時代大道晚會'],['24:00','倒數＋亞灣跨年煙火'],['01:00','捷運回飯店']],
+   tl:[['10:56','新竹搭高鐵 625 次（1 時 24 分）'],['12:20','到左營，捷運到鹽埕'],['13:00','飯店寄放行李，鹽埕吃午餐'],['14:00','駁二藝術特區、大港橋'],['15:30','回飯店辦入住、休息'],['DIN'],['20:15','夢時代時代大道晚會'],['24:00','倒數＋亞灣跨年煙火'],['01:00','捷運回飯店']],
    tips:['輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩','管制從 15:00 開始，計程車進不去會場周邊'],
    couple:'吃完晚餐，一起去港邊等煙火。'},
   {label:'1/1',date:'週五・元旦',t:'渡輪去旗津・西子灣・回新竹',
@@ -429,8 +430,10 @@ routes:[
    couple:'渡輪只要 5 分鐘，站在船尾看港口很舒服。'}
  ],
  extra:[
+  {h:'住宿（12/31 一晚、2 人，12/26 在 Booking.com 查的房價）',items:["<a href=\"https://www.booking.com/searchresults.zh-tw.html?ss=%E9%B9%BD%E5%9F%95%E5%8D%80%2C%20%E9%AB%98%E9%9B%84&checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\"><b>在 Booking.com 查這一帶 12/31 的空房</b></a>","沒有找到 13:00 就能入住的（都是 15:00 或 16:00）；可以先到櫃台寄放行李，或打電話問能不能提早入住","<a href=\"https://www.booking.com/hotel/tw/f-ai-he-guan.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">高雄愛河智選假日酒店</a>：約 NT$5,706・評分 8.7・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/cheng-shi-shang-lu-gao-xiong-bo-er-guan.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">城市商旅 高雄駁二館</a>：約 NT$5,887・評分 8.1・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/mu-dao-yan-cheng-guan-yan-cheng-qu.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">百橙沐島鹽埕館</a>：約 NT$4,080・評分 8.1・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/ri-yang-shang-lu.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">Love River Inn 愛河日央</a>：約 NT$3,636・評分 8.1・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/pa-bo-hou-gong-suo-papo-a-harbor.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">帕鉑候工所 高雄駁二館</a>：約 NT$6,490・評分 9.1・16:00 入住","<a href=\"https://www.booking.com/hotel/tw/li-xin-lu-dian-bo-er-guan.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">秝芯旅店駁二館</a>：約 NT$3,900・評分 9.0・16:00 入住"]},
   {h:'晚會資訊',items:['<b>2027 雄嗨趴</b>','地點：夢時代時代大道（前鎮區）','時間：約 19:00 – 1/1 01:00','主持：木木林葦妮、黃偉晉','煙火：亞灣跨年煙火（規模未公布，2026 年是 240 秒、6,900 發）','電視：年代 MUCH、壹電視']},
   {h:'卡司',items:['FLOW（日本樂團，第一次來台跨年，和 TRASH 同台）','TRASH、宇宙人','彭佳慧、孫淑媚、許富凱','Bii 畢書盡、Janice 閻奕格','Ozone、HUR+（現有團員最後一場）','台鋼雄鷹 Wing Stars']},
+  {h:'12/31 新竹 → 左營 高鐵班次',items:['<b>625 次 10:56 → 12:20（1 時 24 分，最快）</b>','817 次 10:47 → 12:25（1 時 38 分）','627 次 11:22 → 12:45（1 時 23 分）','1631 次 11:56 → 13:20（1 時 24 分）','821 次 11:47 → 13:25（1 時 38 分）','跨年座位很搶，訂票時再確認有沒有位子，訂不到可搭自由座']},
   {h:'交通',items:['捷運紅線凱旋站 3 號出口最近','輕軌 C3、C6 有停，C4、C5 17:00 起不停','捷運跨年夜延長到約 02:00']},
   {h:'關於高雄的晚餐',items:['在 inline 上找不到 12/31 還有位、每人 2,000 左右的正式法式套餐','傑克兄弟是有套餐、比較平價的選擇；CavaFuoco 比較精緻但是單點','想要飯店的正式套餐，可以打電話問各大飯店西餐廳']}]},
 {id:'tainan',c:'--r2',name:'台南好 Young 跨年',short:'台南',tag:'赤崁樓 → 法式套餐 → 永華市政中心 → 安平',
@@ -482,6 +485,7 @@ routes:[
    couple:'安平古堡上瞭望台看看新年第一天的台南。'}
  ],
  extra:[
+  {h:'住宿（12/31 一晚、2 人，12/26 在 Booking.com 查的房價）',items:["<a href=\"https://www.booking.com/searchresults.zh-tw.html?ss=%E5%8F%B0%E5%8D%97%E7%81%AB%E8%BB%8A%E7%AB%99&checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\"><b>在 Booking.com 查這一帶 12/31 的空房</b></a>","沒有找到 13:00 就能入住的（都是 15:00 或 16:00）；可以先到櫃台寄放行李，或打電話問能不能提早入住","<a href=\"https://www.booking.com/hotel/tw/house-123xiang.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">House123巷</a>：約 NT$4,586・評分 8.8・15:00 入住・離車站約 350 公尺","<a href=\"https://www.booking.com/hotel/tw/jue-lu-qing-nian-lu-she.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">掘旅青年旅舍</a>：約 NT$5,242・評分 8.7・15:00 入住・離車站約 400 公尺","<a href=\"https://www.booking.com/hotel/tw/fu-lang-fan-dian-rich.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">宅夏都</a>：約 NT$6,327・評分 9.3・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/xin-dong-ya-lu-cheng.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">新東亞旅埕</a>：約 NT$2,376・評分 8.8・15:00 入住","<a href=\"https://www.booking.com/hotel/tw/shangri-la-s-far-eastern-plaza-tainan.zh-tw.html?checkin=2026-12-31&checkout=2027-01-01&group_adults=2&no_rooms=1&selected_currency=TWD\" target=\"_blank\" rel=\"noopener\">台南遠東香格里拉</a>：約 NT$11,030・評分 8.9・16:00 入住・就在車站旁"]},
   {h:'晚會資訊',items:['<b>2027 台南好 Young 跨年晚會</b>','地點：永華市政中心西側廣場（安平區永華路二段 6 號）','時間：12/31 18:00 – 1/1 00:30','主持：吳建恆、徐凱希','煙火：尚未公布']},
   {h:'卡司',items:['玖壹壹（壓軸）','艾怡良、邱鋒澤、小宇宋念宇','SHIN WON HO 申原昊、大支','陳華、康康、Solar 頌樂','AcQUA 源少年、ARKis、Saturnday、曾瑋中、Dena']},
   {h:'交通',items:['台南沒有捷運，靠公車和計程車','公車 0 左／右、6、10、14、19、70、77 經過市政中心','高鐵台南站有 H31 接駁到市區']},
