@@ -462,8 +462,8 @@ routes:[
          S('tcsj','HOTEL','auto','','','回飯店開會、休息'),
          'DINNER',
          S('tcch','tcwh','mrt','約 5 分鐘','5分','捷運綠線往北 2 站到文華高中站',[[120.6516,24.1656],[120.6533,24.1672],[120.658,24.1706]]),
-         S('tcwh','tcvenue','walk','約 10 分鐘','10分','跟著人潮走到水湳中央公園'),
-         {...S('tcvenue','tcwh','walk','約 15 分鐘','15分','散場後走回文華高中站（人很多）'),only:'far'},
+         S('tcwh','tcvenue','foot','','','跟著人潮到水湳中央公園'),
+         {...S('tcvenue','tcwh','walk','約 20 分鐘','20分','散場後走回文華高中站（人很多）'),only:'far'},
          {...S('tcwh','tcch','mrt','約 10 分鐘','10分','捷運綠線（散場加開，約 7.5 分一班到 02:00）',[[120.6516,24.1656],[120.6533,24.1672],[120.658,24.1706]]),only:'far'},
          {...S('tcch','HOTEL','auto','','','回飯店'),only:'far'},
          {...S('tcvenue','HOTEL','foot','','','散場直接走回飯店，不用擠捷運'),only:'near'}],
@@ -575,22 +575,22 @@ routes:[
    tips:['訂完 inline 後店家會傳匯款資料：晚餐訂金每人 NT$1,500，匯完回傳後五碼才算訂好','訂位時要先選主菜；過敏或忌口要在 4 天前告知','只收現金或轉帳，不能刷卡'],
    addr:'台南市北區東豐路 111 號',tel:'06-236-5880',book:'https://inline.app/booking/-L_paS2npuD8KGldtQuD:inline-live-2a466/-L_paS6wWo0ZmDjqGy2c',
    menus:["https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-de258b3a-f34e-45fc-b245-4c9384242ff3.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-cb8a1d1e-4045-4e0f-9456-b527af829238.jpg", "https://inline.imgix.net/menus/-L_paS2npuD8KGldtQuD:inline-live-2a466--L_paS6wWo0ZmDjqGy2c-53760960-de0c-4ab2-ad90-afd137d55a59.jpg"],
-   segs:[S('HOTEL','nephi','auto','','','前往尼法'),S('nephi','tnvenue','taxi','約 15 分鐘','15分','計程車往永華市政中心，管制區外下車走進去')],
-   tl:[['{dep:nephi}','{go:nephi}到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','計程車到永華市政中心']]},
+   segs:[S('HOTEL','nephi','auto','','','前往尼法'),S('nephi','tnvenue','foot','','','到永華市政中心，嫌遠可改叫車')],
+   tl:[['{dep:nephi}','{go:nephi}到尼法'],['18:00','法式 5 道套餐，約 2 小時'],['20:20','吃完走路到永華市政中心'],['{arr:tnvenue}','到會場']]},
   {id:'lesoun',at:["<18:30", "20:40"],n:'Le Söun 太陽法式',tag:'法式晚間套餐',price:'每人 NT$2,180＋10% 起（約 NT$2,400）',slots:'18:30、19:00',
    fmt:'依當季食材的法式套餐，主菜三選一，常常會多送幾道小點；開放式廚房，可選吧台座位。',
    tips:['訂位要綁信用卡，每人 NT$1,000（不會先扣款），3 天前取消不扣','就在安平古堡旁，離晚會會場約 2.5 公里','生日或紀念日備註，會招待慶祝蛋糕'],
    addr:'台南市安平區安北路 169 號',tel:'0978-673-359',book:'https://inline.app/booking/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3/-OPTr2TKYjyM8o0XSUe9',
    menus:["https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-96284c6f-dc1a-4307-9535-92658484f3f3.jpeg", "https://inline.imgix.net/menus/-OPTr2Kcp0Xu2f0ckBrq:inline-live-3--OPTr2TKYjyM8o0XSUe9-181b382e-fc20-4f4d-9771-937ab9e40599.jpeg"],
-   segs:[S('HOTEL','lesoun','auto','','','前往Le Söun'),S('lesoun','tnvenue','taxi','約 10 分鐘','10分','計程車往永華市政中心（約 2.5 公里），管制區外下車')],
-   tl:[['{dep:lesoun}','{go:lesoun}到 Le Söun（安平）'],['18:30','法式套餐，約 2 小時'],['20:40','計程車到永華市政中心']]},
+   segs:[S('HOTEL','lesoun','auto','','','前往Le Söun'),S('lesoun','tnvenue','foot','','','到永華市政中心，嫌遠可改叫車')],
+   tl:[['{dep:lesoun}','{go:lesoun}到 Le Söun（安平）'],['18:30','法式套餐，約 2 小時'],['20:40','吃完走路到永華市政中心'],['{arr:tnvenue}','到會場']]},
   {id:'jd',at:["<18:00", "20:10"],n:'君得餐坊 J.D. Bistro',tag:'地中海料理',price:'無菜單套餐價格要問店家；單點主菜 NT$350–680',slots:'18:00、18:30、19:00、19:30',
    fmt:'可選無菜單套餐（同桌要選同價位）或單點；只有一位主廚，套餐會一道道上。',
-   tips:['訂位時選無菜單並備註過敏與忌口','只收現金或轉帳','在東區崇善路一帶，離會場比較遠（計程車約 20 分鐘）'],
+   tips:['訂位時選無菜單並備註過敏與忌口','只收現金或轉帳','在東區崇善路一帶，離會場很遠（走路約 90 分鐘，計程車約 20 分鐘）'],
    addr:'台南市東區崇善十街 28 巷 1 號',tel:'0966-605-601',book:'https://inline.app/booking/-OP-X8kuciGN_wc-yPK9:inline-live-3/-OP-X8uJO-HK59zAWwjf',
    menus:["https://inline.imgix.net/menus/-OP-X8kuciGN_wc-yPK9:inline-live-3--OP-X8uJO-HK59zAWwjf-5d25a39d-e4a0-4465-9e10-0c5055130e70.jpeg"],
-   segs:[S('HOTEL','jd','auto','','','前往君得餐坊'),S('jd','tnvenue','taxi','約 20 分鐘','20分','計程車往永華市政中心，管制區外下車')],
-   tl:[['{dep:jd}','{go:jd}到君得餐坊'],['18:00','套餐或單點，約 2 小時'],['20:10','計程車到永華市政中心（約 20 分鐘）']]}
+   segs:[S('HOTEL','jd','auto','','','前往君得餐坊'),S('jd','tnvenue','foot','','','到永華市政中心，很遠，建議改叫車')],
+   tl:[['{dep:jd}','{go:jd}到君得餐坊'],['18:00','套餐或單點，約 2 小時'],['20:10','吃完走路到永華市政中心（很遠，建議改叫車）'],['{arr:tnvenue}','到會場']]}
  ],
  days:[
   {label:'12/30',date:'週三',t:'到台南・入住・赤崁樓夜景',
@@ -608,7 +608,7 @@ routes:[
          S('kong','lin','walk','約 5 分鐘','5分','走到林百貨'),
          S('lin','HOTEL','auto','','','回飯店開會、休息'),
          'DINNER',
-         {...S('tnvenue','HOTEL','taxi','約 30 分鐘','30分','散場後走出管制區再叫車，或搭加開公車',[[120.200,22.993]]),only:'far'},
+         {...S('tnvenue','HOTEL','foot','','','散場走回飯店，嫌遠可搭加開公車'),only:'far'},
          {...S('tnvenue','HOTEL','foot','','','散場直接走回飯店，不用叫車'),only:'near'}],
    tl:[['09:00','早起吃牛肉湯'],['{dep:kong}','{go:kong}到孔廟、府中街散步'],['11:00','林百貨 11:00 開門，頂樓看看'],['12:00','附近吃午餐'],['12:40','回飯店'],['13:30','<b>在飯店開會（約 1 小時）</b>'],['14:30','開完會休息，晚上要熬夜'],['DIN'],['23:50','玖壹壹壓軸'],['24:00','倒數'],['00:30','晚會結束，{home}']],
    tips:['13:30 要在飯店開會，最晚 13:00 前後要回到房間，先確認飯店 Wi-Fi','晚餐、住宿選好就訂，跨年夜位子少','永華市政中心周邊會管制，計程車停外圍再走進去'],
@@ -796,7 +796,7 @@ function hopLinks(s){const o=ROUTES[s.r].id,L=[];
   else if(s.mode==='train')L.push(['台鐵時刻表',LK.tra],['查班次',dirUrl(s,'transit')]);
   else if(s.mode==='mrt')L.push(['查班次',dirUrl(s,'transit')],...(LK[o]?[LK[o]]:[]));
   else if(s.mode==='taxi')L.push(['Uber 叫車',uber(s.t)],['打 55688 叫車','tel:55688'],['改搭公車',dirUrl(s,'transit')]);
-  else if(s.mode==='walk')L.push(['走路導航',dirUrl(s,'walking')]);
+  else if(s.mode==='walk'){L.push(['走路導航',dirUrl(s,'walking')]);if(parseInt(s.short)>=30)L.push(['Uber 叫車',uber(s.t)],['改搭公車',dirUrl(s,'transit')]);}
   return L.length?`<span class="hl">${L.map(x=>aTag(...x)).join('')}</span>`:'';}
 const quickLinks=ri=>{const o=ROUTES[ri].id;return `<div class="hl big">${[['訂高鐵票',LK.book],['高鐵時刻表',LK.hsr],LK[o]||['台鐵時刻表',LK.tra],['打 55688 叫車','tel:55688']].map(x=>aTag(...x)).join('')}</div>`;};
 const PLACE_LIST=ids=>`<details class="pd"><summary>地點・地址・導航</summary><ul class="plist">${[...new Set(ids)].map(id=>{const u=mapUrls(id);return `<li><b>${PL[id].n}</b>${u.addr?`<span class="ad">${u.addr}</span>`:''}${mlinks(id)}</li>`;}).join('')}</ul></details>`;
@@ -1013,7 +1013,7 @@ function hotBlock(ri){const r=ROUTES[ri];
   return `<section class="dins" id="hots"><div class="sec-h"><h2>住宿選擇</h2><p>按「選這家」，地圖、交通和時間表都會換成這家。標「離會場近」的排前面，散場可以直接走回去</p></div><div class="dgrid">${r.hotels.map((h,k)=>{const sel=k===HSEL[ri];return `<article class="dcard hcard${sel?' sel':''}">
     <img class="himg" loading="lazy" src="${h.img}" alt="${h.n}" onerror="this.remove()">
     <div class="dh"><b>${h.n}</b><span class="dtag">${h.near?'離會場近・':''}評分 ${h.score}</span></div>
-    <div class="dmeta"><span><b>每人每晚</b>約 ${h.pp}（兩晚整間 ${h.price}）</span><span><b>房型</b>${h.bed}</span><span><b>入住</b>${h.ci}</span><span><b>地址</b>${h.addr}</span><span><b>到${PL[r.venue].n}</b>${leg(h.id,r.venue,h.near).txt}</span><span><b>到${PL[h.stn].n}</b>${leg(h.id,h.stn).txt}</span></div>
+    <div class="dmeta"><span><b>每人每晚</b>約 ${h.pp}（兩晚整間 ${h.price}）</span><span><b>房型</b>${h.bed}</span><span><b>入住</b>${h.ci}</span><span><b>地址</b>${h.addr}</span><span><b>到${PL[r.venue].n}</b>${leg(h.id,r.venue,1).txt}</span><span><b>到${PL[h.stn].n}</b>${leg(h.id,h.stn).txt}</span></div>
     <div class="row"><button class="tab pick" type="button" data-hpick="${k}" aria-pressed="${sel}">${sel?'已選這家':'選這家'}</button><a href="${h.book}" target="_blank" rel="noopener">Booking.com 訂房</a>${mlinks(h.id)}</div></article>`;}).join('')}</div>
     <p class="dnote">都是 12/30–1/1 可以連住兩晚的私人房間，沒有青年旅館或宿舍床位。房價是 2026/12/26 在 Booking.com 查的，會變動，很多只剩 1 間；交通時間是用距離估的。<a href="${r.hotelSearch}" target="_blank" rel="noopener">在 Booking.com 看這一帶更多空房</a></p></section>`;}
 function setHotel(ri,k,keep){st.s=0;HSEL[ri]=k;try{localStorage.setItem('ny-hotel-'+ROUTES[ri].id,ROUTES[ri].hotels[k].id);}catch(e){}
