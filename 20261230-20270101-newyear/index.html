@@ -15,7 +15,7 @@
   --bg:#f1f3f0; --paper:#ffffff; --ink:#1b2722; --muted:#5d6b64; --line:#d6ddd8;
   --sea:#dfe9ec; --sea-deep:#a8c4cc; --land:#f4f2e6; --hill:#e6e6d2; --mtn:#d7dcc0; --land-edge:#b8bc9a; --lake:#cfe2e6;
   --rail:#8b948f; --accent:#d4901a; --accent-ink:#7a4f00;
-  --r0:#b8325a; --r1:#1f6fae; --r2:#2f7d4f;
+  --r0:#b8325a; --r1:#1f6fae; --r2:#2f7d4f; --d0:#e8590c; --d1:#7048e8; --d2:#0b8a9e; --d3:#c2255c;
   --f-display:"Noto Serif TC","Songti TC",serif;
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --f-mono:"DM Mono",ui-monospace,monospace;
@@ -25,7 +25,7 @@
   --bg:#0f1513; --paper:#161f1c; --ink:#e3ebe6; --muted:#97a69f; --line:#2a3833;
   --sea:#13232a; --sea-deep:#2a4a55; --land:#1b2420; --hill:#212c24; --mtn:#283326; --land-edge:#4a5741; --lake:#1d3a42;
   --rail:#7c8882; --accent:#eaa93a; --accent-ink:#f5cf86;
-  --r0:#f07a9c; --r1:#62aee8; --r2:#62c48a;
+  --r0:#f07a9c; --r1:#62aee8; --r2:#62c48a; --d0:#ff922b; --d1:#9775fa; --d2:#3bc9db; --d3:#f783ac;
   color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.7;
@@ -225,6 +225,9 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .dnote{color:var(--muted);font-size:12px;margin:8px 0 0}
 .dinsel{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
 .dinsel select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:5px 8px;flex:1;min-width:0}
+.dayseg .sw{width:10px;height:10px;border-radius:3px;display:inline-block}
+#svg .badge.dupb{display:none}
+.dayhint{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -596,10 +599,18 @@ for(let lo=Math.floor(LON0)-1;lo<=LON0+W/K+1;lo+=GS){const x=X(lo);el('line',{x1
 for(let la=Math.floor(LAT1-H/K)-1;la<=LAT1+1;la+=GS){const y=Y(la);el('line',{x1:-5000,y1:y,x2:5000,y2:y},g);}
 CFG.base.polys.forEach(([cls,pts])=>el('polygon',{class:cls,points:P(pts)}));
 CFG.base.lines.forEach(([cls,pts])=>el('path',{class:cls,d:D(pts)}));
-const scaled=[];const addS=(n,x,y,r)=>scaled.push({el:n,x,y,r:r||0});
+const scaled=[];const addS=(n,x,y,r)=>{const o={el:n,x,y,r:r||0};scaled.push(o);return o;};
 CFG.base.labels.forEach(([t,lo,la,c,rot])=>{const gg=el('g',{class:'lbl'});const e=el('text',{class:c,'text-anchor':'middle'},gg);e.textContent=t;addS(gg,X(lo),Y(la),rot);});
 
 /* routes */
+function setBadge(s,num){const label=(num?num+'・':'')+`${MS[s.mode]} ${s.short}`;if(s.txt.textContent===label)return;s.txt.textContent=label;
+  const w=[...label].reduce((a,ch)=>a+(/[　-鿿]/.test(ch)?10.5:6.3),0)+12;s.rect.setAttribute('x',-w/2);s.rect.setAttribute('width',w);}
+/* in a route view: colour by day, number each hop, and spread lines that share both ends so they don't sit on top of each other */
+let OFFG=[];
+function spread(ppu){SEG.forEach(s=>{if(s.offN){s.offN=0;s.path.setAttribute('d',s.d0);s.hitP.setAttribute('d',s.d0);s.bS.x=s.midW[0];s.bS.y=s.midW[1];}});
+  OFFG.forEach(([s,k])=>{const a=s.pts[0],b=s.pts[s.pts.length-1];let nx=-(b[1]-a[1]),ny=b[0]-a[0];const L=Math.hypot(nx,ny)||1;
+    if(s.f>s.t){nx=-nx;ny=-ny;}const o=k*6/ppu;nx=nx/L*o;ny=ny/L*o;
+    const d=pathD(s.pts.map(p=>[p[0]+nx,p[1]+ny]));s.path.setAttribute('d',d);s.hitP.setAttribute('d',d);s.bS.x=s.midW[0]+nx;s.bS.y=s.midW[1]+ny;s.offN=1;});}
 const pathD=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
 const midOf=pts=>{let L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));const h=L[L.length-1]/2;for(let i=1;i<pts.length;i++)if(L[i]>=h){const t=(h-L[i-1])/(L[i]-L[i-1]||1);return[pts[i-1][0]+(pts[i][0]-pts[i-1][0])*t,pts[i-1][1]+(pts[i][1]-pts[i-1][1])*t];}return pts[0];};
 const rLayer=el('g',{}),pLayer=el('g',{}),bLayer=el('g',{});
@@ -610,11 +621,9 @@ SEG.forEach(s=>{
   const hit=el('path',{d,class:'hit'},sg);
   s.g=sg;s.midW=midOf(s.pts);
   const bg=el('g',{class:'badge',style:`--bc:${c}`},bLayer);
-  const label=`${MS[s.mode]} ${s.short}`;
-  const w=[...label].reduce((a,ch)=>a+(/[　-鿿]/.test(ch)?10.5:6.3),0)+12;
-  el('rect',{x:-w/2,y:-9.5,width:w,height:19,rx:9.5},bg);
-  const t=el('text',{'text-anchor':'middle',y:3.8},bg);t.textContent=label;
-  addS(bg,s.midW[0],s.midW[1]);s.badge=bg;
+  s.rect=el('rect',{y:-9.5,height:19,rx:9.5},bg);s.txt=el('text',{'text-anchor':'middle',y:3.8},bg);setBadge(s,'');
+  s.path=sg.querySelector('.route');s.hitP=hit;s.d0=d;
+  s.bS=addS(bg,s.midW[0],s.midW[1]);s.badge=bg;
   [hit,bg].forEach(n=>bindHover(n,ev=>segTip(s,ev.clientX,ev.clientY),()=>hlSeg(s,true),()=>hlSeg(s,false)));
 });
 const OFF={r:[8,4,'start'],l:[-8,4,'end'],t:[0,-9,'middle'],b:[0,17,'middle']};
@@ -667,7 +676,7 @@ function setView(v){
   const r=svg.getBoundingClientRect();if(!r.width)return;
   const ppu=r.width/view.w;SEG.forEach(q=>q.badge.classList.toggle('tiny',q.len*ppu<56));
   const pxPerKm=ppu/KMU;const nice=[0.2,0.5,1,2,5,10,20,50,100,200].find(n=>n*pxPerKm>=60)||200;
-  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';updTiles(ppu);
+  scaleEl.firstChild.textContent=(nice<1?nice*1000+' m':nice+' km');scaleEl.lastChild.style.width=(nice*pxPerKm).toFixed(0)+'px';updTiles(ppu);spread(ppu);setView.ppu=ppu;
 }
 function animateTo(t){cancelAnimationFrame(anim);if(reduce){setView(t);return;}
   const f={...view},t0=performance.now(),Dur=800,ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
@@ -701,17 +710,22 @@ side.innerHTML=`<div class="side-h">${CFG.sideH}</div>`;
 const sbtn=(html,i,color)=>{const b=document.createElement('button');b.type='button';b.className='tab';b.innerHTML=(color?`<span class="sw" style="background:var(${color})"></span>`:'')+`<span>${html}</span>`;b.onclick=()=>go(i,-1);side.appendChild(b);return b;};
 const sideBtns=[sbtn(`總覽<small>${CFG.ovSub}</small>`,-1),...ROUTES.map((r,i)=>sbtn(`${r.short}<small>${r.tag}</small>`,i,r.c))];
 const toMap=()=>document.getElementById('map').scrollIntoView({behavior:reduce?'auto':'smooth'});
-function go(r,d,noScroll){st.r=r;st.d=d;render();if(!noScroll&&matchMedia('(max-width:880px)').matches)toMap();}
+function go(r,d,noScroll){st.r=r;st.d=(r>=0&&d<0)?0:d;render();if(!noScroll&&matchMedia('(max-width:880px)').matches)toMap();}
 const KEY=`<div class="key"><span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>鐵路・捷運・公車</span><span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3" stroke-dasharray="7 5"/></svg>船・計程車</span><span><svg width="26" height="6"><line x1="2" y1="3" x2="25" y2="3" stroke="var(--ink)" stroke-width="3.5" stroke-dasharray="1 6" stroke-linecap="round"/></svg>步行・單車</span></div>`;
 function applyMap(){
   hideTip();
   const act=s=>st.r>=0&&s.r===st.r&&(st.d<0||s.d===st.d)&&vis(s);
   svg.classList.toggle('dim',st.r>=0);
-  SEG.forEach(s=>{const on=act(s);s.g.classList.toggle('off',!vis(s));s.badge.classList.toggle('off',!vis(s));s.g.classList.toggle('on',on);s.badge.classList.toggle('on',on);s.g.classList.remove('hl');s.badge.classList.remove('hl');if(on)rLayer.append(s.g);});
+  const num={};SEG.forEach(s=>{const on=act(s);const col=st.r>=0&&s.r===st.r?`var(--d${s.d%4})`:`var(${ROUTES[s.r].c})`;s.path.setAttribute('stroke',col);s.badge.style.setProperty('--bc',col);
+    s.badge.classList.remove('dupb');if(st.r>=0&&s.r===st.r&&vis(s)){const k=s.d;num[k]=(num[k]||0)+1;s.num=num[k];setBadge(s,num[k]);}else setBadge(s,'');
+    s.g.classList.toggle('off',!vis(s));s.badge.classList.toggle('off',!vis(s));s.g.classList.toggle('on',on);s.badge.classList.toggle('on',on);s.g.classList.remove('hl');s.badge.classList.remove('hl');if(on)rLayer.append(s.g);});
   const stops=new Set();if(st.r>=0)ROUTES[st.r].days.forEach((d,i)=>{if(st.d<0||st.d===i)d.stops.forEach(x=>stops.add(x));});
   for(const id in pinEls)pinEls[id].classList.toggle('on',stops.has(id));
   for(const id in DINP)if(pinEls[id])pinEls[id].classList.toggle('off',DSEL[DINP[id].r]!==DINP[id].k);
   const actS=SEG.filter(act),loc=actS.filter(s=>s.mode!=='hsr');
+  OFFG=[];const grp={};actS.forEach(s=>{const k=[s.f,s.t].sort().join('|');(grp[k]=grp[k]||[]).push(s);});
+  Object.values(grp).forEach(g=>{if(g.length>1)g.forEach((s,i)=>OFFG.push([s,i-(g.length-1)/2]));if(g.length===2&&g[0].mode===g[1].mode&&g[0].short===g[1].short){setBadge(g[0],g[0].num+'/'+g[1].num);g[1].badge.classList.add('dupb');}});
+  if(setView.ppu)spread(setView.ppu);
   const pts=st.r<0?SEG.filter(vis).flatMap(s=>s.pts):(loc.length?loc:actS).flatMap(s=>s.pts);
   animateTo(fit(pts,CFG.minFit||16));
 }
@@ -722,10 +736,10 @@ function renderLegend(){
     legend.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go(+b.dataset.r,-1,true));return;}
   const r=ROUTES[st.r];legend.style.setProperty('--c',`var(${r.c})`);
   let h=`<div><h3 style="color:var(${r.c})">${r.name}</h3><p class="sub">${r.sub||''}</p></div>
-  <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${t}</button>`).join('')}</div>${r.dinners?`<label class="dinsel">晚餐<select id="dinSel">${r.dinners.map((dn,k)=>`<option value="${k}"${k===DSEL[st.r]?' selected':''}>${dn.n}・${dn.tag}</option>`).join('')}</select></label>`:''}<ol class="iti">`;
+  <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${i?`<span class="sw" style="background:var(--d${(i-1)%4})"></span>`:''}${t}</button>`).join('')}</div>${r.dinners?`<label class="dinsel">晚餐<select id="dinSel">${r.dinners.map((dn,k)=>`<option value="${k}"${k===DSEL[st.r]?' selected':''}>${dn.n}・${dn.tag}</option>`).join('')}</select></label>`:''}<ol class="iti">`;
   r.days.forEach((d,di)=>{if(st.d>=0&&st.d!==di)return;
     const stop=id=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"></span>${PL[id].n}</button>${mlinks(id)}</li>`;
-    h+=`<li class="dh">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0]);
+    h+=`<li class="dh" style="color:var(--d${di%4})">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0]);
     d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span>${s.dur}</span><small>${s.how}</small></li>`+stop(s.t);});});
   legend.innerHTML=h+'</ol>'+KEY;
   legend.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.d;applyMap();renderLegend();});
@@ -752,7 +766,7 @@ function renderPane(){
   <div class="rhead"><h2>${r.name}</h2><p>${r.desc}</p></div>
   <div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
   ${r.dinners?dinBlock(st.r):''}
-  <div class="pgrid">${r.days.map((d,di)=>`<article class="card"><span class="ctag">${d.label?d.label.toUpperCase():'DAY '+(di+1)}${d.date?'・'+d.date:''}</span><h3>${d.t}</h3>
+  <div class="pgrid">${r.days.map((d,di)=>`<article class="card"><span class="ctag" style="color:var(--d${di%4})">${d.label?d.label.toUpperCase():'DAY '+(di+1)}${d.date?'・'+d.date:''}</span><h3>${d.t}</h3>
     <ul class="tl">${tlOf(st.r,d).map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join('')}</ul>
     <div class="hops">${d.segs.filter(vis).map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
     ${PLACE_LIST(d.stops)}
@@ -781,7 +795,7 @@ function render(){
 }
 setView({x:0,y:0,w:W,h:H});
 const hm=new RegExp('^#('+ROUTES.map(r=>r.id).join('|')+')$').exec(location.hash);
-st.r=hm?ROUTES.findIndex(r=>r.id===hm[1]):-1;
+st.r=hm?ROUTES.findIndex(r=>r.id===hm[1]):-1;st.d=st.r>=0?0:-1;
 render();
 new ResizeObserver(()=>setView(view)).observe(svg);
 })();
