@@ -264,6 +264,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .hl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .hl a{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--surface,transparent)}
 .hl a:hover,.hl a:focus-visible{border-color:var(--ink);text-decoration:underline}
+.stop .hl{flex-basis:100%;margin:2px 0 4px 20px}.tip .hl a{color:inherit;border-color:currentColor}.lnk{list-style:none;margin:0;padding:0;display:grid;gap:12px}.lnk b{font-size:14px}.home{display:inline-block;margin-bottom:10px;font-size:13px;color:inherit}
 .hl.big{margin:4px 0 10px}.hl.big a{padding:8px 14px;font-size:13px}
 .keyb form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:10px 0}.keyb label{display:grid;gap:4px;font-size:12px;flex:1 1 200px;min-width:0}.keyb input{font:14px var(--f-mono);padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);min-width:0;width:100%;box-sizing:border-box}
 .pin.major circle,.stop.major .dot{fill:var(--k-spot);background:var(--k-spot)}.pin.k-hotel circle{fill:var(--k-hotel)}.pin.k-food circle{fill:var(--k-food)}.pin.k-ktv circle{fill:var(--k-ktv)}
@@ -276,6 +277,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 <body>
 <div class="wrap">
 <header>
+  <a class="home" href="../">← 所有旅遊計畫</a>
   <div class="eyebrow">New Year's Eve · 2026.12.30 — 2027.01.01</div>
   <h1>跨年<em>三天兩夜</em><br>台中・高雄・台南</h1>
   <p class="lede">兩個人不開車，從新竹搭高鐵出發。12/30 先過去住下來，跨年當天不用趕車：白天慢慢玩，晚上先吃一頓西餐，再去跨年晚會看煙火，元旦睡飽再回家。每個版本都有幾家還有位的餐廳可以選，選了地圖會跟著換。</p>
@@ -514,7 +516,7 @@ routes:[
  hotelSearch:"https://www.booking.com/searchresults.zh-tw.html?ss=%E9%AB%98%E9%9B%84%E6%8D%B7%E9%81%8B%E7%BE%8E%E9%BA%97%E5%B3%B6%E7%AB%99&checkin=2026-12-30&checkout=2026-12-31&group_adults=2&no_rooms=1&selected_currency=TWD",
  venue:'dream',
  stations:{ycst:{min:25,mid:[...KS_R,[120.302,22.6313],[120.2849,22.6254]],how:'美麗島站轉橘線'},r8:{min:15,mid:[...KS_R,[120.301,22.6232]]},r7:{min:17,mid:[...KS_R,[120.301,22.6232],[120.3046,22.614]]}},
- at:[["14:25","14:47", "+8", "+3"], ["10:55", "15:30", null, "+3", "25:00", "+10"], ["06:00", "+10", "+3", "07:35"]],
+ at:[["14:25","14:47", "+8", "+3"], ["10:55", "15:30", null, "+3", "24:10", "+7"], ["06:00", "+10", "+3", "07:35"]],
  plays:[
   {id:'wwyp',n:'A 衛武營＋燈海＋新崛江＋夜市',tag:'逛街・下雨也行',best:'想輕鬆玩，下雨也行',walk:'走路中等',cost:'參觀免費，花費主要是吃',
    fmt:'衛武營建築很好拍，裡面有書店、餐廳和冷氣；再看燈海、逛新崛江，最後到六合夜市吃晚餐。',
@@ -587,8 +589,8 @@ routes:[
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
          S('dream','ksks','walk','約 20 分鐘','20分','散場後走回凱旋站（人很多，預留排隊時間）'),
          S('ksks','kcash','auto','','','搭捷運去錢櫃（末班車 02:00）')],
-   tl:[['09:30','飯店吃早餐'],['10:45','退房，行李寄放飯店'],['10:55','去保國衛民'],['11:30','進包廂休息、看漫畫，先試網路和麥克風'],['12:30','餓的話在包廂點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息，用到 15:30'],['15:30','搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['01:00','離開會場，走回凱旋站'],['{arr:kcash}','到錢櫃 高雄中華新館，唱到早上']],
-   tips:['保國衛民要訂 <b>11:30</b> 開始的 4 小時包廂（到 15:30），只保留 20 分鐘，記得帶證件。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>。先打電話問能不能開視訊、講話','大港橋每天 15:00 轉一次，這天到的時候已經轉完','錢櫃一定要先訂 1/1 凌晨的包廂：07-215-0000。到場時間抓 02:00，問清楚可以唱到幾點','捷運紅線、橘線末班車都是凌晨 02:00，最晚 01:30 前要進凱旋站','整晚不回飯店，外套、行動電源帶在身上','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩'],
+   tl:[['09:30','飯店吃早餐'],['10:45','退房，行李寄放飯店'],['10:55','去保國衛民'],['11:30','進包廂休息、看漫畫，先試網路和麥克風'],['12:30','餓的話在包廂點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息，用到 15:30'],['15:30','搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['00:10','看完煙火直接離開，走回凱旋站'],['00:30','到凱旋站，排隊搭捷運'],['{arr:kcash}','到錢櫃 高雄中華新館，唱到早上']],
+   tips:['保國衛民要訂 <b>11:30</b> 開始的 4 小時包廂（到 15:30），只保留 20 分鐘，記得帶證件。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>。先打電話問能不能開視訊、講話','大港橋每天 15:00 轉一次，這天到的時候已經轉完','錢櫃一定要先訂 1/1 凌晨的包廂：07-215-0000。包廂訂 01:00，人太多可能晚到，先問能保留多久，問清楚可以唱到幾點','捷運紅線、橘線末班車都是凌晨 02:00，00:30 到凱旋站時人最多，可能要多等幾班車','整晚不回飯店，外套、行動電源帶在身上','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩'],
    couple:'吃完傑克兄弟的雙人套餐，一起去港邊等煙火，再唱歌到天亮。'},
   {label:'1/1',date:'週五・元旦',t:'拿行李・搭高鐵回新竹',
    segs:[S('kcash','HOTEL','auto','','','回飯店拿行李'),
@@ -899,6 +901,23 @@ function hopLinks(s){const o=ROUTES[s.r].id,L=[];
   else if(s.mode==='walk'){L.push(['走路導航',dirUrl(s,'walking')]);if(parseInt(s.short)>=30)L.push(['Uber 叫車',uber(s.t)],['改搭公車',dirUrl(s,'transit')]);}
   return L.length?`<span class="hl">${L.map(x=>aTag(...x)).join('')}</span>`:'';}
 const quickLinks=ri=>{const o=ROUTES[ri].id;return `<div class="hl big">${[['訂高鐵票',LK.book],['高鐵時刻表',LK.hsr],LK[o]||['台鐵時刻表',LK.tra],['打 55688 叫車','tel:55688']].map(x=>aTag(...x)).join('')}</div>`;};
+/* booking / official pages per place; hotels and restaurants come from their own data */
+const SITES={hsr:[['訂高鐵票',LK.book],['時刻表',LK.hsr],['大學生優惠','https://www.thsrc.com.tw/ArticleContent/530e869c-479d-441a-a4b4-61a8166827e9']],zy:[['訂高鐵票',LK.book],['時刻表',LK.hsr]],
+ boar:[['打電話訂位','tel:036581407']],
+ lead:[['線上訂位','https://leader07267.simplybook.asia/'],['打電話','tel:073112525']],
+ kcash:[['官網訂位','https://www.cashboxparty.com/'],['打電話訂位','tel:072150000']],
+ pier1:[['打電話訂位','tel:072721888']],
+ lboat:[['愛之船官網','https://kcs.kcg.gov.tw/Content_List.aspx?n=FDB1179F6FCF9038'],['Klook 買票','https://www.klook.com/zh-TW/activity/46975-love-river-boat-cruise-kaohsiung/'],['打電話','tel:072811313']],
+ gs:[['渡輪官網','https://kcs.kcg.gov.tw/']],
+ wwy:[['衛武營官網','https://www.npac-weiwuying.org/']],
+ park:[['聖誕生活節官網','https://kaohsiung-christmas-party.tw/']],
+ kmcx:[['高流聖誕活動','https://khh.travel/zh-tw/event/calendardetail/8188/']],
+ p2:[['駁二官網','https://pier2.khcc.gov.tw/']],
+ dream:[['跨年夜捷運公告','https://www.krtc.com.tw/Information/events_more?id=2302401aef5349938763ba4c4e3084f7'],['輕軌停靠公告','https://www.krtc.com.tw/Information/events_more?id=0c4bf016665e4fe2b1888cc80d7b3227'],['卡司・節目表','https://tw.trip.com/blog/kaohsiung-dream-mall-new-year/']]};
+const sitesOf=id=>{for(const r of ROUTES){const h=(r.hotels||[]).find(x=>x.id===id);if(h)return h.book?[['Booking 訂房',h.book]]:[];const d=(r.dinners||[]).find(x=>x.id===id);if(d)return[...(d.book?[['線上訂位',d.book]]:[]),...(d.tel?[['打電話','tel:'+d.tel.replace(/[^0-9]/g,'')]]:[])];}return SITES[id]||[];};
+const siteBtns=id=>{const l=sitesOf(id);return l.length?`<span class="hl">${l.map(x=>aTag(...x)).join('')}</span>`:'';};
+function linkBlock(ri){const seen=new Set();const rows=ROUTES[ri].days.map(d=>{const ids=d.stops.filter(x=>!seen.has(x)&&sitesOf(x).length&&seen.add(x));return ids.length?`<div class="card"><h3>${d.label||''}</h3><ul class="lnk">${ids.map(x=>`<li><b>${PL[x].n}</b>${siteBtns(x)}</li>`).join('')}</ul></div>`:'';}).join('');
+  return rows?`<section class="dins" id="links"><div class="sec-h"><h2>訂位・官網連結</h2><p>照目前選的行程列出，按了會跳到訂票、訂位或官網</p></div><div class="dgrid">${rows}</div></section>`:'';}
 const PLACE_LIST=ids=>`<details class="pd"><summary>地點・地址・導航</summary><ul class="plist">${[...new Set(ids)].map(id=>{const u=mapUrls(id);return `<li><b>${PL[id].n}</b>${u.addr?`<span class="ad">${u.addr}</span>`:''}${mlinks(id)}</li>`;}).join('')}</ul></details>`;
 /* tooltip */
 let tipLock=false;const ppuNear=()=>st.r>=0&&view.w<9;
@@ -911,7 +930,7 @@ function hideTip(){tip.hidden=true;tipLock=false;tip.classList.remove('lock');}
 function segTip(s,cx,cy){const r=ROUTES[s.r];showTip(`<b><span class="k">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}</b><div>${st.r===s.r&&s.dep!=null?span(s)+'・':''}${s.dur}</div><div class="m">${s.how}</div><div class="m">${r.short}・${r.days[s.d].label||('第 '+(s.d+1)+' 天')}</div>`,cx,cy);}
 const pickBtn=id=>{const h=HOTP[id],d=DINP[id],x=h||d;return x&&x.r===st.r&&(h?HSEL:DSEL)[x.r]!==x.k?`<button type="button" class="tab pick" data-tpick="${id}">選這家</button>`:'';};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tpick]');if(!b)return;const id=b.dataset.tpick;tipLock=false;tip.classList.remove('lock');if(HOTP[id])setHotel(HOTP[id].r,HOTP[id].k,true);else setDin(DINP[id].r,DINP[id].k,true);});
-function placeTip(id,cx,cy){const p=PL[id],u=mapUrls(id);showTip(`<b>${p.n}</b><div class="m">${p.d}</div>${u.addr?`<div class="ad">${u.addr}</div>`:''}${mlinks(id)}${pickBtn(id)}`,cx,cy);}
+function placeTip(id,cx,cy){const p=PL[id],u=mapUrls(id);showTip(`<b>${p.n}</b><div class="m">${p.d}</div>${u.addr?`<div class="ad">${u.addr}</div>`:''}${mlinks(id)}${/<a /.test(p.d)?'':siteBtns(id)}${pickBtn(id)}`,cx,cy);}
 function worldToClient(wx,wy){const r=svg.getBoundingClientRect();return[r.left+(wx-view.x)/view.w*r.width,r.top+(wy-view.y)/view.h*r.height];}
 function bindHover(node,show,on,off){
   node.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||dragging)return;on();show(e);});
@@ -1018,7 +1037,7 @@ function renderLegend(){
   let h=`<div><h3 style="color:var(${r.c})">${r.name}</h3><p class="sub">住：${curHotel(st.r).n}（${r.nights===1?'12/30 一晚':'12/30、12/31 兩晚'}）</p></div>
   <div class="dayseg">${['全部',...r.days.map((d,i)=>d.label||('第 '+(i+1)+' 天'))].map((t,i)=>`<button class="tab" type="button" data-d="${i-1}" aria-pressed="${st.d===i-1}">${t}</button>`).join('')}</div>${r.hotels?`<label class="dinsel">住宿<select id="hotSel">${r.hotels.map((h,k)=>`<option value="${k}"${k===HSEL[st.r]?' selected':''}>${h.n}・每人每晚 ${h.pp}</option>`).join('')}</select></label>`:''}${r.plays?`<label class="dinsel">12/30<select id="plSel">${r.plays.map((p,k)=>`<option value="${k}"${k===PSEL[st.r]?' selected':''}>${p.n}・${p.tag}</option>`).join('')}</select></label>`:''}${r.dinners?`<label class="dinsel">晚餐<select id="dinSel">${r.dinners.map((dn,k)=>`<option value="${k}"${k===DSEL[st.r]?' selected':''}>${dn.n}・${dn.tag}</option>`).join('')}</select></label>`:''}<ol class="iti">`;
   r.days.forEach((d,di)=>{if(st.d>=0&&st.d!==di)return;
-    const stop=(id,t)=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"${KIND[id]?` style="background:${kcol(id)}"`:''}></span>${PL[id].n}<b class="tm">${t}</b></button>${mlinks(id)}</li>`;
+    const stop=(id,t)=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"${KIND[id]?` style="background:${kcol(id)}"`:''}></span>${PL[id].n}<b class="tm">${t}</b></button>${mlinks(id)}${siteBtns(id)}</li>`;
     h+=`<li class="dh" style="color:var(--accent-ink)">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0],clk(d.segs.find(vis).dep));
     d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}" style="--hc:${segCol(s)}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span><b class="hn">${s.num}</b>${s.dur}</span><small>${s.how}</small>${hopLinks(s)}</li>`+stop(s.t,clk(s.arr));});});
   legend.innerHTML=h+'</ol>'+KEY;
@@ -1047,7 +1066,7 @@ function renderPane(){
   pane.innerHTML=`<div style="--c:var(${r.c});display:grid;gap:16px">
   <div class="rhead"><h2>${r.name}</h2><p>${r.desc}</p></div>
   <div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
-  ${r.plays?playBlock(st.r):''}${liveBlock(st.r)}${r.hotels?hotBlock(st.r):''}${r.dinners?dinBlock(st.r):''}
+  ${linkBlock(st.r)}${r.plays?playBlock(st.r):''}${liveBlock(st.r)}${r.hotels?hotBlock(st.r):''}${r.dinners?dinBlock(st.r):''}
   <div class="pgrid">${r.days.map((d,di)=>`<article class="card"><span class="ctag" style="color:var(--accent-ink)">${d.label?d.label.toUpperCase():'DAY '+(di+1)}${d.date?'・'+d.date:''}</span><h3>${d.t}</h3>
     <ul class="tl">${tlOf(st.r,d).map(([t,x])=>`<li><time>${t}</time><span>${x}</span></li>`).join('')}</ul>
     <div class="hops">${d.segs.filter(vis).map(s=>`<span class="h" data-s="${s.id}" data-zs="${s.id}"><span class="chip ${s.mode}">${MODE[s.mode]}</span>${PL[s.f].n} → ${PL[s.t].n}・${s.dur}</span>`).join('')}</div>
