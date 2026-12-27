@@ -272,6 +272,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .pin.opt text{display:none}.pin.opt:hover text,.pin.opt.hl text{display:inline}svg.near .pin.opt text{display:inline;font-weight:500;font-size:11px}
 .kd{width:11px;height:11px;border-radius:50%;display:inline-block}
 .dgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.dcard{min-width:0;overflow-wrap:anywhere}#legend{min-width:0;overflow-x:clip;grid-template-columns:minmax(0,1fr)}#legend .iti,#legend .dinsel{min-width:0;max-width:100%}.dinsel select{width:0}.key{flex-wrap:wrap}.stop{flex-wrap:wrap}.stop button{min-width:0}
+.bk .done small.fx,.bk .done em.fx{display:block}.okb{font:700 11px/1 var(--f-body);display:inline-block;padding:4px 8px;border-radius:99px;background:#2b8a3e;color:#fff;margin:2px 0}.bk .done:has(.okb) b{text-decoration:none;color:var(--ink)}
 /* v27 layout */
 #svg .pin.mute{display:none}
 header{padding-block:24px 16px;gap:8px}h1{font-size:clamp(24px,4.2vw,38px)}h1 em{white-space:nowrap}
@@ -413,7 +414,7 @@ places:{
  oks0:{n:'星行旅',lo:120.30265,la:22.63309,m:1,lp:'r',d:'住宿選項：12/30 住一晚 NT$1,182・評分 8.6'},
  oks1:{n:'御宿商旅 中央公園館',lo:120.29797,la:22.62324,m:1,lp:'r',d:'住宿選項：12/30 住一晚 NT$1,350・評分 8.4'},
  oks2:{n:'康橋商旅 漢神館',lo:120.29973,la:22.6199,m:1,lp:'r',d:'住宿選項：12/30 住一晚 NT$2,772・評分 8.6'},
- lead:{n:'保國衛民 九如店',lo:120.30975,la:22.64102,m:1,lp:'r',d:'包廂式漫畫所，12/31 下午開會用，24 小時。訂 11:30–15:30 的 4 小時包廂。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>'},
+ lead:{n:'保國衛民 九如店',lo:120.30975,la:22.64102,m:1,lp:'r',d:'包廂式漫畫所，12/31 下午開會用，24 小時。已訂 11:30–15:30 雙人獨立包廂。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>'},
  boar:{n:'野豬mini',lo:121.0384,la:24.80747,m:1,lp:'l',d:'12/30 午餐，韓式、義式，週三 11:00–15:00。復興三路二段 168 號 4 樓，<a href="tel:036581407">03-658-1407</a>'},
  park:{n:'中央公園聖誕燈海',lo:120.2996,la:22.6246,m:1,lp:'r',d:'2026 高雄聖誕生活節的燈飾和聖誕樹，展到 2027/1/3，每天 17:30–24:00。'},
  bturnn:{n:'七賢橋前折返',lo:120.28693,la:22.62935,m:0,lp:'l',d:'愛之船往北開到這裡，在七賢橋前掉頭。不能下船。'},
@@ -597,13 +598,13 @@ routes:[
    tl:[['{dep:gs}','去鼓山輪渡站，搭船到旗津'],['{arr:cj}','逛旗津老街、吃海鮮晚餐'],['19:10','搭渡輪回鼓山，看港口夜景'],['{arr:park}','中央公園聖誕燈海，每逢整點、半點有飄雪秀'],['21:10','回飯店休息']]}
  ],
  dinners:[
-  {id:'jack',at:["<18:30", "20:30"],n:'傑克兄弟 愛河店',tag:'美式牛排雙人套餐',price:'主廚精選雙人套餐 NT$2,580＋10%（每人約 NT$1,420，低於預算）',slots:'17:00–20:00 每 15 分鐘都有',
+  {id:'jack',at:["<18:30", "20:30"],n:'傑克兄弟 愛河店',tag:'已訂 18:30・美式牛排雙人套餐',price:'主廚精選雙人套餐 NT$2,580＋10%（每人約 NT$1,420，低於預算）',slots:'17:00–20:00 每 15 分鐘都有',
    fmt:'雙人套餐：蜂蜜黑麥麵包、湯、凱薩沙拉、開胃菜、牛排主菜、海鮮主菜、飲品，依序上菜。',
    tips:['就在愛河邊，鹽埕的飯店走路就到','兩人用餐可能要和別桌併桌','用餐 2 小時'],
    addr:'高雄市鹽埕區河西路 6 號',tel:'07-532-6188',book:'https://inline.app/booking/-NKT8ZO7r37zBhvySy56:inline-live-3/-NKT8_A-ZPwyllM-JiPQ',
    menus:["https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-756ae365-112e-49d4-8807-2b048aa0d25a.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-0615eab6-f4c7-4011-8f25-cea0a33d0022.jpg", "https://inline.imgix.net/menus/-NKT8ZO7r37zBhvySy56:inline-live-3--NKT8_A-ZPwyllM-JiPQ-7f3a7248-108e-489b-981b-66ec99ed81ec.jpg"],
    segs:[S('p2','jack','auto','','','前往傑克兄弟'),S('jack','ksks','mrt','約 30 分鐘','30分','走到鹽埕埔站搭橘線，美麗島轉紅線到凱旋站',[[120.2838,22.6235],[120.2849,22.6254],[120.302,22.6313],[120.301,22.6232],[120.3071,22.6072]])],
-   tl:[['{dep:jack}','走去傑克兄弟（愛河邊）'],['18:30','雙人套餐，約 2 小時'],['20:30','走到鹽埕埔站，捷運到凱旋站'],['{arr:dream}','到夢時代時代大道晚會']]},
+   tl:[['{dep:jack}','走去傑克兄弟（愛河邊）'],['18:30','傑克兄弟<b>（已訂 2 位）</b>：雙人套餐，約 2 小時'],['20:30','走到鹽埕埔站，捷運到凱旋站'],['{arr:dream}','到夢時代時代大道晚會']]},
   {id:'xty',at:["<18:00", "20:00"],n:'新統一牛排館',tag:'牛排套餐',price:'主餐 NT$1,588–2,588＋10%（每人約 NT$1,750–2,850）',slots:'只剩 18:00',
    fmt:'1967 年開的老牌牛排館。選主餐就是一整套：香蒜麵包、前菜、湯、沙拉、主餐、甜點、飲品，一道道上。',
    tips:['節日訂位要付訂金每人 NT$500，每人低消 NT$1,580＋10%','紐澳菲力、鴨胸、石斑魚 NT$1,588；羊排、伊比利豬 NT$1,988；美國菲力 NT$2,288','跨年菜單以店家公告為準'],
@@ -636,8 +637,8 @@ routes:[
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
          S('dream','ksks','walk','約 20 分鐘','20分','散場後走回凱旋站（人很多，預留排隊時間）'),
          S('ksks','kcash','auto','','','搭捷運去錢櫃（末班車 02:00）')],
-   tl:[['09:30','飯店吃早餐'],['10:45','退房，行李寄放飯店'],['10:55','去保國衛民'],['11:30','進包廂休息、看漫畫，先試網路和麥克風'],['12:30','餓的話在包廂點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息，用到 15:30'],['15:30','搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['00:10','看完煙火直接離開，走回凱旋站'],['00:30','到凱旋站，排隊搭捷運'],['{arr:kcash}','到錢櫃 高雄中華新館，唱到 05:00']],
-   tips:['保國衛民要訂 <b>11:30</b> 開始的 4 小時包廂（到 15:30），只保留 20 分鐘，記得帶證件。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>。先打電話問能不能開視訊、講話','大港橋每天 15:00 轉一次，這天到的時候已經轉完','錢櫃一定要先訂 1/1 凌晨的包廂：07-215-0000。包廂訂 01:00–05:00，人太多可能晚到，先問能保留多久','捷運紅線、橘線末班車都是凌晨 02:00，00:30 到凱旋站時人最多，可能要多等幾班車','整晚不回飯店，外套、行動電源帶在身上','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩'],
+   tl:[['09:30','飯店吃早餐'],['10:45','退房，行李寄放飯店'],['10:55','去保國衛民'],['11:30','保國衛民<b>（已訂）</b>：進包廂休息、看漫畫，先試網路和麥克風'],['12:30','餓的話在包廂點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息，用到 15:30'],['15:30','搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['00:10','看完煙火直接離開，走回凱旋站'],['00:30','到凱旋站，排隊搭捷運'],['{arr:kcash}','到錢櫃 高雄中華新館，唱到 05:00']],
+   tips:['保國衛民<b>已訂 11:30–15:30</b> 雙人獨立包廂，只保留 20 分鐘，記得帶證件。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>。先打電話問能不能開視訊、講話','大港橋每天 15:00 轉一次，這天到的時候已經轉完','錢櫃一定要先訂 1/1 凌晨的包廂：07-215-0000。包廂訂 01:00–05:00，人太多可能晚到，先問能保留多久','捷運紅線、橘線末班車都是凌晨 02:00，00:30 到凱旋站時人最多，可能要多等幾班車','整晚不回飯店，外套、行動電源帶在身上','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩'],
    couple:'吃完傑克兄弟的雙人套餐，一起去港邊等煙火，再唱歌到天亮。'},
   {label:'1/1',date:'週五・元旦',t:'拿行李・搭高鐵回新竹',
    segs:[S('kcash','HOTEL','auto','','','回飯店拿行李'),
@@ -965,7 +966,8 @@ const sitesOf=id=>{for(const r of ROUTES){const h=(r.hotels||[]).find(x=>x.id===
 const siteBtns=id=>{const l=sitesOf(id);return l.length?`<span class="hl">${l.map(x=>aTag(...x)).join('')}</span>`:'';};
 /* things to book, taken from the plan now selected; ticks stay on this device */
 const lsGet=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}},lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
-const BK=lsGet('ny-booked',{});const booked=k=>!!BK[k];
+const BK=lsGet('ny-booked',{});/* bookings already confirmed: ticked for everyone, can still be unticked on one device */
+const FIXED={'kaohsiung:lead':'12/31 11:30–15:30，雙人獨立包廂 4 小時','kaohsiung:jack':'12/31 18:30，2 位'};const booked=k=>k in BK?!!BK[k]:k in FIXED;
 const BNOTE={kaohsiung:{go:'票種選「大學生」，75 折一人 NT$900。帶學生證正本',back:'票種選「大學生」，75 折一人 NT$900',hotel:'問：行李能放到 1/1 早上 5 點多嗎？房價有含早餐嗎？',boar:'12/30 13:00，2 位。順便確認當天有營業',lead:'12/31 11:30–15:30。問：包廂裡能講話、開視訊嗎？',jack:'12/31 18:30，2 位',kcash:'1/1 01:00–05:00，2 位。問：跨年夜價格、晚到保留多久？',pier1:'12/30 約 21:00，2 位'}};
 function bookings(ri){const r=ROUTES[ri],N=BNOTE[r.id]||{},o=r.id+':',out=[];const H=r.days.flatMap(d=>d.segs.filter(q=>vis(q)&&q.mode==='hsr').map(q=>[d,q]));
   if(H[0])out.push({k:o+'go',t:'高鐵去程',w:H[0][0].label+' '+H[0][1].how,n:N.go,l:SITES.hsr});
@@ -978,7 +980,7 @@ function linkBlock(ri){const B=bookings(ri),n=B.filter(b=>booked(b.k)).length;co
   const O=[...new Set(ROUTES[ri].days.flatMap(d=>d.stops))].filter(x=>!skip.has(x)&&SITES[x]);
   return `<section id="links"><div class="sec-h"><h2>要訂的</h2><p>訂好就打勾，只記在這台裝置</p></div>
   <div class="prog" role="img" aria-label="已訂 ${n}，共 ${B.length}"><i style="width:${B.length?n/B.length*100:0}%"></i></div><p class="progt">${n===B.length?'全部訂好了':`已訂 ${n}／${B.length}`}</p>
-  <ul class="bk">${B.map(b=>`<li class="${booked(b.k)?'done':''}"><label><input type="checkbox" data-bk="${b.k}"${booked(b.k)?' checked':''}><span><b>${b.t}</b>${b.w?`<small>${b.w}</small>`:''}${b.n?`<em>${b.n}</em>`:''}</span></label><span class="hl">${b.l.map(x=>aTag(...x)).join('')}</span></li>`).join('')}</ul></section>
+  <ul class="bk">${B.map(b=>`<li class="${booked(b.k)?'done':''}"><label><input type="checkbox" data-bk="${b.k}"${booked(b.k)?' checked':''}><span><b>${b.t}</b>${booked(b.k)&&FIXED[b.k]?`<i class="okb">已訂</i><small class="fx">${FIXED[b.k]}</small>`:`${b.w?`<small>${b.w}</small>`:''}${b.n?`<em>${b.n}</em>`:''}`}${b.k==='kaohsiung:lead'&&booked(b.k)?'<em class="fx">還要問：包廂裡能講話、開視訊嗎？</em>':''}</span></label><span class="hl">${b.l.map(x=>aTag(...x)).join('')}</span></li>`).join('')}</ul></section>
   ${O.length?`<section><div class="sec-h"><h2>官網・公告</h2></div><ul class="olk">${O.map(x=>`<li><b>${PL[x].n}</b>${siteBtns(x)}</li>`).join('')}</ul></section>`:''}`;}
 const PLACE_LIST=ids=>`<details class="pd"><summary>地點・地址・導航</summary><ul class="plist">${[...new Set(ids)].map(id=>{const u=mapUrls(id);return `<li><b>${PL[id].n}</b>${u.addr?`<span class="ad">${u.addr}</span>`:''}${mlinks(id)}</li>`;}).join('')}</ul></details>`;
 /* tooltip */
@@ -1152,7 +1154,7 @@ function renderPane(){
   pane.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==st.v);
   const subs=()=>{['plays','hots','dins'].forEach(k=>{const e=document.getElementById(k);if(e)e.hidden=k!==st.c;});pane.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===st.c)));};subs();
   pane.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{st.c=x.dataset.c;subs();});
-  pane.querySelectorAll('[data-bk]').forEach(x=>x.onchange=()=>{if(x.checked)BK[x.dataset.bk]=1;else delete BK[x.dataset.bk];lsSet('ny-booked',BK);const y=scrollY,k=x.dataset.bk;renderPane();renderTabs();scrollTo(0,y);const f=pane.querySelector(`[data-bk="${k}"]`);if(f)f.focus({preventScroll:true});});
+  pane.querySelectorAll('[data-bk]').forEach(x=>x.onchange=()=>{BK[x.dataset.bk]=x.checked?1:0;lsSet('ny-booked',BK);const y=scrollY,k=x.dataset.bk;renderPane();renderTabs();scrollTo(0,y);const f=pane.querySelector(`[data-bk="${k}"]`);if(f)f.focus({preventScroll:true});});
   pane.querySelectorAll('[data-plpick]').forEach(b=>b.onclick=()=>setPlay(st.r,+b.dataset.plpick,true));
   pane.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>setDin(st.r,+b.dataset.pick,true));
   bindLive(st.r);
