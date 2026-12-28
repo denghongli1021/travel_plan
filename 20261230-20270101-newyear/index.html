@@ -284,6 +284,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
 .tlv .tl li{grid-template-columns:52px minmax(0,1fr) auto!important;align-items:center;min-height:54px}.tlv .tl .nav{width:36px;height:36px}
 .tlv li.past{opacity:.5}.tlv li.cur{background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:8px;box-shadow:-8px 0 0 color-mix(in srgb,var(--c) 16%,transparent),8px 0 0 color-mix(in srgb,var(--c) 16%,transparent)}.tlv li.cur time::before{content:"現在 ";display:block;font:700 11px var(--f-body)}
 .vtabs{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:1fr}
+.hop{grid-template-columns:auto minmax(0,1fr) auto}.hop .nav{grid-column:3;grid-row:1/3;align-self:center;width:36px;height:36px}.hop.hl{display:grid;gap:0 8px;margin-top:0}
 /* v27 layout */
 #svg .pin.mute{display:none}
 header{padding-block:24px 16px;gap:8px}h1{font-size:clamp(24px,4.2vw,38px)}h1 em{white-space:nowrap}
@@ -956,12 +957,15 @@ const dirUrl=(s,m)=>'https://www.google.com/maps/dir/?api=1'+gq('origin',s.f)+gq
 const LK={book:'https://irs.thsrc.com.tw/IMINT/?locale=tw',hsr:'https://www.thsrc.com.tw/ArticleContent/a3b630bb-1066-4352-a1ef-58c7b4e8ef7c',tra:'https://www.railway.gov.tw/tra-tip-web/tip/tip001/tip112/gobytime',taichung:['臺中捷運官網','https://www.tmrt.com.tw/'],kaohsiung:['高雄捷運官網','https://www.krtc.com.tw/']};
 const uber=id=>{const a=ADDR[id]||{},p=PL[id];return 'https://m.uber.com/ul/?action=setPickup&pickup=my_location&'+enc('dropoff[latitude]')+'='+(a.lat||p.la)+'&'+enc('dropoff[longitude]')+'='+(a.lon||p.lo)+'&'+enc('dropoff[nickname]')+'='+enc(a.q||p.n);};
 const aTag=(t,u)=>`<a href="${u}"${u.startsWith('tel:')?'':' target="_blank" rel="noopener"'}>${t}</a>`;
+const GM={walk:'walking',mrt:'transit',train:'transit',hsr:'transit',bus:'transit',lrt:'transit',ferry:'transit',taxi:'driving',car:'driving',bike:'bicycling'};
+/* every hop gets the same 導航 button, opened in its own travel mode */
+const hopNav=s=>s.f===s.t||!GM[s.mode]?'':`<a class="nav" href="${dirUrl(s,GM[s.mode])}" target="_blank" rel="noopener" aria-label="${MODE[s.mode]}導航到${PL[s.t].n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z"/></svg></a>`;
 function hopLinks(s){const o=ROUTES[s.r].id,L=[];
   if(s.mode==='hsr')L.push(['訂高鐵票',LK.book],['高鐵時刻表',LK.hsr]);
-  else if(s.mode==='train')L.push(['台鐵時刻表',LK.tra],['查班次',dirUrl(s,'transit')]);
-  else if(s.mode==='mrt')L.push(['查班次',dirUrl(s,'transit')],...(LK[o]?[LK[o]]:[]));
+  else if(s.mode==='train')L.push(['台鐵時刻表',LK.tra]);
+  else if(s.mode==='mrt')L.push(...(LK[o]?[LK[o]]:[]));
   else if(s.mode==='taxi')L.push(['Uber 叫車',uber(s.t)],['打 55688 叫車','tel:55688'],['改搭公車',dirUrl(s,'transit')]);
-  else if(s.mode==='walk'){L.push(['走路導航',dirUrl(s,'walking')]);if(parseInt(s.short)>=30)L.push(['Uber 叫車',uber(s.t)],['改搭公車',dirUrl(s,'transit')]);}
+  else if(s.mode==='walk'){if(parseInt(s.short)>=30)L.push(['Uber 叫車',uber(s.t)],['改搭公車',dirUrl(s,'transit')]);}
   return L.length?`<span class="hl">${L.map(x=>aTag(...x)).join('')}</span>`:'';}
 const quickLinks=ri=>{const o=ROUTES[ri].id;return `<div class="hl big">${[['訂高鐵票',LK.book],['高鐵時刻表',LK.hsr],LK[o]||['台鐵時刻表',LK.tra],['打 55688 叫車','tel:55688']].map(x=>aTag(...x)).join('')}</div>`;};
 /* booking / official pages per place; hotels and restaurants come from their own data */
@@ -1164,7 +1168,7 @@ function renderLegend(){
   r.days.forEach((d,di)=>{if(st.d>=0&&st.d!==di)return;
     const stop=(id,t)=>`<li class="stop ${PL[id].m?'major':''}"><button type="button" data-p="${id}"><span class="dot"${KIND[id]?` style="background:${kcol(id)}"`:''}></span>${PL[id].n}<b class="tm">${t}</b></button><button type="button" class="more" aria-expanded="false">連結</button><div class="mo">${siteBtns(id)}${mlinks(id)}</div></li>`;
     h+=`<li class="dh" style="color:var(--accent-ink)">${d.label?d.label.toUpperCase():'DAY '+(di+1)}・${d.t}</li>`+stop(d.stops[0],clk(d.segs.find(vis).dep));
-    d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}" style="--hc:${segCol(s)}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span><b class="hn">${s.num}</b>${s.dur}</span><small>${s.how}</small>${hopLinks(s)}</li>`+stop(s.t,clk(s.arr));});});
+    d.segs.filter(vis).forEach(s=>{h+=`<li class="hop" tabindex="0" data-s="${s.id}" style="--hc:${segCol(s)}"><span class="chip ${s.mode}">${MODE[s.mode]}</span><span><b class="hn">${s.num}</b>${s.dur}</span><small>${s.how}</small>${hopNav(s)}${hopLinks(s)}</li>`+stop(s.t,clk(s.arr));});});
   legend.innerHTML=h+'</ol>'+`<details class="pd keyd"><summary>地圖顏色說明</summary>${KEY}</details>`;
   legend.querySelectorAll('[data-lg]').forEach(b=>b.onclick=()=>{st.m=b.dataset.lg;renderLegend();renderNow();});
   legend.querySelectorAll('.more').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',String(b.closest('.stop').classList.toggle('open'))));
