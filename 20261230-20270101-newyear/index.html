@@ -316,6 +316,10 @@ summary{padding-block:8px}.card>summary{padding-block:4px}.shot summary{padding-
 @media (max-width:520px){.scalebar,.stepper em{display:none}}
 @media (max-width:880px){.wrap header{padding-block:4px 12px}}
 @media (max-width:880px) and (max-height:480px){.vtabs button{flex-direction:row!important;min-height:38px!important;gap:6px!important}.vtabs i{position:static!important}body{padding-bottom:64px!important}}
+.jl{white-space:nowrap;font-size:13px;color:var(--c)!important;text-underline-offset:3px}
+.card .lk{list-style:none;padding:0;gap:0}.lk li{display:grid;grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);gap:2px 12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}.lk b{grid-row:1/3;font-size:15px}.lk small{grid-column:2/-1;color:var(--muted);font-size:13px}.lk strong{color:var(--accent-ink)}.lk i{font-style:normal;color:var(--muted);display:block;font-size:12px}
+.lkd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14px}.lkd dt{color:var(--muted)}.lkd dd{margin:0}
+#lockers{scroll-margin-top:12px}
 /* v27 layout */
 #svg .pin.mute{display:none}
 header{padding-block:24px 16px;gap:8px}h1{font-size:clamp(24px,4.2vw,38px)}h1 em{white-space:nowrap}
@@ -692,14 +696,14 @@ routes:[
          S('ksks','dream','walk','約 15 分鐘','15分','3 號出口出站，跟著人潮走'),
          S('dream','ksks','walk','約 20 分鐘','20分','散場後走回凱旋站（人很多，預留排隊時間）'),
          S('ksks','kcash','auto','','','搭捷運去錢櫃（末班車 02:00）')],
-   tl:[['09:00','起床'],['10:00','退房，走到美麗島站'],['10:05','行李放置物櫃（B1，4 號出口廁所旁大格最多）'],['10:18','去 Michino Diner'],['10:30','Michino Diner<b>（已訂 2 位）</b>：早午餐'],['11:50','去保國衛民'],['12:30','保國衛民<b>（已訂）</b>：進包廂，先試網路和麥克風，餓了可以點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息、看漫畫'],['15:30','離開包廂，搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['00:10','看完煙火直接離開，走回凱旋站'],['00:30','到凱旋站，排隊搭捷運'],['{arr:kcash}','到錢櫃 高雄中華新館，先報到'],['01:30','錢櫃<b>（已訂 2 位）</b>：保留到 01:40，唱到 05:30']],
+   tl:[['09:00','起床'],['10:00','退房，走到美麗島站'],['10:05','行李放置物櫃，B1 的 4 號出口廁所旁 <a class="jl" href="#lockers">看位置和價格</a>'],['10:18','去 Michino Diner'],['10:30','Michino Diner<b>（已訂 2 位）</b>：早午餐'],['11:50','去保國衛民'],['12:30','保國衛民<b>（已訂）</b>：進包廂，先試網路和麥克風，餓了可以點餐'],['13:30','<b>開會（約 1 小時）</b>'],['14:30','開完會在包廂休息、看漫畫'],['15:30','離開包廂，搭捷運去駁二'],['{arr:p2}','逛駁二倉庫群、大港橋、棧貳庫，倉庫展覽開到 18:00'],['DIN'],['24:00','倒數＋亞灣跨年煙火'],['00:10','看完煙火直接離開，走回凱旋站'],['00:30','到凱旋站，排隊搭捷運'],['{arr:kcash}','到錢櫃 高雄中華新館，先報到'],['01:30','錢櫃<b>（已訂 2 位）</b>：保留到 01:40，唱到 05:30']],
    tips:['保國衛民<b>已訂 12:30–16:30</b> 和室雙人包廂（15:30 先走），只保留 20 分鐘，記得帶證件。<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>。先打電話問能不能開視訊、講話','大港橋每天 15:00 轉一次，這天到的時候已經轉完','駁二大約能逛 1 個半小時，倉庫展覽開到 18:00，想看展就先去','錢櫃<b>已訂 1/1 01:30，2 位</b>，只保留 10 分鐘。捷運太擠、01:40 前到不了就先打 <a href="tel:072150000">07-215-0000</a>','捷運紅線、橘線末班車都是凌晨 02:00，00:30 到凱旋站時人最多，可能要多等幾班車','整晚不回飯店，外套、行動電源帶在身上','輕軌 C4、C5 從 17:00 起不停靠，搭捷運到凱旋站最穩'],
    couple:'吃完傑克兄弟的雙人套餐，一起去港邊等煙火，再唱歌到天亮。'},
   {label:'1/1',date:'週五・元旦',t:'拿行李・各自搭車回家',
    segs:[S('kcash','r10','auto','','','走到美麗島站拿行李'),
          S('r10','zy','mrt','','','捷運到左營'),
          S('zy','hsr','hsr','約 1 小時 23 分','1.4h','1602 次 06:40 → 08:03',[])],
-   tl:[['05:30','離開錢櫃，走到美麗島站'],['{arr:r10}','拿置物櫃的行李'],['05:59','搭捷運往岡山（元旦提早發車），06:11 到左營'],['06:40','回新竹：高鐵 1602 次<b>（已訂）</b>，08:03 到'],['07:02','回嘉義：台鐵自強號 112 次，新左營站上車，08:12 到']],
+   tl:[['05:30','離開錢櫃，走到美麗島站'],['{arr:r10}','拿置物櫃的行李 <a class="jl" href="#lockers">看位置和價格</a>'],['05:59','搭捷運往岡山（元旦提早發車），06:11 到左營'],['06:40','回新竹：高鐵 1602 次<b>（已訂）</b>，08:03 到'],['07:02','回嘉義：台鐵自強號 112 次，新左營站上車，08:12 到']],
    tips:['元旦捷運提早發車：美麗島站往岡山 05:49、<b>05:59</b>、06:12，到左營約 12 分鐘。最晚 05:30 離開錢櫃，搭 05:59 那班；06:12 那班 06:24 才到左營，太趕','1602 次大學生 75 折一人 NT$900，一樣要帶學生證正本','一夜沒睡，怕睡過頭就在車上設鬧鐘，新竹 08:03 到','高鐵座位先訂好，累了可以改早一點或晚一點的車'],
    couple:'回到家再補眠，新年快樂。'}
  ],
@@ -708,7 +712,6 @@ routes:[
   {h:'高鐵班次（訂不到時的其他選擇）',items:['12/30 去程：645 次 14:22→15:45、649 次 14:56→16:20、651 次 15:22→16:45，都沒有大學生優惠','1/1 回程：606 次 07:00→08:23、610 次 07:35→08:56、612 次 08:00→09:23、616 次 08:35→09:56','1/1 大學生優惠：806 次 07:25→09:07，88 折一人 NT$1,055；已選的 1602 次是 75 折，NT$900','大學生票要到<a href="https://irs.thsrc.com.tw/IMINT/" target="_blank" rel="noopener">高鐵訂票網站</a>選「大學生」，名額有限','2026/12/27 查的高鐵官網時刻表，有沒有座位要到訂票網站查']},
   {h:'開會的包廂（保國衛民）',items:['官網寫的 4 小時價格：雙人獨立包廂每人 NT$340（假日 380）、和室每人 NT$300（假日 360）','官網說週一到週五 17:59 前算平日，所以 12/31 週四下午應該是平日價，跨年會不會例外要問','另外寫了「包廂加人數，人頭費 100 元」，兩個人總共多少要問清楚','有 Wi-Fi、飲料喝到飽，可以點餐到包廂；沒寫有電腦，要自己帶筆電或手機','<a href="https://leader07267.simplybook.asia/" target="_blank" rel="noopener">線上訂位</a>・<a href="tel:073112525">07-311-2525</a>']},
   {h:'12/30 上車前午餐（高鐵新竹站旁）',items:['<b>野豬mini（已訂 12/30 13:00，2 位）</b>（復興三路二段 168 號 4 樓，走約 4 分）：韓式、義式，週三 11:00–15:00，<a href="tel:036581407">03-658-1407</a>','備案：<b>木木食堂</b>（文興路二段 162 號，走約 6 分）：麵、飯，便宜出餐快，週三只到 14:00，13:00 前要到，<a href="tel:036681877">03-668-1877</a>','備案：<b>82年餐酒館</b>（隘口二路 145 號，走約 8 分）：義式、歐式，週三 11:30–16:00，<a href="tel:036672689">03-667-2689</a>','最晚 14:25 離開餐廳，14:35 前進站']},
-  {h:'12/31 行李放哪裡',items:['南喃至嶼沒有櫃台，直接放<b>捷運置物櫃</b>','<b>置物櫃首選：捷運美麗島站 B1</b>，走約 5 分，不用進閘門。4 號出口廁所旁大格最多（16 格），1、2 號出口旁也有','大格高約 80–85 公分、寬 32–36、深 56，約 19 小時 NT$380–400；小格（登機箱，選高約 40 公分的）約 NT$190–200','滿了改去高雄車站 B2 的 2、3 號出口旁，去保國衛民會經過','1/1 唱完歌直接走到美麗島站拿，約 12 分鐘，不用回飯店','跨年夜 02:00 收班後拿不到，外套、行動電源先拿出來。能不能放過夜先問高捷 <a href="tel:077938888">07-793-8888</a>（07:00–23:00）','<a href="https://www.krtc.com.tw/Service/convenient_service_more?id=6351b132e7144cebbc23ddf0fd2bbc06" target="_blank" rel="noopener">高捷置物櫃一覽表</a>']},
   {h:'晚會資訊',items:['<b>2027 雄嗨趴</b>','地點：夢時代時代大道（前鎮區）','時間：約 19:00 – 1/1 01:00','主持：木木林葦妮、黃偉晉','煙火：亞灣跨年煙火（規模未公布，2026 年是 240 秒、6,900 發）','電視：年代 MUCH、壹電視']},
   {h:'卡司',items:['FLOW（日本樂團，第一次來台跨年，和 TRASH 同台）','TRASH、宇宙人','彭佳慧、孫淑媚、許富凱','Bii 畢書盡、Janice 閻奕格','Ozone、HUR+（現有團員最後一場）','台鋼雄鷹 Wing Stars']},
   {h:'交通',items:['捷運紅線凱旋站 3 號出口最近','輕軌 C3、C6 有停，C4、C5 17:00 起不停','捷運紅線、橘線跨年夜末班車 02:00，紅線約 3 分一班、橘線約 6 分一班']},
@@ -1014,6 +1017,7 @@ const SITES={hsr:[['訂高鐵票',LK.book],['時刻表',LK.hsr],['大學生優�
  kcash:[['官網訂位','https://www.cashboxparty.com/'],['打電話訂位','tel:072150000']],
  gond:[['打電話','tel:0908103866']],
  pier1:[['打電話訂位','tel:072721888']],
+ r10:[['置物櫃一覽表','https://www.krtc.com.tw/Service/convenient_service_more?id=6351b132e7144cebbc23ddf0fd2bbc06']],
  lboat:[['愛之船官網','https://kcs.kcg.gov.tw/Content_List.aspx?n=FDB1179F6FCF9038'],['Klook 買票','https://www.klook.com/zh-TW/activity/46975-love-river-boat-cruise-kaohsiung/'],['打電話','tel:072811313']],
  gs:[['渡輪官網','https://kcs.kcg.gov.tw/']],
  wwy:[['衛武營官網','https://www.npac-weiwuying.org/']],
@@ -1036,13 +1040,21 @@ const PREP={kaohsiung:[['打電話・確認',[
   ['gond','貢多拉船：跨年那天幾點開','想 18:00 左右搭，19:15 前要下船去吃晚餐',[['打電話','tel:0908103866']]],
   ['nan','南喃至嶼：問怎麼進門','沒有櫃台，約 17:00 到。問密碼或房卡怎麼拿',[['打電話','tel:+886978088917']]],
   ['kcash','錢櫃：能不能唱到 05:30','問跨年夜多少錢。之前 1 人那筆如果還在，順便取消',[['打電話','tel:072150000']]],
-  ['lock','高捷：置物櫃能不能放過夜','美麗島站 12/31 早上放到 1/1 早上 5 點多。07:00–23:00 可以打',[['打電話','tel:077938888']]],
+  ['lock','高捷：置物櫃能不能放過夜','美麗島站 12/31 早上放到 1/1 早上 5 點多。07:00–23:00 可以打',[['打電話','tel:077938888'],['看資訊','https://www.krtc.com.tw/Service/convenient_service_more?id=6351b132e7144cebbc23ddf0fd2bbc06']]],
   ['lead','保國衛民：能不能講話、開視訊','11:30 那筆舊的如果還在，順便取消',[['打電話','tel:073112525']]],
   ['boar','野豬mini：有沒有重複訂到','收到兩則預約簡訊，只留一筆',[['打電話','tel:036581407']]]]],
  ['要帶的',[['id','身分證件','保國衛民、錢櫃都要看，兩個人都要帶'],['stu','學生證正本','買學生票才要。沒蓋這學期註冊章就加在學證明'],['qr','貢多拉船票 QR code','先存到手機相簿，現場網路慢也能出示'],['cash','現金','Michino Diner 可能不能刷卡；置物櫃也備一些零錢'],['pc','筆電或手機、耳機','12/31 13:30 開會用'],['pb','行動電源、充電線','12/31 早上退房後整晚在外面'],['coat','外套','夜間約 17–22°C，港邊風大'],['wear','換洗衣物、盥洗用品','住一晚']]]]};
 const PP=lsGet2('ny-prep',{});function lsGet2(k,d){try{return JSON.parse(localStorage.getItem(k))??d;}catch(e){return d;}}
 const prepLeft=ri=>PREP[ROUTES[ri].id].flatMap(g=>g[1]).filter(x=>!PP[x[0]]).length;
 const prepBlock=ri=>{const G=PREP[ROUTES[ri].id];if(!G)return '';return G.map(([h,L])=>`<section><div class="sec-h"><h2>${h}</h2><p>${L.filter(x=>PP[x[0]]).length}／${L.length} 完成，只記在這台裝置</p></div><ul class="bk">${L.map(([k,t,n,l])=>`<li class="${PP[k]?'done':''}"><label><input type="checkbox" data-pp="${k}"${PP[k]?' checked':''}><span><b>${t}</b><em>${n}</em></span></label>${l?`<span class="hl">${l.map(x=>aTag(...x)).join('')}</span>`:''}</li>`).join('')}</ul></section>`).join('');};
+const LOCK=[['4 號出口','廁所旁邊','首選，格子最多','16 格・每 2 小時 40 元','32 格・每 2 小時 20 元'],['1 號出口','出口旁','','8 格・每小時 20 元','36 格・每小時 10 元'],['2 號出口','出口旁','','8 格・每小時 20 元','26 格・每小時 10 元']];
+const lockBlock=ri=>ROUTES[ri].id!=='kaohsiung'?'':`<section id="lockers"><div class="sec-h"><h2>行李置物櫃</h2><p>美麗島站 B1，閘門外，不用進站</p></div><div class="card">
+  <ul class="lk">${LOCK.map(([e,w,t,l,m])=>`<li><b>${e}</b><small>${w}${t?`・<strong>${t}</strong>`:''}</small><span><i>大格</i>${l}</span><span><i>小格</i>${m}</span></li>`).join('')}</ul>
+  <dl class="lkd"><dt>大格</dt><dd>高 80–85、寬 32–36、深 56 公分，放大行李箱</dd><dt>小格</dt><dd>登機箱選高約 40 公分的，31–34 公分的會放不下</dd><dt>費用</dt><dd>放約 19.5 小時：大格約 400 元，小格約 200 元</dd><dt>放</dt><dd>12/31 10:05，退房後直接過來</dd><dt>拿</dt><dd>1/1 05:41。當天紅線首班車 05:12，車站已經開了</dd><dt>都滿了</dt><dd>高雄車站 B2 的 2、3 號出口旁，去保國衛民會經過</dd></dl>
+  <ul><li>放好後<b>拍下出口、櫃子編號和密碼</b>，兩個人都存一份</li><li>跨年夜 02:00 收班後拿不到，外套、行動電源、證件先拿出來</li><li>能不能放過夜，高捷的表沒有寫，先打電話問（07:00–23:00）</li></ul>
+  <div class="hl big">${[['高捷置物櫃一覽表','https://www.krtc.com.tw/Service/convenient_service_more?id=6351b132e7144cebbc23ddf0fd2bbc06'],['打電話問高捷','tel:077938888'],['導航到美麗島站',navUrl('r10')]].map(x=>aTag(...x)).join('')}</div>
+  <p class="dnote">格數、尺寸、價格來自高捷官網 2026 年的一覽表，以現場公告為準。</p></div></section>`;
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('.jl');if(!a)return;e.preventDefault();showTab('info');const t=document.getElementById('lockers');if(t)t.scrollIntoView({block:'start'});});
 function bookings(ri){const r=ROUTES[ri],N=BNOTE[r.id]||{},o=r.id+':',out=[];const H=r.days.flatMap(d=>d.segs.filter(q=>vis(q)&&q.mode==='hsr').map(q=>[d,q]));
   if(H[0])out.push({k:o+'go',t:'高鐵去程',w:H[0][0].label+' '+H[0][1].how,n:N.go,l:SITES.hsr});
   const h=curHotel(ri);if(h)out.push({k:o+h.id,t:h.n,w:r.nights===1?'12/30 住一晚':'12/30 住兩晚',n:N.hotel,l:[...sitesOf(h.id),...(h.id==='mks1'?[['打電話','tel:072365500']]:[])]});
@@ -1145,13 +1157,13 @@ function events(ri){const out=[];ROUTES[ri].days.forEach((d,di)=>{const m=/^(\d+
 const curIx=(E,n)=>{let k=-1;E.forEach((e,i)=>{if(e.at<=n)k=i;});return k;};
 const today=r=>{const E=events(r),n=NOW(),k=curIx(E,n);if(k<0)return 0;if(k===E.length-1)return n-E[k].at>432e5?0:E[k].di;return E[k+1].at-n<72e5?E[k+1].di:E[k].di;};
 /* which place a timeline line points to, for the 導航 button */
-const KW=[[/鼓山輪渡站|回鼓山/,'gs'],[/美麗島站/,'r10'],[/凱旋站/,'ksks'],[/到左營|左營$/,'zy'],[/走到高鐵站/,'hsr'],[/野豬/,'boar'],[/衛武營/,'wwy'],[/燈海/,'park'],[/新崛江/,'sjj'],[/六合夜市吃|去六合夜市/,'lh'],[/去愛河|愛之船國賓站/,'lboat'],[/鹽埕老店|^去鹽埕/,'ycst'],[/高流/,'kmcx'],[/壽山/,'look'],[/Pier No/,'pier1'],[/Michino/,'mich'],[/保國衛民/,'lead'],[/去駁二|逛駁二/,'p2'],[/傑克兄弟/,'jack'],[/新統一/,'xty'],[/CavaFuoco/,'cava'],[/旗津/,'cj'],[/貢多拉/,'gond'],[/到夢時代/,'dream'],[/到錢櫃/,'kcash']];
+const KW=[[/鼓山輪渡站|回鼓山/,'gs'],[/美麗島站|置物櫃/,'r10'],[/凱旋站/,'ksks'],[/到左營|左營$/,'zy'],[/走到高鐵站/,'hsr'],[/野豬/,'boar'],[/衛武營/,'wwy'],[/燈海/,'park'],[/新崛江/,'sjj'],[/六合夜市吃|去六合夜市/,'lh'],[/去愛河|愛之船國賓站/,'lboat'],[/鹽埕老店|^去鹽埕/,'ycst'],[/高流/,'kmcx'],[/壽山/,'look'],[/Pier No/,'pier1'],[/Michino/,'mich'],[/保國衛民/,'lead'],[/去駁二|逛駁二/,'p2'],[/傑克兄弟/,'jack'],[/新統一/,'xty'],[/CavaFuoco/,'cava'],[/旗津/,'cj'],[/貢多拉/,'gond'],[/到夢時代/,'dream'],[/到錢櫃/,'kcash']];
 const spot=(ri,x)=>{const h=curHotel(ri);if(h&&(x.includes(h.n)||/^回飯店/.test(x)))return h.id;if(ROUTES[ri].id!=='kaohsiung')return '';const k=KW.find(([r])=>r.test(x));return k?k[1]:'';};
 const navUrl=id=>{const a=ADDR[id]||{},p=PL[id];return 'https://www.google.com/maps/dir/?api=1&destination='+enc(a.q||((a.lat||p.la)+','+(a.lon||p.lo)))+(a.pid?'&destination_place_id='+a.pid:'');};
 const navBtn=(ri,x)=>{const id=spot(ri,x);return id?`<a class="nav" href="${navUrl(id)}" target="_blank" rel="noopener" aria-label="導航到${PL[id].n}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 4 11l7 2 2 7z"/></svg></a>`:'';};
 const fmtLeft=ms=>{const m=Math.max(1,Math.ceil(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?`${d} 天${h?' '+h+' 小時':''}`:h?`${h} 小時${m%60?' '+m%60+' 分':''}`:`${m} 分鐘`;};
 function renderNow(){const el=document.getElementById('now');el.hidden=st.r<0;if(st.r<0)return;const E=events(st.r),n=NOW(),k=curIx(E,n),cur=E[k],nx=E[k+1];el.style.setProperty('--c',`var(${ROUTES[st.r].c})`);
-  const row=(tag,e,sub)=>`<div class="nr"><i>${tag}</i><div><b>${e.t}　${e.x.replace(/<[^>]+>/g,'')}</b>${sub?`<small>${sub}</small>`:''}</div>${navBtn(st.r,e.x)}</div>`;
+  const row=(tag,e,sub)=>`<div class="nr"><i>${tag}</i><div><b>${e.t}　${e.x.replace(/ ?<a[^>]*>.*?<\/a>/g,'').replace(/<[^>]+>/g,'')}</b>${sub?`<small>${sub}</small>`:''}</div>${navBtn(st.r,e.x)}</div>`;
   const left=PREP[ROUTES[st.r].id]?prepLeft(st.r):0;let h='';
   if(!nx&&n-cur.at>72e5)h='<p>旅程結束，辛苦了</p>';
   else if(k<0)h=`<div class="nc"><span>距離第一站還有</span><b>${fmtLeft(nx.at-n)}</b></div>`+row('第一站',nx,'12/30（三）')+(left?`<button type="button" class="np" data-go="prep">出發前還有 ${left} 件事</button>`:'');
@@ -1245,7 +1257,7 @@ function renderPane(){
   <div data-pane="book">${linkBlock(st.r)}</div>
   <div data-pane="prep">${prepBlock(st.r)}</div>
   <div data-pane="pick">${(()=>{const C=[r.plays&&['plays','12/30 晚上'],r.hotels&&['hots','住宿'],r.dinners&&['dins','12/31 晚餐']].filter(Boolean);if(!C.some(c=>c[0]===st.c))st.c=C[0][0];return `<div class="lseg wide" role="group" aria-label="要換哪一項">${C.map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${st.c===k}">${t}</button>`).join('')}</div>`;})()}${r.plays?playBlock(st.r):''}${r.hotels?hotBlock(st.r):''}${r.dinners?dinBlock(st.r):''}</div>
-  <div data-pane="info"><div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>${liveBlock(st.r)}<section><div class="sec-h"><h2>其他資訊</h2></div><div class="info">${(r.extra||[]).map(c=>`<details class="card"><summary><h3>${c.h}</h3></summary>${list(c.items)}</details>`).join('')}</div></section></div></div>`;
+  <div data-pane="info">${lockBlock(st.r)}<div class="stats">${statsOf(st.r).map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('')}</div>${liveBlock(st.r)}<section><div class="sec-h"><h2>其他資訊</h2></div><div class="info">${(r.extra||[]).map(c=>`<details class="card"><summary><h3>${c.h}</h3></summary>${list(c.items)}</details>`).join('')}</div></section></div></div>`;
   pane.querySelectorAll('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==st.v);
   const subs=()=>{['plays','hots','dins'].forEach(k=>{const e=document.getElementById(k);if(e)e.hidden=k!==st.c;});pane.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===st.c)));};subs();
   pane.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{st.c=x.dataset.c;subs();});
